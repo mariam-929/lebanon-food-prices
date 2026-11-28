@@ -4,12 +4,14 @@ This file is written so that an AI coding agent (or a person) can set up and ver
 without prior context. Follow the steps in order; each has a check that tells you it worked.
 
 For *what* the project is and *why*, read `README.md`. For the source files, read `raw data/README.md`.
+For the full agent-oriented guide (architecture, expected outputs, rules for changing the code), read
+`SOLUTION_BUILD_INSTRUCTIONS.md`.
 
 ---
 
 ## 0. What you are setting up
 
-- A **Streamlit** web app (`streamlit_app.py`) with four pages in `app_pages/`.
+- A **Streamlit** web app (`streamlit_app.py`) with five pages in `app_pages/`.
 - It reads only the cleaned CSV tables in `data/` (already committed).
 - `pipeline/build_data.py` can rebuild `data/` from the original files in `raw data/`.
 - No API keys, secrets, databases or internet access are needed to run it.
@@ -74,8 +76,9 @@ python tests/smoke_test.py
 ```
 
 Check: the last line is `ALL CHECKS PASSED` and the exit code is 0. The test confirms the row counts of
-every table in `data/`, a few key numbers quoted in the README, and that every page runs without an
-error. Lines like `missing ScriptRunContext! This warning can be ignored` are normal.
+every table in `data/`, a few key numbers quoted in the README, that data-driven titles change wording
+when fed made-up numbers, the shortlist and neighbour-comparison logic, that every page runs without an
+error, and that the Item profile opens for six different kinds of item. Lines like `missing ScriptRunContext! This warning can be ignored` are normal.
 
 ## 6. Run the app
 
@@ -83,8 +86,9 @@ error. Lines like `missing ScriptRunContext! This warning can be ignored` are no
 python -m streamlit run streamlit_app.py
 ```
 
-Then open <http://localhost:8501>. Check: the top navigation shows **Overview, Price monitor,
-Import dependence, About the data**, and the Overview page shows four headline figures.
+Then open <http://localhost:8501>. Check: the top navigation shows **Overview, Fair pricing,
+Local supply, Item profile, About the data**, and the Overview page shows three context figures followed by
+the Lebanon-vs-neighbours chart.
 
 To run it without opening a browser (e.g. on a server or in an agent sandbox):
 ```bash
@@ -110,13 +114,15 @@ python -m streamlit run streamlit_app.py --server.headless true --server.port 85
 | Path | Role |
 |---|---|
 | `streamlit_app.py` | Page config and top navigation |
-| `app_pages/overview.py` | Headline figures, CPI comparison, US$ change by item, affordability |
-| `app_pages/price_monitor.py` | Three flag checks (shelf vs world, governorate gaps, stable-lira rises) |
-| `app_pages/import_dependence.py` | Self-sufficiency, import bills, weighted priority screen, supplier countries |
+| `app_pages/overview.py` | Context figures, Lebanon vs neighbours, one tile per audience, background charts |
+| `app_pages/fair_pricing.py` | Four flag checks (shelf vs world, governorate gaps, stable-lira rises, neighbours) and the inspection shortlist |
+| `app_pages/local_supply.py` | Self-sufficiency, import bills, supplier countries, 2022 price spike, weighted priority screen |
+| `app_pages/item_profile.py` | Everything about one staple; selected via `?item=` so other pages can link to it |
 | `app_pages/about.py` | Sources, cleaning, limits, downloads |
 | `lib/data.py` | Cached CSV loaders (`st.cache_data`) |
 | `lib/charts.py` | Altair chart builders and the colour palette |
-| `lib/metrics.py` | Pure-pandas flag and score logic (no Streamlit; easy to test) |
+| `lib/metrics.py` | Pure-pandas flag and score logic and the default settings (no Streamlit; easy to test) |
+| `lib/headlines.py` | Titles and sentences written from the data, so they stay true after a refresh |
 | `pipeline/build_data.py` | Raw → cleaned tables; all cleaning rules live here |
 | `tests/smoke_test.py` | Verification script |
 

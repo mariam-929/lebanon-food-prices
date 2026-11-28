@@ -297,6 +297,72 @@ def build_trade_and_screen(nat: pd.DataFrame) -> None:
         partners.to_csv(OUT / "imports_by_partner.csv", index=False)
 
 
+# ---------------------------------------------------------------- neighbouring countries
+# Same staples, priced by WFP in Jordan, Egypt, Iraq and Türkiye. Left out: Syria (unreliable exchange rates and a
+# currency redenomination) and Palestine (half the series is Gaza Strip prices under conflict conditions).
+NEIGHBOURS = {"JOR": "Jordan", "EGY": "Egypt", "IRQ": "Iraq", "TUR": "Türkiye"}
+EGYPT_FLOAT = pd.Period("2024-04", "M")  # before the Mar 2024 float WFP converts at the official rate (~31 vs ~60+)
+# Lebanese item -> the names WFP uses for the same product elsewhere
+NEIGHBOUR_ITEMS = {
+    "Rice (imported, Egyptian)": ["Rice", "Rice (imported)", "Rice (Indian)", "Rice (small grain, imported)"],
+    "Sugar (white)": ["Sugar", "Sugar (white)"],
+    "Lentils": ["Lentils", "Lentils (red)"],
+    "Chickpeas": ["Chickpeas"],
+    "Beans (white)": ["Beans (white)"],
+    "Bulgur (brown)": ["Bulgur", "Bulgur (brown)"],
+    "Pasta (spaghetti)": ["Pasta", "Pasta (spaghetti)"],
+    "Salt": ["Salt", "Salt (iodised)"],
+    "Oil (sunflower)": ["Oil (sunflower)"],
+    "Potatoes": ["Potatoes", "Potatoes (medium size)"],
+    "Eggs": ["Eggs", "Eggs (medium size)"],
+    "Tea": ["Tea"],
+    "Milk (powder)": ["Milk (powder)", "Milk (powder, whole)"],
+    "Cabbage": ["Cabbage"],
+    "Carrots": ["Carrots"],
+    "Apples": ["Apples", "Apples (red)"],
+    "Tomatoes (paste)": ["Tomatoes (paste)"],
+    "Wheat flour": ["Wheat flour", "Wheat flour (local)", "Wheat flour (locally processed)", "Wheat flour (unpacked, 72%)"],
+}
+
+
+def neighbour_unit(unit: str, item: str) -> tuple[float, str] | None:
+    """'900 G' -> (0.9, 'kg'), '30 pcs' -> (30, 'egg'). Packs over 10 kg/L are dropped (wholesale sacks)."""
+    u = str(unit).strip().upper()
+    if item == "Eggs":
+        return {"30 PCS": (30, "egg"), "UNIT": (1, "egg"), "1 PIECE": (1, "egg")}.get(u)
+    m = re.fullmatch(r"(?:([\d.]+)\s*)?(KG|G|L|ML)", u)
+    if not m:
+        return None
+    q = float(m.group(1) or 1) / (1000 if m.group(2) in ("G", "ML") else 1)
+    return (q, "litre" if m.group(2) in ("L", "ML") else "kg") if q <= 10 else None
+
+
+def build_neighbours() -> None:
+    w = pd.read_csv(RAW / "wfp_global_extract" / "wfp_food_prices_lbn_and_neighbours_2024_2026.csv", low_memory=False)
+    w = w[w["countryiso3"].isin(NEIGHBOURS) & (w["pricetype"] == "Retail")].copy()
+    w["month"] = parse_wfp_dates(w["date"]).dt.to_period("M")
+    # Iraq: WFP converts at the official 1,310 rate; use its observed market rate, as for Lebanon.
+    irq_fx = w[(w["countryiso3"] == "IRQ") & (w["commodity"] == "Exchange rate (unofficial)")].groupby("month")["price"].median()
+    to_item = {name: lbn for lbn, names in NEIGHBOUR_ITEMS.items() for name in names}
+    w["item"] = w["commodity"].map(to_item)
+    w = w[w["item"].notna() & ~((w["countryiso3"] == "EGY") & (w["month"] < EGYPT_FLOAT))]
+    parsed = [neighbour_unit(u, i) for u, i in zip(w["unit"], w["item"])]
+    w["qty"] = [p[0] if p else np.nan for p in parsed]
+    w["std_unit"] = [p[1] if p else None for p in parsed]
+    w = w[w["qty"].notna()].copy()
+    usd = w["usdprice"].where(w["countryiso3"] != "IRQ", w["price"] / w["month"].map(irq_fx))
+    w["price_usd_std"] = usd / w["qty"]
+    w = w[w["price_usd_std"] > 0]
+    # Same aggregation as Lebanon: median per region, then median of regions.
+    reg = w.groupby(["month", "countryiso3", "admin1", "item", "std_unit"])["price_usd_std"].median().reset_index()
+    nb = (reg.groupby(["month", "countryiso3", "item", "std_unit"])
+             .agg(price_usd_std=("price_usd_std", "median"), n_regions=("admin1", "nunique")).reset_index())
+    nb["country"] = nb["countryiso3"].map(NEIGHBOURS)
+    nb["month"] = nb["month"].dt.to_timestamp()
+    nb[["month", "country", "item", "std_unit", "price_usd_std", "n_regions"]].sort_values(
+        ["item", "country", "month"]).to_csv(OUT / "neighbours_monthly.csv", index=False)
+
+
 def main() -> None:
     fx = build_fx()
     nat = build_prices(fx)
@@ -304,6 +370,7 @@ def main() -> None:
     build_cpi()
     build_affordability()
     build_trade_and_screen(nat)
+    build_neighbours()
     for f in sorted(OUT.glob("*.csv")):
         n = sum(1 for _ in open(f, encoding="utf-8")) - 1
         print(f"{f.name:40s} {n:>7,} rows")

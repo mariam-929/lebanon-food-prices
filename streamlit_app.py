@@ -2,11 +2,13 @@ import streamlit as st
 
 st.set_page_config(page_title="Lebanon food prices", page_icon=":material/shopping_basket:", layout="wide")
 
+# Overview -> one drill-down per audience -> item profile (detail for any single staple).
 page = st.navigation(
     [
         st.Page("app_pages/overview.py", title="Overview", icon=":material/insights:", default=True),
-        st.Page("app_pages/price_monitor.py", title="Price monitor", icon=":material/policy:"),
-        st.Page("app_pages/import_dependence.py", title="Import dependence", icon=":material/local_shipping:"),
+        st.Page("app_pages/fair_pricing.py", title="Fair pricing", icon=":material/policy:"),
+        st.Page("app_pages/local_supply.py", title="Local supply", icon=":material/agriculture:"),
+        st.Page("app_pages/item_profile.py", title="Item profile", icon=":material/search:"),
         st.Page("app_pages/about.py", title="About the data", icon=":material/info:"),
     ],
     position="top",

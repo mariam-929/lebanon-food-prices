@@ -26,6 +26,7 @@ EXPECTED_ROWS = {
     "world_vs_shelf_monthly.csv": 1_062, "cpi_monthly.csv": 3_620, "fx_monthly.csv": 176,
     "items.csv": 29, "affordability_yearly.csv": 9, "trade_yearly.csv": 548,
     "self_sufficiency_yearly.csv": 90, "unido_screen.csv": 12, "imports_by_partner.csv": 930,
+    "neighbours_monthly.csv": 1_450,
 }
 for f, n in EXPECTED_ROWS.items():
     path = DATA / f
@@ -46,15 +47,81 @@ screen = pd.read_csv(DATA / "unido_screen.csv").set_index("group")
 lent = screen.loc["Lentils", "self_sufficiency"]
 check("lentil self-sufficiency ~14%", abs(lent - 0.143) < 0.005, f"{lent:.3f}")
 
-# 3. every page runs without an exception
+# 3. titles are written from the data: feed made-up numbers and check the wording follows them
+from lib import headlines as h  # noqa: E402
+
+dec19 = pd.Timestamp("2019-12-01")
+check("headline: food x4 vs all -> '4 times as much'", "4 times as much" in h.cpi_headline(304, 76, dec19))
+check("headline: food = all -> 'about as fast'", "about as fast" in h.cpi_headline(100, 98, dec19))
+check("headline: food < all -> 'more slowly'", "more slowly" in h.cpi_headline(50, 100, dec19))
+aff_up = pd.DataFrame({"pct_unable_to_afford": [0.1, 46.0]}, index=[2019, 2025])
+aff_dn = pd.DataFrame({"pct_unable_to_afford": [46.0, 30.0]}, index=[2024, 2025])
+check("headline: affordability rising -> 'up from'", "46% of people couldn't afford a healthy diet in 2025, up from"
+      in h.affordability_headline(aff_up))
+check("headline: affordability falling -> 'down from'", "down from" in h.affordability_headline(aff_dn))
+chg = pd.DataFrame({"commodity": ["A", "B", "C"], "multiple": [2.0, 0.8, 1.5],
+                    "origin_class": ["Mostly local", "Mostly imported", "Mostly local"]})
+title, cap = h.usd_change_headline(chg, pd.Timestamp("2021-03-01"), pd.Timestamp("2026-08-01"))
+check("headline: US$ change counts the rises", title.startswith("2 of 3 foods cost more"), title)
+check("headline: US$ change names the origin that rose most", "Mostly local items rose most" in cap, cap)
+fx_s = pd.Series([1500, 20000, 89000, 89500, 89700],
+                 index=pd.to_datetime(["2019-12-01", "2022-01-01", "2023-03-01", "2024-01-01", "2026-08-01"]))
+check("headline: lira steady since the first month within 5%", h.stable_since(fx_s) == pd.Timestamp("2023-03-01"),
+      str(h.stable_since(fx_s)))
+check("headline: month gaps grouped", h.month_ranges(pd.to_datetime(["2020-04-01", "2020-05-01", "2026-04-01"]))
+      == "Apr–May 2020, Apr 2026")
+check("headline: real data still says food rose 4x as much",
+      "4 times as much" in h.cpi_headline(food, cpi.loc["2026-08-01", "Consumer price index"]
+                                          / cpi.loc["2019-12-01", "Consumer price index"], dec19))
+
+# 4. every page runs without an exception, opened through the app's navigation (pages link to each other,
+#    and links only resolve inside the full app)
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-for page in ["app_pages/overview.py", "app_pages/price_monitor.py", "app_pages/import_dependence.py",
-             "app_pages/about.py", "streamlit_app.py"]:
-    at = AppTest.from_file(str(ROOT / page), default_timeout=120)
+for page in ["app_pages/overview.py", "app_pages/fair_pricing.py", "app_pages/local_supply.py",
+             "app_pages/item_profile.py", "app_pages/about.py"]:
+    at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=120)
     at.run()
+    if page != "app_pages/overview.py":  # the default page
+        at.switch_page(page).run()
     errs = [str(e.value)[:200] for e in at.exception]
     check(f"{page} runs", not errs, "; ".join(errs))
+
+# 5. inspection shortlist combines the checks
+from lib import metrics  # noqa: E402
+
+sl = metrics.shortlist({"world": {"Rice"}, "region": {"Rice"}, "rising": {"Carrots"}, "neighbours": set()})
+check("shortlist: Rice flagged twice comes first",
+      sl["item"].tolist() == ["Rice", "Carrots"] and sl["n_checks"].tolist() == [2, 1], str(sl.to_dict("list")))
+
+# 5b. neighbour comparison: ratio to the neighbour median and Lebanon's rank, on made-up prices
+m = [pd.Timestamp("2026-08-01")]
+fake_nat = pd.DataFrame({"month": m * 2, "commodity": ["Lentils", "Salt"], "std_unit": ["kg", "kg"],
+                         "regulated_price": [False, False], "price_usd_std": [2.0, 0.4]})
+fake_nb = pd.DataFrame({"month": m * 4, "item": ["Lentils", "Lentils", "Salt", "Salt"], "std_unit": ["kg"] * 4,
+                        "country": ["Jordan", "Iraq", "Jordan", "Iraq"], "price_usd_std": [1.0, 1.5, 0.5, 0.6]})
+nc = metrics.neighbour_comparison(fake_nat, fake_nb, m).set_index("item")
+check("neighbours: Lentils = 2.0 / median(1.0, 1.5) = x1.6, dearest", abs(nc.loc["Lentils", "ratio"] - 1.6) < 1e-9
+      and nc.loc["Lentils", "rank"] == 1, str(nc.loc["Lentils", ["ratio", "rank"]].to_dict()))
+check("neighbours: Salt cheaper than both -> rank 3", nc.loc["Salt", "rank"] == 3)
+nb_real = pd.read_csv(DATA / "neighbours_monthly.csv", parse_dates=["month"])
+check("neighbours: no Syria or Palestine", not set(nb_real["country"]) & {"Syria", "Palestine", "State of Palestine"},
+      str(sorted(nb_real["country"].unique())))
+real = metrics.neighbour_comparison(nat, nb_real, metrics.last_months(nat, 12)).set_index("item")
+check("neighbours: pasta ~x1.70 the neighbour median (README figure)",
+      abs(real.loc["Pasta (spaghetti)", "ratio"] - 1.70) < 0.02, f"{real.loc['Pasta (spaghetti)', 'ratio']:.2f}")
+
+# 6. the item profile opens for every kind of item (world benchmark, multi-item group, assumed ~0% production,
+#    regulated price, no supply group, no longer priced)
+for item in ["Rice (imported, Egyptian)", "Bulgur (brown)", "Tea", "Bread (pita)", "Apples", "Lentils (red)"]:
+    at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=120)
+    at.run()
+    at.switch_page("app_pages/item_profile.py").run()
+    at.session_state["item"] = item
+    at.run()
+    errs = [str(e.value)[:200] for e in at.exception]
+    picked = at.selectbox(key="item").value
+    check(f"item profile: {item}", not errs and picked == item, "; ".join(errs) or f"showing {picked}")
 
 print(f"\n{'ALL CHECKS PASSED' if not failures else f'{len(failures)} CHECK(S) FAILED: ' + ', '.join(failures)}")
 sys.exit(1 if failures else 0)
