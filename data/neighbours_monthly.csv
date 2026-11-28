@@ -1,0 +1,1451 @@
+month,country,item,std_unit,price_usd_std,n_regions
+2024-01-01,Jordan,Apples,kg,1.905,12
+2024-02-01,Jordan,Apples,kg,1.895,12
+2024-03-01,Jordan,Apples,kg,1.855,12
+2024-04-01,Jordan,Apples,kg,1.87,12
+2024-05-01,Jordan,Apples,kg,1.9,12
+2024-06-01,Jordan,Apples,kg,2.0199999999999996,12
+2024-07-01,Jordan,Apples,kg,2.075,12
+2024-08-01,Jordan,Apples,kg,2.085,12
+2024-09-01,Jordan,Apples,kg,2.08,12
+2024-10-01,Jordan,Apples,kg,2.0949999999999998,12
+2024-11-01,Jordan,Apples,kg,2.1399999999999997,12
+2024-12-01,Jordan,Apples,kg,2.075,12
+2025-01-01,Jordan,Apples,kg,2.0549999999999997,12
+2025-02-01,Jordan,Apples,kg,2.08,12
+2025-03-01,Jordan,Apples,kg,2.035,12
+2025-04-01,Jordan,Apples,kg,2.0599999999999996,12
+2025-05-01,Jordan,Apples,kg,2.22,12
+2025-06-01,Jordan,Apples,kg,2.29,11
+2025-07-01,Jordan,Apples,kg,2.24,12
+2025-08-01,Jordan,Apples,kg,2.185,12
+2025-09-01,Jordan,Apples,kg,2.24,12
+2025-10-01,Jordan,Apples,kg,2.25,12
+2025-11-01,Jordan,Apples,kg,2.1900000000000004,12
+2025-12-01,Jordan,Apples,kg,2.1500000000000004,12
+2026-01-01,Jordan,Apples,kg,2.105,12
+2026-02-01,Jordan,Apples,kg,2.14,12
+2026-03-01,Jordan,Apples,kg,2.1550000000000002,12
+2026-04-01,Jordan,Apples,kg,2.185,12
+2026-05-01,Jordan,Apples,kg,2.17,12
+2026-06-01,Jordan,Apples,kg,2.1399999999999997,12
+2026-07-01,Jordan,Apples,kg,2.325,12
+2026-08-01,Jordan,Apples,kg,2.21,12
+2024-01-01,Türkiye,Apples,kg,0.79,1
+2024-02-01,Türkiye,Apples,kg,0.83,1
+2024-03-01,Türkiye,Apples,kg,0.83,1
+2024-04-01,Türkiye,Apples,kg,0.91,1
+2024-05-01,Türkiye,Apples,kg,0.97,1
+2024-06-01,Türkiye,Apples,kg,1.02,1
+2024-07-01,Türkiye,Apples,kg,1.01,1
+2024-08-01,Türkiye,Apples,kg,0.89,1
+2024-09-01,Türkiye,Apples,kg,0.88,1
+2024-10-01,Türkiye,Apples,kg,0.96,1
+2024-11-01,Türkiye,Apples,kg,0.87,1
+2024-12-01,Türkiye,Apples,kg,0.85,1
+2025-01-01,Türkiye,Apples,kg,0.88,1
+2025-02-01,Türkiye,Apples,kg,0.93,1
+2025-03-01,Türkiye,Apples,kg,1.03,1
+2025-04-01,Türkiye,Apples,kg,1.18,1
+2025-05-01,Türkiye,Apples,kg,1.26,1
+2025-06-01,Türkiye,Apples,kg,1.24,1
+2025-07-01,Türkiye,Apples,kg,1.11,1
+2025-08-01,Türkiye,Apples,kg,1.13,1
+2025-09-01,Türkiye,Apples,kg,1.11,1
+2025-10-01,Türkiye,Apples,kg,1.08,1
+2025-11-01,Türkiye,Apples,kg,1.04,1
+2025-12-01,Türkiye,Apples,kg,0.97,1
+2026-01-01,Türkiye,Apples,kg,1.0,1
+2026-02-01,Türkiye,Apples,kg,0.99,1
+2026-03-01,Türkiye,Apples,kg,1.0,1
+2026-04-01,Türkiye,Apples,kg,0.97,1
+2026-05-01,Türkiye,Apples,kg,0.97,1
+2026-06-01,Türkiye,Apples,kg,0.93,1
+2026-07-01,Türkiye,Apples,kg,0.95,1
+2026-08-01,Türkiye,Apples,kg,0.84,1
+2026-09-01,Türkiye,Apples,kg,0.75,1
+2024-01-01,Iraq,Beans (white),kg,1.9321351913723275,18
+2024-02-01,Iraq,Beans (white),kg,1.9754777363659113,18
+2024-03-01,Iraq,Beans (white),kg,2.0087447354148393,18
+2024-04-01,Iraq,Beans (white),kg,1.9831848779492758,18
+2024-05-01,Iraq,Beans (white),kg,2.018410223088585,18
+2024-06-01,Iraq,Beans (white),kg,1.9840309611482678,18
+2024-07-01,Iraq,Beans (white),kg,1.9454440066473677,18
+2024-08-01,Iraq,Beans (white),kg,1.9196613383544998,18
+2024-09-01,Iraq,Beans (white),kg,1.9171331690711408,18
+2024-10-01,Iraq,Beans (white),kg,1.8378065111832176,18
+2024-11-01,Iraq,Beans (white),kg,1.849798491096002,18
+2024-12-01,Iraq,Beans (white),kg,1.8262414291169295,18
+2025-01-01,Iraq,Beans (white),kg,1.803276244741114,18
+2025-02-01,Iraq,Beans (white),kg,1.8699816574954142,18
+2025-03-01,Iraq,Beans (white),kg,1.7953215978563526,18
+2025-04-01,Iraq,Beans (white),kg,1.8480667688639074,18
+2025-05-01,Iraq,Beans (white),kg,1.8450314182492935,18
+2025-06-01,Iraq,Beans (white),kg,1.7952127659574466,18
+2025-07-01,Iraq,Beans (white),kg,1.7953321364452424,18
+2025-08-01,Iraq,Beans (white),kg,1.7724839590201709,18
+2025-09-01,Iraq,Beans (white),kg,1.7699115044247788,18
+2025-10-01,Iraq,Beans (white),kg,1.7674089784376104,18
+2025-11-01,Iraq,Beans (white),kg,1.7626301261690644,18
+2026-01-01,Iraq,Beans (white),kg,1.7225816675968608,18
+2026-02-01,Iraq,Beans (white),kg,1.6570392685165851,18
+2026-03-01,Iraq,Beans (white),kg,1.7371665046665776,18
+2026-04-01,Iraq,Beans (white),kg,1.7741935483870968,15
+2026-05-01,Iraq,Beans (white),kg,1.6313213703099512,18
+2026-06-01,Iraq,Beans (white),kg,1.6,18
+2026-07-01,Iraq,Beans (white),kg,1.7970049916805326,18
+2026-08-01,Iraq,Beans (white),kg,1.6233766233766234,18
+2026-09-01,Iraq,Beans (white),kg,1.5981589209230966,18
+2026-10-01,Iraq,Beans (white),kg,1.8471337579617835,3
+2024-01-01,Türkiye,Beans (white),kg,1.43,1
+2024-02-01,Türkiye,Beans (white),kg,1.51,1
+2024-03-01,Türkiye,Beans (white),kg,1.48,1
+2024-04-01,Türkiye,Beans (white),kg,1.48,1
+2024-05-01,Türkiye,Beans (white),kg,1.54,1
+2024-06-01,Türkiye,Beans (white),kg,1.51,1
+2024-07-01,Türkiye,Beans (white),kg,1.5,1
+2024-08-01,Türkiye,Beans (white),kg,1.49,1
+2024-09-01,Türkiye,Beans (white),kg,1.48,1
+2024-10-01,Türkiye,Beans (white),kg,1.49,1
+2024-11-01,Türkiye,Beans (white),kg,1.49,1
+2024-12-01,Türkiye,Beans (white),kg,1.5,1
+2025-01-01,Türkiye,Beans (white),kg,1.49,1
+2025-02-01,Türkiye,Beans (white),kg,1.49,1
+2025-03-01,Türkiye,Beans (white),kg,1.46,1
+2025-04-01,Türkiye,Beans (white),kg,1.44,1
+2025-05-01,Türkiye,Beans (white),kg,1.46,1
+2025-06-01,Türkiye,Beans (white),kg,1.45,1
+2025-07-01,Türkiye,Beans (white),kg,1.44,1
+2025-08-01,Türkiye,Beans (white),kg,1.46,1
+2025-09-01,Türkiye,Beans (white),kg,1.45,1
+2025-10-01,Türkiye,Beans (white),kg,1.52,1
+2025-11-01,Türkiye,Beans (white),kg,1.56,1
+2025-12-01,Türkiye,Beans (white),kg,1.57,1
+2026-01-01,Türkiye,Beans (white),kg,1.56,1
+2026-02-01,Türkiye,Beans (white),kg,1.58,1
+2026-03-01,Türkiye,Beans (white),kg,1.56,1
+2026-04-01,Türkiye,Beans (white),kg,1.56,1
+2026-05-01,Türkiye,Beans (white),kg,1.57,1
+2026-06-01,Türkiye,Beans (white),kg,1.54,1
+2026-07-01,Türkiye,Beans (white),kg,1.5,1
+2026-08-01,Türkiye,Beans (white),kg,1.5,1
+2026-09-01,Türkiye,Beans (white),kg,1.5,1
+2024-01-01,Iraq,Bulgur (brown),kg,1.148693443257826,18
+2024-02-01,Iraq,Bulgur (brown),kg,1.141009600821799,18
+2024-03-01,Iraq,Bulgur (brown),kg,1.1717677623253229,18
+2024-04-01,Iraq,Bulgur (brown),kg,1.1899095668729176,18
+2024-05-01,Iraq,Bulgur (brown),kg,1.1700135111441154,18
+2024-06-01,Iraq,Bulgur (brown),kg,1.1101470859492952,18
+2024-07-01,Iraq,Bulgur (brown),kg,1.153757237053715,18
+2024-08-01,Iraq,Bulgur (brown),kg,1.168489510302739,18
+2024-09-01,Iraq,Bulgur (brown),kg,1.1669506246519987,18
+2024-10-01,Iraq,Bulgur (brown),kg,1.1459892015074669,18
+2024-11-01,Iraq,Bulgur (brown),kg,1.1647913525889984,18
+2024-12-01,Iraq,Bulgur (brown),kg,1.1621536367107732,18
+2025-01-01,Iraq,Bulgur (brown),kg,1.159439493821844,18
+2025-02-01,Iraq,Bulgur (brown),kg,1.1166283141570785,18
+2025-03-01,Iraq,Bulgur (brown),kg,1.1432210873191213,18
+2025-04-01,Iraq,Bulgur (brown),kg,1.1923011412025208,18
+2025-05-01,Iraq,Bulgur (brown),kg,1.230020945499529,18
+2025-06-01,Iraq,Bulgur (brown),kg,1.174645390070922,18
+2025-07-01,Iraq,Bulgur (brown),kg,1.0771992818671454,18
+2025-08-01,Iraq,Bulgur (brown),kg,1.090077634797405,18
+2025-09-01,Iraq,Bulgur (brown),kg,1.0619469026548674,18
+2025-10-01,Iraq,Bulgur (brown),kg,1.0604453870625663,18
+2025-11-01,Iraq,Bulgur (brown),kg,1.0771644216634293,18
+2026-01-01,Iraq,Bulgur (brown),kg,1.0335490005581165,18
+2026-02-01,Iraq,Bulgur (brown),kg,0.9942235611099511,18
+2026-03-01,Iraq,Bulgur (brown),kg,1.0402681291102782,18
+2026-04-01,Iraq,Bulgur (brown),kg,0.967741935483871,15
+2026-05-01,Iraq,Bulgur (brown),kg,0.9787928221859707,18
+2026-06-01,Iraq,Bulgur (brown),kg,0.96,18
+2026-07-01,Iraq,Bulgur (brown),kg,0.9983361064891847,18
+2026-08-01,Iraq,Bulgur (brown),kg,0.974025974025974,18
+2026-09-01,Iraq,Bulgur (brown),kg,0.9588953525538579,18
+2026-10-01,Iraq,Bulgur (brown),kg,1.1146496815286624,3
+2024-01-01,Jordan,Bulgur (brown),kg,1.32,12
+2024-02-01,Jordan,Bulgur (brown),kg,1.3,12
+2024-03-01,Jordan,Bulgur (brown),kg,1.2850000000000001,12
+2024-04-01,Jordan,Bulgur (brown),kg,1.3050000000000002,12
+2024-05-01,Jordan,Bulgur (brown),kg,1.315,12
+2024-06-01,Jordan,Bulgur (brown),kg,1.315,12
+2024-07-01,Jordan,Bulgur (brown),kg,1.315,12
+2024-08-01,Jordan,Bulgur (brown),kg,1.32,12
+2024-09-01,Jordan,Bulgur (brown),kg,1.33,12
+2024-10-01,Jordan,Bulgur (brown),kg,1.3250000000000002,12
+2024-11-01,Jordan,Bulgur (brown),kg,1.3250000000000002,12
+2024-12-01,Jordan,Bulgur (brown),kg,1.3250000000000002,12
+2025-01-01,Jordan,Bulgur (brown),kg,1.3250000000000002,12
+2025-02-01,Jordan,Bulgur (brown),kg,1.3450000000000002,12
+2025-03-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-04-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-05-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-06-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-07-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-08-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-09-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-10-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-11-01,Jordan,Bulgur (brown),kg,1.35,12
+2025-12-01,Jordan,Bulgur (brown),kg,1.35,12
+2026-01-01,Jordan,Bulgur (brown),kg,1.35,12
+2026-02-01,Jordan,Bulgur (brown),kg,1.36,12
+2026-03-01,Jordan,Bulgur (brown),kg,1.36,12
+2026-04-01,Jordan,Bulgur (brown),kg,1.36,12
+2026-05-01,Jordan,Bulgur (brown),kg,1.36,12
+2026-06-01,Jordan,Bulgur (brown),kg,1.36,12
+2026-07-01,Jordan,Bulgur (brown),kg,1.36,12
+2026-08-01,Jordan,Bulgur (brown),kg,1.36,12
+2024-01-01,Türkiye,Bulgur (brown),kg,0.63,1
+2024-02-01,Türkiye,Bulgur (brown),kg,0.68,1
+2024-03-01,Türkiye,Bulgur (brown),kg,0.65,1
+2024-04-01,Türkiye,Bulgur (brown),kg,0.65,1
+2024-05-01,Türkiye,Bulgur (brown),kg,0.66,1
+2024-06-01,Türkiye,Bulgur (brown),kg,0.66,1
+2024-07-01,Türkiye,Bulgur (brown),kg,0.66,1
+2024-08-01,Türkiye,Bulgur (brown),kg,0.65,1
+2024-09-01,Türkiye,Bulgur (brown),kg,0.64,1
+2024-10-01,Türkiye,Bulgur (brown),kg,0.68,1
+2024-11-01,Türkiye,Bulgur (brown),kg,0.7,1
+2024-12-01,Türkiye,Bulgur (brown),kg,0.71,1
+2025-01-01,Türkiye,Bulgur (brown),kg,0.7,1
+2025-02-01,Türkiye,Bulgur (brown),kg,0.69,1
+2025-03-01,Türkiye,Bulgur (brown),kg,0.68,1
+2025-04-01,Türkiye,Bulgur (brown),kg,0.68,1
+2025-05-01,Türkiye,Bulgur (brown),kg,0.69,1
+2025-06-01,Türkiye,Bulgur (brown),kg,0.68,1
+2025-07-01,Türkiye,Bulgur (brown),kg,0.68,1
+2025-08-01,Türkiye,Bulgur (brown),kg,0.73,1
+2025-09-01,Türkiye,Bulgur (brown),kg,0.73,1
+2025-10-01,Türkiye,Bulgur (brown),kg,0.73,1
+2025-11-01,Türkiye,Bulgur (brown),kg,0.74,1
+2025-12-01,Türkiye,Bulgur (brown),kg,0.73,1
+2026-01-01,Türkiye,Bulgur (brown),kg,0.73,1
+2026-02-01,Türkiye,Bulgur (brown),kg,0.75,1
+2026-03-01,Türkiye,Bulgur (brown),kg,0.73,1
+2026-04-01,Türkiye,Bulgur (brown),kg,0.73,1
+2026-05-01,Türkiye,Bulgur (brown),kg,0.72,1
+2026-06-01,Türkiye,Bulgur (brown),kg,0.72,1
+2026-07-01,Türkiye,Bulgur (brown),kg,0.7,1
+2026-08-01,Türkiye,Bulgur (brown),kg,0.71,1
+2026-09-01,Türkiye,Bulgur (brown),kg,0.7,1
+2024-01-01,Türkiye,Cabbage,kg,0.35,1
+2024-02-01,Türkiye,Cabbage,kg,0.4,1
+2024-03-01,Türkiye,Cabbage,kg,0.37,1
+2024-04-01,Türkiye,Cabbage,kg,0.34,1
+2024-05-01,Türkiye,Cabbage,kg,0.3,1
+2024-06-01,Türkiye,Cabbage,kg,0.3,1
+2024-07-01,Türkiye,Cabbage,kg,0.32,1
+2024-08-01,Türkiye,Cabbage,kg,0.3,1
+2024-09-01,Türkiye,Cabbage,kg,0.31,1
+2024-10-01,Türkiye,Cabbage,kg,0.39,1
+2024-11-01,Türkiye,Cabbage,kg,0.5,1
+2024-12-01,Türkiye,Cabbage,kg,0.48,1
+2025-01-01,Türkiye,Cabbage,kg,0.49,1
+2025-02-01,Türkiye,Cabbage,kg,0.44,1
+2025-03-01,Türkiye,Cabbage,kg,0.52,1
+2025-04-01,Türkiye,Cabbage,kg,0.41,1
+2025-05-01,Türkiye,Cabbage,kg,0.33,1
+2025-06-01,Türkiye,Cabbage,kg,0.31,1
+2025-07-01,Türkiye,Cabbage,kg,0.31,1
+2025-08-01,Türkiye,Cabbage,kg,0.3,1
+2025-09-01,Türkiye,Cabbage,kg,0.34,1
+2025-10-01,Türkiye,Cabbage,kg,0.38,1
+2025-11-01,Türkiye,Cabbage,kg,0.34,1
+2025-12-01,Türkiye,Cabbage,kg,0.35,1
+2026-01-01,Türkiye,Cabbage,kg,0.53,1
+2026-02-01,Türkiye,Cabbage,kg,0.7,1
+2026-03-01,Türkiye,Cabbage,kg,0.71,1
+2026-04-01,Türkiye,Cabbage,kg,0.75,1
+2026-05-01,Türkiye,Cabbage,kg,0.57,1
+2026-06-01,Türkiye,Cabbage,kg,0.35,1
+2026-07-01,Türkiye,Cabbage,kg,0.4,1
+2026-08-01,Türkiye,Cabbage,kg,0.36,1
+2026-09-01,Türkiye,Cabbage,kg,0.34,1
+2024-01-01,Iraq,Chickpeas,kg,2.297386886515652,18
+2024-02-01,Iraq,Chickpeas,kg,2.3047240257602297,18
+2024-03-01,Iraq,Chickpeas,kg,2.3435355246506457,18
+2024-04-01,Iraq,Chickpeas,kg,2.351485687087781,18
+2024-05-01,Iraq,Chickpeas,kg,2.3178453678778563,18
+2024-06-01,Iraq,Chickpeas,kg,2.3313088804935203,18
+2024-07-01,Iraq,Chickpeas,kg,2.288600970301276,18
+2024-08-01,Iraq,Chickpeas,kg,2.336979020605478,18
+2024-09-01,Iraq,Chickpeas,kg,2.3339012493039974,18
+2024-10-01,Iraq,Chickpeas,kg,2.2919784030149337,18
+2024-11-01,Iraq,Chickpeas,kg,2.3295827051779967,18
+2024-12-01,Iraq,Chickpeas,kg,2.3243072734215464,18
+2025-01-01,Iraq,Chickpeas,kg,2.318878987643688,18
+2025-02-01,Iraq,Chickpeas,kg,2.319613139903285,18
+2025-03-01,Iraq,Chickpeas,kg,2.059982203937463,18
+2025-04-01,Iraq,Chickpeas,kg,2.043944813490036,18
+2025-05-01,Iraq,Chickpeas,kg,2.10860733514205,18
+2025-06-01,Iraq,Chickpeas,kg,2.127659574468085,18
+2025-07-01,Iraq,Chickpeas,kg,2.154398563734291,18
+2025-08-01,Iraq,Chickpeas,kg,2.126980750824205,18
+2025-09-01,Iraq,Chickpeas,kg,2.1238938053097347,18
+2025-10-01,Iraq,Chickpeas,kg,2.1208907741251326,18
+2025-11-01,Iraq,Chickpeas,kg,2.115156151402877,18
+2026-01-01,Iraq,Chickpeas,kg,2.067098001116233,18
+2026-02-01,Iraq,Chickpeas,kg,1.9884471222199023,18
+2026-03-01,Iraq,Chickpeas,kg,2.0927269003585676,18
+2026-04-01,Iraq,Chickpeas,kg,1.935483870967742,15
+2026-05-01,Iraq,Chickpeas,kg,1.9575856443719413,18
+2026-06-01,Iraq,Chickpeas,kg,1.92,18
+2026-07-01,Iraq,Chickpeas,kg,2.0798668885191347,18
+2026-08-01,Iraq,Chickpeas,kg,2.029220779220779,18
+2026-09-01,Iraq,Chickpeas,kg,1.9177907051077159,18
+2026-10-01,Iraq,Chickpeas,kg,1.910828025477707,3
+2024-01-01,Jordan,Chickpeas,kg,2.5700000000000003,12
+2024-02-01,Jordan,Chickpeas,kg,2.5700000000000003,12
+2024-03-01,Jordan,Chickpeas,kg,2.885,12
+2024-04-01,Jordan,Chickpeas,kg,2.73,12
+2024-05-01,Jordan,Chickpeas,kg,2.765,12
+2024-06-01,Jordan,Chickpeas,kg,2.8200000000000003,12
+2024-07-01,Jordan,Chickpeas,kg,2.915,12
+2024-08-01,Jordan,Chickpeas,kg,2.895,12
+2024-09-01,Jordan,Chickpeas,kg,2.92,12
+2024-10-01,Jordan,Chickpeas,kg,2.9050000000000002,12
+2024-11-01,Jordan,Chickpeas,kg,2.96,12
+2024-12-01,Jordan,Chickpeas,kg,2.96,12
+2025-01-01,Jordan,Chickpeas,kg,2.875,12
+2025-02-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-03-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-04-01,Jordan,Chickpeas,kg,2.84,12
+2025-05-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-06-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-07-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-08-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-09-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-10-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-11-01,Jordan,Chickpeas,kg,2.8499999999999996,12
+2025-12-01,Jordan,Chickpeas,kg,2.84,12
+2026-01-01,Jordan,Chickpeas,kg,2.86,12
+2026-02-01,Jordan,Chickpeas,kg,2.86,12
+2026-03-01,Jordan,Chickpeas,kg,2.86,12
+2026-04-01,Jordan,Chickpeas,kg,2.86,12
+2026-05-01,Jordan,Chickpeas,kg,2.83,12
+2026-06-01,Jordan,Chickpeas,kg,2.83,12
+2026-07-01,Jordan,Chickpeas,kg,2.8449999999999998,12
+2026-08-01,Jordan,Chickpeas,kg,2.865,12
+2024-01-01,Türkiye,Chickpeas,kg,1.59,1
+2024-02-01,Türkiye,Chickpeas,kg,1.68,1
+2024-03-01,Türkiye,Chickpeas,kg,1.64,1
+2024-04-01,Türkiye,Chickpeas,kg,1.64,1
+2024-05-01,Türkiye,Chickpeas,kg,1.7,1
+2024-06-01,Türkiye,Chickpeas,kg,1.67,1
+2024-07-01,Türkiye,Chickpeas,kg,1.66,1
+2024-08-01,Türkiye,Chickpeas,kg,1.66,1
+2024-09-01,Türkiye,Chickpeas,kg,1.64,1
+2024-10-01,Türkiye,Chickpeas,kg,1.65,1
+2024-11-01,Türkiye,Chickpeas,kg,1.65,1
+2024-12-01,Türkiye,Chickpeas,kg,1.66,1
+2025-01-01,Türkiye,Chickpeas,kg,1.65,1
+2025-02-01,Türkiye,Chickpeas,kg,1.65,1
+2025-03-01,Türkiye,Chickpeas,kg,1.62,1
+2025-04-01,Türkiye,Chickpeas,kg,1.59,1
+2025-05-01,Türkiye,Chickpeas,kg,1.62,1
+2025-06-01,Türkiye,Chickpeas,kg,1.6,1
+2025-07-01,Türkiye,Chickpeas,kg,1.6,1
+2025-08-01,Türkiye,Chickpeas,kg,1.62,1
+2025-09-01,Türkiye,Chickpeas,kg,1.61,1
+2025-10-01,Türkiye,Chickpeas,kg,1.69,1
+2025-11-01,Türkiye,Chickpeas,kg,1.73,1
+2025-12-01,Türkiye,Chickpeas,kg,1.75,1
+2026-01-01,Türkiye,Chickpeas,kg,1.73,1
+2026-02-01,Türkiye,Chickpeas,kg,1.76,1
+2026-03-01,Türkiye,Chickpeas,kg,1.73,1
+2026-04-01,Türkiye,Chickpeas,kg,1.74,1
+2026-05-01,Türkiye,Chickpeas,kg,1.74,1
+2026-06-01,Türkiye,Chickpeas,kg,1.71,1
+2026-07-01,Türkiye,Chickpeas,kg,1.67,1
+2026-08-01,Türkiye,Chickpeas,kg,1.66,1
+2026-09-01,Türkiye,Chickpeas,kg,1.67,1
+2024-04-01,Egypt,Eggs,egg,0.12,1
+2024-05-01,Egypt,Eggs,egg,0.11,1
+2024-06-01,Egypt,Eggs,egg,0.11,1
+2024-07-01,Egypt,Eggs,egg,0.11,1
+2024-08-01,Egypt,Eggs,egg,0.11,1
+2024-09-01,Egypt,Eggs,egg,0.12,1
+2024-10-01,Egypt,Eggs,egg,0.12,1
+2024-11-01,Egypt,Eggs,egg,0.12,1
+2024-12-01,Egypt,Eggs,egg,0.11,1
+2025-01-01,Egypt,Eggs,egg,0.11,1
+2025-02-01,Egypt,Eggs,egg,0.12,1
+2025-03-01,Egypt,Eggs,egg,0.12,1
+2025-04-01,Egypt,Eggs,egg,0.11,1
+2025-05-01,Egypt,Eggs,egg,0.1,1
+2025-06-01,Egypt,Eggs,egg,0.1,1
+2025-07-01,Egypt,Eggs,egg,0.1,1
+2025-08-01,Egypt,Eggs,egg,0.11,1
+2025-09-01,Egypt,Eggs,egg,0.11,1
+2025-10-01,Egypt,Eggs,egg,0.12,1
+2025-11-01,Egypt,Eggs,egg,0.11,1
+2025-12-01,Egypt,Eggs,egg,0.11,1
+2026-01-01,Egypt,Eggs,egg,0.11,1
+2026-02-01,Egypt,Eggs,egg,0.11,1
+2026-03-01,Egypt,Eggs,egg,0.097,1
+2026-05-01,Egypt,Eggs,egg,0.087,1
+2026-06-01,Egypt,Eggs,egg,0.079,1
+2026-07-01,Egypt,Eggs,egg,0.079,1
+2026-08-01,Egypt,Eggs,egg,0.082,1
+2024-01-01,Iraq,Eggs,egg,0.15090757721954923,18
+2024-02-01,Iraq,Eggs,egg,0.13337876932126974,18
+2024-03-01,Iraq,Eggs,egg,0.13391631569432264,18
+2024-04-01,Iraq,Eggs,egg,0.12312730899118333,18
+2024-05-01,Iraq,Eggs,egg,0.10746367519163708,18
+2024-06-01,Iraq,Eggs,egg,0.1049686767729903,18
+2024-07-01,Iraq,Eggs,egg,0.10051463493084593,18
+2024-08-01,Iraq,Eggs,egg,0.10179324190181128,18
+2024-09-01,Iraq,Eggs,egg,0.10579240948630833,18
+2024-10-01,Iraq,Eggs,egg,0.1146623315532301,18
+2024-11-01,Iraq,Eggs,egg,0.12515405752294362,18
+2024-12-01,Iraq,Eggs,egg,0.12750485614198198,18
+2025-01-01,Iraq,Eggs,egg,0.12157551263789049,18
+2025-02-01,Iraq,Eggs,egg,0.11467633816908454,18
+2025-03-01,Iraq,Eggs,egg,0.11706155204671634,18
+2025-04-01,Iraq,Eggs,egg,0.11309827967978198,18
+2025-05-01,Iraq,Eggs,egg,0.12679981350539568,18
+2025-06-01,Iraq,Eggs,egg,0.12872340425531914,18
+2025-07-01,Iraq,Eggs,egg,0.12280071813285456,18
+2025-08-01,Iraq,Eggs,egg,0.12301038675599987,18
+2025-09-01,Iraq,Eggs,egg,0.14159292035398233,18
+2025-10-01,Iraq,Eggs,egg,0.14139271827500885,18
+2025-11-01,Iraq,Eggs,egg,0.1453973614602098,18
+2026-01-01,Iraq,Eggs,egg,0.14199367008656547,18
+2026-02-01,Iraq,Eggs,egg,0.13867054634794068,18
+2026-03-01,Iraq,Eggs,egg,0.12381628864839911,18
+2026-04-01,Iraq,Eggs,egg,0.14,15
+2026-05-01,Iraq,Eggs,egg,0.1468189233278956,18
+2026-06-01,Iraq,Eggs,egg,0.128,18
+2026-07-01,Iraq,Eggs,egg,0.13311148086522462,18
+2026-08-01,Iraq,Eggs,egg,0.1406926406926407,18
+2026-09-01,Iraq,Eggs,egg,0.13850710648000172,18
+2026-10-01,Iraq,Eggs,egg,0.15923566878980894,3
+2024-01-01,Türkiye,Eggs,egg,0.12,1
+2024-02-01,Türkiye,Eggs,egg,0.11,1
+2024-03-01,Türkiye,Eggs,egg,0.094,1
+2024-06-01,Türkiye,Eggs,egg,0.075,1
+2024-09-01,Türkiye,Eggs,egg,0.11,1
+2024-12-01,Türkiye,Eggs,egg,0.14,1
+2025-01-01,Türkiye,Eggs,egg,0.14,1
+2025-02-01,Türkiye,Eggs,egg,0.14,1
+2025-04-01,Türkiye,Eggs,egg,0.15,1
+2025-05-01,Türkiye,Eggs,egg,0.12,1
+2025-10-01,Türkiye,Eggs,egg,0.14,1
+2025-12-01,Türkiye,Eggs,egg,0.12,1
+2026-01-01,Türkiye,Eggs,egg,0.12,1
+2026-04-01,Türkiye,Eggs,egg,0.1,1
+2026-09-01,Türkiye,Eggs,egg,0.11,1
+2024-04-01,Egypt,Lentils,kg,1.28,1
+2024-05-01,Egypt,Lentils,kg,1.28,1
+2024-06-01,Egypt,Lentils,kg,1.24,1
+2024-07-01,Egypt,Lentils,kg,1.26,1
+2024-08-01,Egypt,Lentils,kg,1.25,1
+2024-09-01,Egypt,Lentils,kg,1.26,1
+2024-10-01,Egypt,Lentils,kg,1.27,1
+2024-11-01,Egypt,Lentils,kg,1.25,1
+2024-12-01,Egypt,Lentils,kg,1.22,1
+2025-01-01,Egypt,Lentils,kg,1.22,1
+2025-02-01,Egypt,Lentils,kg,1.22,1
+2025-03-01,Egypt,Lentils,kg,1.22,1
+2025-04-01,Egypt,Lentils,kg,1.23,1
+2025-05-01,Egypt,Lentils,kg,1.24,1
+2025-06-01,Egypt,Lentils,kg,1.23,1
+2025-07-01,Egypt,Lentils,kg,1.26,1
+2025-08-01,Egypt,Lentils,kg,1.29,1
+2025-09-01,Egypt,Lentils,kg,1.29,1
+2025-10-01,Egypt,Lentils,kg,1.31,1
+2025-11-01,Egypt,Lentils,kg,1.31,1
+2025-12-01,Egypt,Lentils,kg,1.31,1
+2026-01-01,Egypt,Lentils,kg,1.34,1
+2026-02-01,Egypt,Lentils,kg,1.35,1
+2026-03-01,Egypt,Lentils,kg,1.22,1
+2026-05-01,Egypt,Lentils,kg,1.23,1
+2026-06-01,Egypt,Lentils,kg,1.02,1
+2026-07-01,Egypt,Lentils,kg,1.29,1
+2026-08-01,Egypt,Lentils,kg,1.29,1
+2024-01-01,Iraq,Lentils,kg,1.495421636133301,18
+2024-02-01,Iraq,Lentils,kg,1.4305158630862231,18
+2024-03-01,Iraq,Lentils,kg,1.339163156943226,18
+2024-04-01,Iraq,Lentils,kg,1.359896647854763,18
+2024-05-01,Iraq,Lentils,kg,1.350227420402859,18
+2024-06-01,Iraq,Lentils,kg,1.3663348750145172,18
+2024-07-01,Iraq,Lentils,kg,1.340195132411279,18
+2024-08-01,Iraq,Lentils,kg,1.3354165832031304,18
+2024-09-01,Iraq,Lentils,kg,1.3336578567451414,18
+2024-10-01,Iraq,Lentils,kg,1.3097019445799623,18
+2024-11-01,Iraq,Lentils,kg,1.3311901172445697,18
+2024-12-01,Iraq,Lentils,kg,1.3281755848123122,18
+2025-01-01,Iraq,Lentils,kg,1.3250737072249645,18
+2025-02-01,Iraq,Lentils,kg,1.3340003335000834,18
+2025-03-01,Iraq,Lentils,kg,1.3533127404244665,18
+2025-04-01,Iraq,Lentils,kg,1.362629875660024,18
+2025-05-01,Iraq,Lentils,kg,1.4057382234280331,18
+2025-06-01,Iraq,Lentils,kg,1.4184397163120568,18
+2025-07-01,Iraq,Lentils,kg,1.3464991023339317,18
+2025-08-01,Iraq,Lentils,kg,1.276188450494523,18
+2025-09-01,Iraq,Lentils,kg,1.327433628318584,18
+2025-10-01,Iraq,Lentils,kg,1.4139271827500883,18
+2025-11-01,Iraq,Lentils,kg,1.3023897739250598,18
+2026-01-01,Iraq,Lentils,kg,1.2985612997912233,18
+2026-02-01,Iraq,Lentils,kg,1.1907020212564996,18
+2026-03-01,Iraq,Lentils,kg,1.2800174244911626,18
+2026-04-01,Iraq,Lentils,kg,1.2580645161290323,16
+2026-05-01,Iraq,Lentils,kg,1.3050570962479608,18
+2026-06-01,Iraq,Lentils,kg,1.28,18
+2026-07-01,Iraq,Lentils,kg,1.3311148086522462,18
+2026-08-01,Iraq,Lentils,kg,1.2987012987012987,18
+2026-09-01,Iraq,Lentils,kg,1.2785271367384774,18
+2026-10-01,Iraq,Lentils,kg,1.2738853503184713,3
+2024-01-01,Jordan,Lentils,kg,1.8250000000000002,12
+2024-02-01,Jordan,Lentils,kg,1.815,12
+2024-03-01,Jordan,Lentils,kg,1.8,12
+2024-04-01,Jordan,Lentils,kg,1.815,12
+2024-05-01,Jordan,Lentils,kg,1.815,12
+2024-06-01,Jordan,Lentils,kg,1.815,12
+2024-07-01,Jordan,Lentils,kg,1.855,12
+2024-08-01,Jordan,Lentils,kg,1.855,12
+2024-09-01,Jordan,Lentils,kg,1.855,12
+2024-10-01,Jordan,Lentils,kg,1.84,12
+2024-11-01,Jordan,Lentils,kg,1.855,12
+2024-12-01,Jordan,Lentils,kg,1.855,12
+2025-01-01,Jordan,Lentils,kg,1.855,12
+2025-02-01,Jordan,Lentils,kg,1.8250000000000002,12
+2025-03-01,Jordan,Lentils,kg,1.8250000000000002,12
+2025-04-01,Jordan,Lentils,kg,1.8250000000000002,12
+2025-05-01,Jordan,Lentils,kg,1.84,12
+2025-06-01,Jordan,Lentils,kg,1.83,12
+2025-07-01,Jordan,Lentils,kg,1.83,12
+2025-08-01,Jordan,Lentils,kg,1.83,12
+2025-09-01,Jordan,Lentils,kg,1.835,12
+2025-10-01,Jordan,Lentils,kg,1.8450000000000002,12
+2025-11-01,Jordan,Lentils,kg,1.8250000000000002,12
+2025-12-01,Jordan,Lentils,kg,1.8250000000000002,12
+2026-01-01,Jordan,Lentils,kg,1.8250000000000002,12
+2026-02-01,Jordan,Lentils,kg,1.8250000000000002,12
+2026-03-01,Jordan,Lentils,kg,1.8250000000000002,12
+2026-04-01,Jordan,Lentils,kg,1.815,12
+2026-05-01,Jordan,Lentils,kg,1.775,12
+2026-06-01,Jordan,Lentils,kg,1.775,12
+2026-07-01,Jordan,Lentils,kg,1.775,12
+2026-08-01,Jordan,Lentils,kg,1.775,12
+2024-01-01,Türkiye,Lentils,kg,1.62,1
+2024-02-01,Türkiye,Lentils,kg,1.71,1
+2024-03-01,Türkiye,Lentils,kg,1.68,1
+2024-04-01,Türkiye,Lentils,kg,1.68,1
+2024-05-01,Türkiye,Lentils,kg,1.74,1
+2024-06-01,Türkiye,Lentils,kg,1.71,1
+2024-07-01,Türkiye,Lentils,kg,1.7,1
+2024-08-01,Türkiye,Lentils,kg,1.69,1
+2024-09-01,Türkiye,Lentils,kg,1.68,1
+2024-10-01,Türkiye,Lentils,kg,1.69,1
+2024-11-01,Türkiye,Lentils,kg,1.68,1
+2024-12-01,Türkiye,Lentils,kg,1.7,1
+2025-01-01,Türkiye,Lentils,kg,1.68,1
+2025-02-01,Türkiye,Lentils,kg,1.69,1
+2025-03-01,Türkiye,Lentils,kg,1.65,1
+2025-04-01,Türkiye,Lentils,kg,1.63,1
+2025-05-01,Türkiye,Lentils,kg,1.65,1
+2025-06-01,Türkiye,Lentils,kg,1.64,1
+2025-07-01,Türkiye,Lentils,kg,1.63,1
+2025-08-01,Türkiye,Lentils,kg,1.65,1
+2025-09-01,Türkiye,Lentils,kg,1.64,1
+2025-10-01,Türkiye,Lentils,kg,1.72,1
+2025-11-01,Türkiye,Lentils,kg,1.76,1
+2025-12-01,Türkiye,Lentils,kg,1.78,1
+2026-01-01,Türkiye,Lentils,kg,1.76,1
+2026-02-01,Türkiye,Lentils,kg,1.79,1
+2026-03-01,Türkiye,Lentils,kg,1.77,1
+2026-04-01,Türkiye,Lentils,kg,1.77,1
+2026-05-01,Türkiye,Lentils,kg,1.77,1
+2026-06-01,Türkiye,Lentils,kg,1.74,1
+2026-07-01,Türkiye,Lentils,kg,1.7,1
+2026-08-01,Türkiye,Lentils,kg,1.7,1
+2026-09-01,Türkiye,Lentils,kg,1.7,1
+2024-01-01,Iraq,Milk (powder),kg,4.430674709708757,18
+2024-02-01,Iraq,Milk (powder),kg,4.444824906823301,18
+2024-03-01,Iraq,Milk (powder),kg,4.519675654683388,18
+2024-04-01,Iraq,Milk (powder),kg,4.589651186509825,18
+2024-05-01,Iraq,Milk (powder),kg,4.680047168676149,18
+2024-06-01,Iraq,Milk (powder),kg,4.6398455130701315,18
+2024-07-01,Iraq,Milk (powder),kg,4.355634180336658,18
+2024-08-01,Iraq,Milk (powder),kg,4.340103895410174,18
+2024-09-01,Iraq,Milk (powder),kg,4.33438803442171,18
+2024-10-01,Iraq,Milk (powder),kg,4.330463994656416,18
+2024-11-01,Iraq,Milk (powder),kg,4.326367881044852,18
+2024-12-01,Iraq,Milk (powder),kg,4.434390893142741,18
+2025-01-01,Iraq,Milk (powder),kg,4.370601031349036,18
+2025-02-01,Iraq,Milk (powder),kg,4.502251125562782,18
+2025-03-01,Iraq,Milk (powder),kg,4.70930278455374,18
+2025-04-01,Iraq,Milk (powder),kg,4.769204564810083,18
+2025-05-01,Iraq,Milk (powder),kg,4.920083781998116,18
+2025-06-01,Iraq,Milk (powder),kg,4.964539007092198,18
+2025-07-01,Iraq,Milk (powder),kg,4.847396768402154,18
+2025-08-01,Iraq,Milk (powder),kg,4.909780566485873,18
+2025-09-01,Iraq,Milk (powder),kg,4.955752212389381,18
+2025-10-01,Iraq,Milk (powder),kg,4.948745139625309,18
+2025-11-01,Iraq,Milk (powder),kg,4.93536435327338,18
+2026-01-01,Iraq,Milk (powder),kg,4.7702305732981465,18
+2026-02-01,Iraq,Milk (powder),kg,4.568689248797817,18
+2026-03-01,Iraq,Milk (powder),kg,4.358149146275785,18
+2026-04-01,Iraq,Milk (powder),kg,14.335483870967742,15
+2026-05-01,Iraq,Milk (powder),kg,13.761827079934747,18
+2026-06-01,Iraq,Milk (powder),kg,5.226666666666667,18
+2026-07-01,Iraq,Milk (powder),kg,5.435385468663339,18
+2026-08-01,Iraq,Milk (powder),kg,5.303030303030304,18
+2026-09-01,Iraq,Milk (powder),kg,5.2206524750154495,18
+2026-10-01,Iraq,Milk (powder),kg,5.3078556263269645,3
+2024-01-01,Jordan,Milk (powder),kg,7.199999999999999,12
+2024-02-01,Jordan,Milk (powder),kg,7.1875,12
+2024-03-01,Jordan,Milk (powder),kg,7.1875,12
+2024-04-01,Jordan,Milk (powder),kg,7.1875,12
+2024-05-01,Jordan,Milk (powder),kg,7.14375,12
+2024-06-01,Jordan,Milk (powder),kg,7.15,12
+2024-07-01,Jordan,Milk (powder),kg,7.15,12
+2024-08-01,Jordan,Milk (powder),kg,7.15,12
+2024-09-01,Jordan,Milk (powder),kg,7.106249999999999,12
+2024-10-01,Jordan,Milk (powder),kg,7.09375,12
+2024-11-01,Jordan,Milk (powder),kg,7.06875,12
+2024-12-01,Jordan,Milk (powder),kg,7.0375,12
+2025-01-01,Jordan,Milk (powder),kg,7.0375,12
+2025-02-01,Jordan,Milk (powder),kg,7.025,12
+2025-03-01,Jordan,Milk (powder),kg,7.01875,12
+2025-04-01,Jordan,Milk (powder),kg,7.01875,12
+2025-05-01,Jordan,Milk (powder),kg,7.01875,12
+2025-06-01,Jordan,Milk (powder),kg,6.999999999999999,12
+2025-07-01,Jordan,Milk (powder),kg,6.999999999999999,12
+2025-08-01,Jordan,Milk (powder),kg,6.987499999999999,12
+2025-09-01,Jordan,Milk (powder),kg,6.987499999999999,12
+2025-10-01,Jordan,Milk (powder),kg,6.968749999999999,12
+2025-11-01,Jordan,Milk (powder),kg,6.968749999999999,12
+2025-12-01,Jordan,Milk (powder),kg,6.96875,12
+2026-01-01,Jordan,Milk (powder),kg,6.96875,12
+2026-02-01,Jordan,Milk (powder),kg,6.96875,12
+2026-03-01,Jordan,Milk (powder),kg,6.987499999999999,12
+2026-04-01,Jordan,Milk (powder),kg,7.00625,12
+2026-05-01,Jordan,Milk (powder),kg,6.999999999999999,12
+2026-06-01,Jordan,Milk (powder),kg,6.999999999999999,12
+2026-07-01,Jordan,Milk (powder),kg,6.94375,12
+2026-08-01,Jordan,Milk (powder),kg,6.94375,12
+2024-01-01,Türkiye,Oil (sunflower),litre,1.85,1
+2024-02-01,Türkiye,Oil (sunflower),litre,1.91,1
+2024-03-01,Türkiye,Oil (sunflower),litre,1.85,1
+2024-04-01,Türkiye,Oil (sunflower),litre,1.87,1
+2024-05-01,Türkiye,Oil (sunflower),litre,1.89,1
+2024-06-01,Türkiye,Oil (sunflower),litre,1.87,1
+2024-07-01,Türkiye,Oil (sunflower),litre,1.9,1
+2024-08-01,Türkiye,Oil (sunflower),litre,1.88,1
+2024-09-01,Türkiye,Oil (sunflower),litre,1.95,1
+2024-10-01,Türkiye,Oil (sunflower),litre,2.09,1
+2024-11-01,Türkiye,Oil (sunflower),litre,2.11,1
+2024-12-01,Türkiye,Oil (sunflower),litre,2.12,1
+2025-01-01,Türkiye,Oil (sunflower),litre,2.12,1
+2025-02-01,Türkiye,Oil (sunflower),litre,2.07,1
+2025-03-01,Türkiye,Oil (sunflower),litre,2.07,1
+2025-04-01,Türkiye,Oil (sunflower),litre,2.04,1
+2025-05-01,Türkiye,Oil (sunflower),litre,2.04,1
+2025-06-01,Türkiye,Oil (sunflower),litre,2.03,1
+2025-07-01,Türkiye,Oil (sunflower),litre,2.03,1
+2025-08-01,Türkiye,Oil (sunflower),litre,2.04,1
+2025-09-01,Türkiye,Oil (sunflower),litre,2.21,1
+2025-10-01,Türkiye,Oil (sunflower),litre,2.24,1
+2025-11-01,Türkiye,Oil (sunflower),litre,2.3,1
+2025-12-01,Türkiye,Oil (sunflower),litre,2.28,1
+2026-01-01,Türkiye,Oil (sunflower),litre,2.27,1
+2026-02-01,Türkiye,Oil (sunflower),litre,2.35,1
+2026-03-01,Türkiye,Oil (sunflower),litre,2.29,1
+2026-04-01,Türkiye,Oil (sunflower),litre,2.32,1
+2026-05-01,Türkiye,Oil (sunflower),litre,2.3,1
+2026-06-01,Türkiye,Oil (sunflower),litre,2.31,1
+2026-07-01,Türkiye,Oil (sunflower),litre,2.21,1
+2026-08-01,Türkiye,Oil (sunflower),litre,2.27,1
+2026-09-01,Türkiye,Oil (sunflower),litre,2.28,1
+2024-04-01,Egypt,Pasta (spaghetti),kg,0.59,1
+2024-05-01,Egypt,Pasta (spaghetti),kg,0.59,1
+2024-06-01,Egypt,Pasta (spaghetti),kg,0.58,1
+2024-07-01,Egypt,Pasta (spaghetti),kg,0.58,1
+2024-08-01,Egypt,Pasta (spaghetti),kg,0.57,1
+2024-09-01,Egypt,Pasta (spaghetti),kg,0.58,1
+2024-10-01,Egypt,Pasta (spaghetti),kg,0.58,1
+2024-11-01,Egypt,Pasta (spaghetti),kg,0.57,1
+2024-12-01,Egypt,Pasta (spaghetti),kg,0.56,1
+2025-02-01,Egypt,Pasta (spaghetti),kg,0.56,1
+2025-03-01,Egypt,Pasta (spaghetti),kg,0.56,1
+2025-04-01,Egypt,Pasta (spaghetti),kg,0.56,1
+2025-05-01,Egypt,Pasta (spaghetti),kg,0.57,1
+2025-06-01,Egypt,Pasta (spaghetti),kg,0.56,1
+2025-07-01,Egypt,Pasta (spaghetti),kg,0.57,1
+2025-08-01,Egypt,Pasta (spaghetti),kg,0.59,1
+2025-09-01,Egypt,Pasta (spaghetti),kg,0.59,1
+2025-10-01,Egypt,Pasta (spaghetti),kg,0.6,1
+2025-11-01,Egypt,Pasta (spaghetti),kg,0.61,1
+2025-12-01,Egypt,Pasta (spaghetti),kg,0.6,1
+2026-01-01,Egypt,Pasta (spaghetti),kg,0.61,1
+2026-02-01,Egypt,Pasta (spaghetti),kg,0.61,1
+2026-03-01,Egypt,Pasta (spaghetti),kg,0.55,1
+2024-01-01,Iraq,Pasta (spaghetti),kg,1.3127925065803725,18
+2024-02-01,Iraq,Pasta (spaghetti),kg,1.3169851575772742,18
+2024-03-01,Iraq,Pasta (spaghetti),kg,1.339163156943226,18
+2024-04-01,Iraq,Pasta (spaghetti),kg,1.359896647854763,18
+2024-05-01,Iraq,Pasta (spaghetti),kg,1.375180062639452,18
+2024-06-01,Iraq,Pasta (spaghetti),kg,1.3663348750145172,18
+2024-07-01,Iraq,Pasta (spaghetti),kg,1.340195132411279,18
+2024-08-01,Iraq,Pasta (spaghetti),kg,1.3354165832031304,18
+2024-09-01,Iraq,Pasta (spaghetti),kg,1.3336578567451414,18
+2024-10-01,Iraq,Pasta (spaghetti),kg,1.3097019445799623,18
+2024-11-01,Iraq,Pasta (spaghetti),kg,1.3311901172445697,18
+2024-12-01,Iraq,Pasta (spaghetti),kg,1.3281755848123122,18
+2025-01-01,Iraq,Pasta (spaghetti),kg,1.3250737072249645,18
+2025-02-01,Iraq,Pasta (spaghetti),kg,1.3340003335000834,18
+2025-03-01,Iraq,Pasta (spaghetti),kg,1.3533127404244665,18
+2025-04-01,Iraq,Pasta (spaghetti),kg,1.362629875660024,18
+2025-05-01,Iraq,Pasta (spaghetti),kg,1.4057382234280331,18
+2025-06-01,Iraq,Pasta (spaghetti),kg,1.4627659574468086,18
+2025-07-01,Iraq,Pasta (spaghetti),kg,1.436265709156194,18
+2025-08-01,Iraq,Pasta (spaghetti),kg,1.4179871672161366,18
+2025-09-01,Iraq,Pasta (spaghetti),kg,1.415929203539823,18
+2025-10-01,Iraq,Pasta (spaghetti),kg,1.4139271827500883,18
+2025-11-01,Iraq,Pasta (spaghetti),kg,1.4101041009352515,18
+2026-01-01,Iraq,Pasta (spaghetti),kg,1.4469686007813631,18
+2026-02-01,Iraq,Pasta (spaghetti),kg,1.5528844082547066,18
+2026-03-01,Iraq,Pasta (spaghetti),kg,1.4059873932506104,18
+2026-04-01,Iraq,Pasta (spaghetti),kg,1.935483870967742,15
+2026-05-01,Iraq,Pasta (spaghetti),kg,1.761827079934747,18
+2026-06-01,Iraq,Pasta (spaghetti),kg,1.728,18
+2026-07-01,Iraq,Pasta (spaghetti),kg,1.7970049916805324,18
+2026-08-01,Iraq,Pasta (spaghetti),kg,1.7532467532467533,18
+2026-09-01,Iraq,Pasta (spaghetti),kg,1.7260116345969443,18
+2026-10-01,Iraq,Pasta (spaghetti),kg,1.910828025477707,3
+2024-01-01,Jordan,Pasta (spaghetti),kg,1.8000000000000003,12
+2024-02-01,Jordan,Pasta (spaghetti),kg,1.7833333333333337,12
+2024-03-01,Jordan,Pasta (spaghetti),kg,1.7833333333333337,12
+2024-04-01,Jordan,Pasta (spaghetti),kg,1.7833333333333337,12
+2024-05-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2024-06-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2024-07-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2024-08-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2024-09-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2024-10-01,Jordan,Pasta (spaghetti),kg,1.7833333333333334,12
+2024-11-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2024-12-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-01-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-02-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-03-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-04-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-05-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-06-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-07-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-08-01,Jordan,Pasta (spaghetti),kg,1.7666666666666668,12
+2025-09-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2025-10-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2025-11-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2025-12-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2026-01-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2026-02-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2026-03-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2026-04-01,Jordan,Pasta (spaghetti),kg,1.7166666666666668,12
+2026-05-01,Jordan,Pasta (spaghetti),kg,1.7333333333333334,12
+2026-06-01,Jordan,Pasta (spaghetti),kg,1.7000000000000002,12
+2026-07-01,Jordan,Pasta (spaghetti),kg,1.7000000000000002,12
+2026-08-01,Jordan,Pasta (spaghetti),kg,1.7000000000000002,12
+2024-01-01,Türkiye,Pasta (spaghetti),kg,0.85,1
+2024-02-01,Türkiye,Pasta (spaghetti),kg,0.91,1
+2024-03-01,Türkiye,Pasta (spaghetti),kg,0.87,1
+2024-04-01,Türkiye,Pasta (spaghetti),kg,0.86,1
+2024-05-01,Türkiye,Pasta (spaghetti),kg,0.88,1
+2024-06-01,Türkiye,Pasta (spaghetti),kg,0.89,1
+2024-07-01,Türkiye,Pasta (spaghetti),kg,0.9,1
+2024-08-01,Türkiye,Pasta (spaghetti),kg,0.88,1
+2024-09-01,Türkiye,Pasta (spaghetti),kg,0.87,1
+2024-10-01,Türkiye,Pasta (spaghetti),kg,0.91,1
+2024-11-01,Türkiye,Pasta (spaghetti),kg,0.94,1
+2024-12-01,Türkiye,Pasta (spaghetti),kg,0.93,1
+2025-01-01,Türkiye,Pasta (spaghetti),kg,0.94,1
+2025-02-01,Türkiye,Pasta (spaghetti),kg,0.98,1
+2025-03-01,Türkiye,Pasta (spaghetti),kg,0.97,1
+2025-04-01,Türkiye,Pasta (spaghetti),kg,0.92,1
+2025-05-01,Türkiye,Pasta (spaghetti),kg,0.97,1
+2025-06-01,Türkiye,Pasta (spaghetti),kg,0.98,1
+2025-07-01,Türkiye,Pasta (spaghetti),kg,0.99,1
+2025-08-01,Türkiye,Pasta (spaghetti),kg,0.98,1
+2025-09-01,Türkiye,Pasta (spaghetti),kg,0.96,1
+2025-10-01,Türkiye,Pasta (spaghetti),kg,1.02,1
+2025-11-01,Türkiye,Pasta (spaghetti),kg,0.98,1
+2025-12-01,Türkiye,Pasta (spaghetti),kg,0.98,1
+2026-01-01,Türkiye,Pasta (spaghetti),kg,1.0,1
+2026-02-01,Türkiye,Pasta (spaghetti),kg,1.0,1
+2026-03-01,Türkiye,Pasta (spaghetti),kg,0.99,1
+2026-04-01,Türkiye,Pasta (spaghetti),kg,0.98,1
+2026-05-01,Türkiye,Pasta (spaghetti),kg,1.01,1
+2026-06-01,Türkiye,Pasta (spaghetti),kg,1.02,1
+2026-07-01,Türkiye,Pasta (spaghetti),kg,0.97,1
+2026-08-01,Türkiye,Pasta (spaghetti),kg,1.0,1
+2026-09-01,Türkiye,Pasta (spaghetti),kg,1.02,1
+2024-01-01,Iraq,Potatoes,kg,0.49229718996763966,18
+2024-02-01,Iraq,Potatoes,kg,0.5052218461497939,18
+2024-03-01,Iraq,Potatoes,kg,0.5480860010579389,18
+2024-04-01,Iraq,Potatoes,kg,0.5496226286802203,18
+2024-05-01,Iraq,Potatoes,kg,0.5739142093917923,18
+2024-06-01,Iraq,Potatoes,kg,0.5220526448827343,18
+2024-07-01,Iraq,Potatoes,kg,0.5220261070011794,18
+2024-08-01,Iraq,Potatoes,kg,0.6111667534687446,18
+2024-09-01,Iraq,Potatoes,kg,0.5834753123259994,18
+2024-10-01,Iraq,Potatoes,kg,0.5861963963550995,18
+2024-11-01,Iraq,Potatoes,kg,0.6506191698032834,18
+2024-12-01,Iraq,Potatoes,kg,0.5950027393621438,18
+2025-01-01,Iraq,Potatoes,kg,0.5348361877629444,18
+2025-02-01,Iraq,Potatoes,kg,0.5866033016508254,18
+2025-03-01,Iraq,Potatoes,kg,0.6624668861288827,18
+2025-04-01,Iraq,Potatoes,kg,0.7182183614375746,18
+2025-05-01,Iraq,Potatoes,kg,0.5917736199164991,18
+2025-06-01,Iraq,Potatoes,kg,0.5319148936170213,18
+2025-07-01,Iraq,Potatoes,kg,0.5026929982046678,18
+2025-08-01,Iraq,Potatoes,kg,0.5317451877060513,18
+2025-09-01,Iraq,Potatoes,kg,0.5309734513274337,18
+2025-10-01,Iraq,Potatoes,kg,0.5302226935312832,18
+2025-11-01,Iraq,Potatoes,kg,0.5287890378507193,18
+2026-01-01,Iraq,Potatoes,kg,0.5167745002790582,18
+2026-02-01,Iraq,Potatoes,kg,0.5302525659253072,18
+2026-03-01,Iraq,Potatoes,kg,0.6298498437972387,18
+2026-04-01,Iraq,Potatoes,kg,0.6451612903225806,16
+2026-05-01,Iraq,Potatoes,kg,0.4893964110929853,18
+2026-06-01,Iraq,Potatoes,kg,0.48,18
+2026-07-01,Iraq,Potatoes,kg,0.49916805324459235,18
+2026-08-01,Iraq,Potatoes,kg,0.521051948051948,18
+2026-09-01,Iraq,Potatoes,kg,0.6392635683692387,18
+2026-10-01,Iraq,Potatoes,kg,0.6369426751592356,3
+2024-01-01,Jordan,Potatoes,kg,0.845,12
+2024-02-01,Jordan,Potatoes,kg,0.8,12
+2024-03-01,Jordan,Potatoes,kg,0.88,12
+2024-04-01,Jordan,Potatoes,kg,1.13,12
+2024-05-01,Jordan,Potatoes,kg,0.925,12
+2024-06-01,Jordan,Potatoes,kg,0.92,12
+2024-07-01,Jordan,Potatoes,kg,0.985,12
+2024-08-01,Jordan,Potatoes,kg,1.07,12
+2024-09-01,Jordan,Potatoes,kg,1.1,12
+2024-10-01,Jordan,Potatoes,kg,1.2,12
+2024-11-01,Jordan,Potatoes,kg,1.1549999999999998,12
+2024-12-01,Jordan,Potatoes,kg,1.06,12
+2025-01-01,Jordan,Potatoes,kg,0.8999999999999999,12
+2025-02-01,Jordan,Potatoes,kg,0.81,12
+2025-03-01,Jordan,Potatoes,kg,0.735,12
+2025-04-01,Jordan,Potatoes,kg,0.815,12
+2025-05-01,Jordan,Potatoes,kg,0.79,12
+2025-06-01,Jordan,Potatoes,kg,0.755,12
+2025-07-01,Jordan,Potatoes,kg,0.755,12
+2025-08-01,Jordan,Potatoes,kg,0.805,12
+2025-09-01,Jordan,Potatoes,kg,0.77,12
+2025-10-01,Jordan,Potatoes,kg,0.745,12
+2025-11-01,Jordan,Potatoes,kg,0.715,12
+2025-12-01,Jordan,Potatoes,kg,0.685,12
+2026-01-01,Jordan,Potatoes,kg,0.69,12
+2026-02-01,Jordan,Potatoes,kg,0.7,12
+2026-03-01,Jordan,Potatoes,kg,0.705,12
+2026-04-01,Jordan,Potatoes,kg,0.765,12
+2026-05-01,Jordan,Potatoes,kg,0.78,12
+2026-06-01,Jordan,Potatoes,kg,0.74,12
+2026-07-01,Jordan,Potatoes,kg,0.76,12
+2026-08-01,Jordan,Potatoes,kg,0.79,12
+2024-01-01,Türkiye,Potatoes,kg,0.6,1
+2024-02-01,Türkiye,Potatoes,kg,0.61,1
+2024-03-01,Türkiye,Potatoes,kg,0.55,1
+2024-04-01,Türkiye,Potatoes,kg,0.57,1
+2024-05-01,Türkiye,Potatoes,kg,0.59,1
+2024-06-01,Türkiye,Potatoes,kg,0.53,1
+2024-07-01,Türkiye,Potatoes,kg,0.45,1
+2024-08-01,Türkiye,Potatoes,kg,0.4,1
+2024-09-01,Türkiye,Potatoes,kg,0.39,1
+2024-10-01,Türkiye,Potatoes,kg,0.37,1
+2024-11-01,Türkiye,Potatoes,kg,0.36,1
+2024-12-01,Türkiye,Potatoes,kg,0.39,1
+2025-01-01,Türkiye,Potatoes,kg,0.39,1
+2025-02-01,Türkiye,Potatoes,kg,0.38,1
+2025-03-01,Türkiye,Potatoes,kg,0.54,1
+2025-04-01,Türkiye,Potatoes,kg,0.6,1
+2025-05-01,Türkiye,Potatoes,kg,0.6,1
+2025-06-01,Türkiye,Potatoes,kg,0.51,1
+2025-07-01,Türkiye,Potatoes,kg,0.42,1
+2025-08-01,Türkiye,Potatoes,kg,0.37,1
+2025-09-01,Türkiye,Potatoes,kg,0.38,1
+2025-10-01,Türkiye,Potatoes,kg,0.37,1
+2025-11-01,Türkiye,Potatoes,kg,0.39,1
+2025-12-01,Türkiye,Potatoes,kg,0.41,1
+2026-01-01,Türkiye,Potatoes,kg,0.43,1
+2026-02-01,Türkiye,Potatoes,kg,0.44,1
+2026-03-01,Türkiye,Potatoes,kg,0.44,1
+2026-04-01,Türkiye,Potatoes,kg,0.49,1
+2026-05-01,Türkiye,Potatoes,kg,0.52,1
+2026-06-01,Türkiye,Potatoes,kg,0.74,1
+2026-07-01,Türkiye,Potatoes,kg,0.88,1
+2026-08-01,Türkiye,Potatoes,kg,0.83,1
+2026-09-01,Türkiye,Potatoes,kg,0.72,1
+2024-04-01,Egypt,"Rice (imported, Egyptian)",kg,0.63,1
+2024-05-01,Egypt,"Rice (imported, Egyptian)",kg,0.63,1
+2024-06-01,Egypt,"Rice (imported, Egyptian)",kg,0.61,1
+2024-07-01,Egypt,"Rice (imported, Egyptian)",kg,0.6,1
+2024-08-01,Egypt,"Rice (imported, Egyptian)",kg,0.57,1
+2024-09-01,Egypt,"Rice (imported, Egyptian)",kg,0.57,1
+2024-10-01,Egypt,"Rice (imported, Egyptian)",kg,0.58,1
+2024-11-01,Egypt,"Rice (imported, Egyptian)",kg,0.57,1
+2024-12-01,Egypt,"Rice (imported, Egyptian)",kg,0.55,1
+2025-01-01,Egypt,"Rice (imported, Egyptian)",kg,0.58,1
+2025-02-01,Egypt,"Rice (imported, Egyptian)",kg,0.58,1
+2025-03-01,Egypt,"Rice (imported, Egyptian)",kg,0.58,1
+2025-04-01,Egypt,"Rice (imported, Egyptian)",kg,0.58,1
+2025-05-01,Egypt,"Rice (imported, Egyptian)",kg,0.59,1
+2025-06-01,Egypt,"Rice (imported, Egyptian)",kg,0.58,1
+2025-07-01,Egypt,"Rice (imported, Egyptian)",kg,0.59,1
+2025-08-01,Egypt,"Rice (imported, Egyptian)",kg,0.6,1
+2025-09-01,Egypt,"Rice (imported, Egyptian)",kg,0.6,1
+2025-10-01,Egypt,"Rice (imported, Egyptian)",kg,0.61,1
+2025-11-01,Egypt,"Rice (imported, Egyptian)",kg,0.61,1
+2025-12-01,Egypt,"Rice (imported, Egyptian)",kg,0.61,1
+2026-01-01,Egypt,"Rice (imported, Egyptian)",kg,0.6,1
+2026-02-01,Egypt,"Rice (imported, Egyptian)",kg,0.61,1
+2026-03-01,Egypt,"Rice (imported, Egyptian)",kg,0.55,1
+2026-05-01,Egypt,"Rice (imported, Egyptian)",kg,0.56,1
+2026-06-01,Egypt,"Rice (imported, Egyptian)",kg,0.59,1
+2026-07-01,Egypt,"Rice (imported, Egyptian)",kg,0.59,1
+2026-08-01,Egypt,"Rice (imported, Egyptian)",kg,0.59,1
+2024-01-01,Iraq,"Rice (imported, Egyptian)",kg,1.476891569902919,18
+2024-02-01,Iraq,"Rice (imported, Egyptian)",kg,1.4816083022744335,18
+2024-03-01,Iraq,"Rice (imported, Egyptian)",kg,1.4806390486584933,18
+2024-04-01,Iraq,"Rice (imported, Egyptian)",kg,1.3797273407221051,18
+2024-05-01,Iraq,"Rice (imported, Egyptian)",kg,1.3807254762420456,18
+2024-06-01,Iraq,"Rice (imported, Egyptian)",kg,1.3663348750145172,18
+2024-07-01,Iraq,"Rice (imported, Egyptian)",kg,1.3861303205746758,18
+2024-08-01,Iraq,"Rice (imported, Egyptian)",kg,1.3650327844771177,18
+2024-09-01,Iraq,"Rice (imported, Egyptian)",kg,1.3781120072550987,18
+2024-10-01,Iraq,"Rice (imported, Egyptian)",kg,1.407402435390766,18
+2024-11-01,Iraq,"Rice (imported, Egyptian)",kg,1.4005229358510576,18
+2024-12-01,Iraq,"Rice (imported, Egyptian)",kg,1.397351396521287,18
+2025-01-01,Iraq,"Rice (imported, Egyptian)",kg,1.4780935870113332,18
+2025-02-01,Iraq,"Rice (imported, Egyptian)",kg,1.4808982268912234,18
+2025-03-01,Iraq,"Rice (imported, Egyptian)",kg,1.4416859419752126,18
+2025-04-01,Iraq,"Rice (imported, Egyptian)",kg,1.5187645489127348,18
+2025-05-01,Iraq,"Rice (imported, Egyptian)",kg,1.5814555013565375,18
+2025-06-01,Iraq,"Rice (imported, Egyptian)",kg,1.551418439716312,18
+2025-07-01,Iraq,"Rice (imported, Egyptian)",kg,1.570915619389587,18
+2025-08-01,Iraq,"Rice (imported, Egyptian)",kg,1.5085807917882788,18
+2025-09-01,Iraq,"Rice (imported, Egyptian)",kg,1.5585054080629304,18
+2025-10-01,Iraq,"Rice (imported, Egyptian)",kg,1.477750284749224,18
+2025-11-01,Iraq,"Rice (imported, Egyptian)",kg,1.552092183205425,18
+2026-01-01,Iraq,"Rice (imported, Egyptian)",kg,1.436371278362307,18
+2026-02-01,Iraq,"Rice (imported, Egyptian)",kg,1.3256314148132682,18
+2026-03-01,Iraq,"Rice (imported, Egyptian)",kg,1.3003351613878478,18
+2026-04-01,Iraq,"Rice (imported, Egyptian)",kg,1.367741935483871,15
+2026-05-01,Iraq,"Rice (imported, Egyptian)",kg,1.3539967373572592,18
+2026-06-01,Iraq,"Rice (imported, Egyptian)",kg,1.3354656,18
+2026-07-01,Iraq,"Rice (imported, Egyptian)",kg,1.3311148086522462,18
+2026-08-01,Iraq,"Rice (imported, Egyptian)",kg,1.3753607503607503,18
+2026-09-01,Iraq,"Rice (imported, Egyptian)",kg,1.4516610198384794,18
+2026-10-01,Iraq,"Rice (imported, Egyptian)",kg,1.5923566878980893,3
+2024-01-01,Jordan,"Rice (imported, Egyptian)",kg,1.9649999999999999,12
+2024-02-01,Jordan,"Rice (imported, Egyptian)",kg,1.9649999999999999,12
+2024-03-01,Jordan,"Rice (imported, Egyptian)",kg,1.995,12
+2024-04-01,Jordan,"Rice (imported, Egyptian)",kg,2.005,12
+2024-05-01,Jordan,"Rice (imported, Egyptian)",kg,2.01,12
+2024-06-01,Jordan,"Rice (imported, Egyptian)",kg,2.0149999999999997,12
+2024-07-01,Jordan,"Rice (imported, Egyptian)",kg,2.02,12
+2024-08-01,Jordan,"Rice (imported, Egyptian)",kg,2.025,12
+2024-09-01,Jordan,"Rice (imported, Egyptian)",kg,2.005,12
+2024-10-01,Jordan,"Rice (imported, Egyptian)",kg,2.005,12
+2024-11-01,Jordan,"Rice (imported, Egyptian)",kg,2.01,12
+2024-12-01,Jordan,"Rice (imported, Egyptian)",kg,2.0149999999999997,12
+2025-01-01,Jordan,"Rice (imported, Egyptian)",kg,2.0149999999999997,12
+2025-02-01,Jordan,"Rice (imported, Egyptian)",kg,2.01,12
+2025-03-01,Jordan,"Rice (imported, Egyptian)",kg,2.0,12
+2025-04-01,Jordan,"Rice (imported, Egyptian)",kg,2.0,12
+2025-05-01,Jordan,"Rice (imported, Egyptian)",kg,1.995,12
+2025-06-01,Jordan,"Rice (imported, Egyptian)",kg,1.995,12
+2025-07-01,Jordan,"Rice (imported, Egyptian)",kg,1.995,12
+2025-08-01,Jordan,"Rice (imported, Egyptian)",kg,2.0,12
+2025-09-01,Jordan,"Rice (imported, Egyptian)",kg,2.0,12
+2025-10-01,Jordan,"Rice (imported, Egyptian)",kg,2.005,12
+2025-11-01,Jordan,"Rice (imported, Egyptian)",kg,2.005,12
+2025-12-01,Jordan,"Rice (imported, Egyptian)",kg,1.9849999999999999,12
+2026-01-01,Jordan,"Rice (imported, Egyptian)",kg,1.9849999999999999,12
+2026-02-01,Jordan,"Rice (imported, Egyptian)",kg,1.9849999999999999,12
+2026-03-01,Jordan,"Rice (imported, Egyptian)",kg,1.995,12
+2026-04-01,Jordan,"Rice (imported, Egyptian)",kg,2.0,12
+2026-05-01,Jordan,"Rice (imported, Egyptian)",kg,2.005,12
+2026-06-01,Jordan,"Rice (imported, Egyptian)",kg,2.02,12
+2026-07-01,Jordan,"Rice (imported, Egyptian)",kg,2.0149999999999997,12
+2026-08-01,Jordan,"Rice (imported, Egyptian)",kg,2.0199999999999996,12
+2024-01-01,Türkiye,"Rice (imported, Egyptian)",kg,1.55,1
+2024-02-01,Türkiye,"Rice (imported, Egyptian)",kg,1.61,1
+2024-03-01,Türkiye,"Rice (imported, Egyptian)",kg,1.58,1
+2024-04-01,Türkiye,"Rice (imported, Egyptian)",kg,1.59,1
+2024-05-01,Türkiye,"Rice (imported, Egyptian)",kg,1.69,1
+2024-06-01,Türkiye,"Rice (imported, Egyptian)",kg,1.66,1
+2024-07-01,Türkiye,"Rice (imported, Egyptian)",kg,1.69,1
+2024-08-01,Türkiye,"Rice (imported, Egyptian)",kg,1.69,1
+2024-09-01,Türkiye,"Rice (imported, Egyptian)",kg,1.67,1
+2024-10-01,Türkiye,"Rice (imported, Egyptian)",kg,1.68,1
+2024-11-01,Türkiye,"Rice (imported, Egyptian)",kg,1.68,1
+2024-12-01,Türkiye,"Rice (imported, Egyptian)",kg,1.67,1
+2025-01-01,Türkiye,"Rice (imported, Egyptian)",kg,1.66,1
+2025-02-01,Türkiye,"Rice (imported, Egyptian)",kg,1.7,1
+2025-03-01,Türkiye,"Rice (imported, Egyptian)",kg,1.7,1
+2025-04-01,Türkiye,"Rice (imported, Egyptian)",kg,1.66,1
+2025-05-01,Türkiye,"Rice (imported, Egyptian)",kg,1.71,1
+2025-06-01,Türkiye,"Rice (imported, Egyptian)",kg,1.69,1
+2025-07-01,Türkiye,"Rice (imported, Egyptian)",kg,1.7,1
+2025-08-01,Türkiye,"Rice (imported, Egyptian)",kg,1.68,1
+2025-09-01,Türkiye,"Rice (imported, Egyptian)",kg,1.65,1
+2025-10-01,Türkiye,"Rice (imported, Egyptian)",kg,1.74,1
+2025-11-01,Türkiye,"Rice (imported, Egyptian)",kg,1.76,1
+2025-12-01,Türkiye,"Rice (imported, Egyptian)",kg,1.78,1
+2026-01-01,Türkiye,"Rice (imported, Egyptian)",kg,1.77,1
+2026-02-01,Türkiye,"Rice (imported, Egyptian)",kg,1.81,1
+2026-03-01,Türkiye,"Rice (imported, Egyptian)",kg,1.78,1
+2026-04-01,Türkiye,"Rice (imported, Egyptian)",kg,1.76,1
+2026-05-01,Türkiye,"Rice (imported, Egyptian)",kg,1.75,1
+2026-06-01,Türkiye,"Rice (imported, Egyptian)",kg,1.75,1
+2026-07-01,Türkiye,"Rice (imported, Egyptian)",kg,1.7,1
+2026-08-01,Türkiye,"Rice (imported, Egyptian)",kg,1.71,1
+2026-09-01,Türkiye,"Rice (imported, Egyptian)",kg,1.7,1
+2024-01-01,Iraq,Salt,kg,0.49229718996763966,18
+2024-02-01,Iraq,Salt,kg,0.4938694340914778,18
+2024-03-01,Iraq,Salt,kg,0.5021861838537098,18
+2024-04-01,Iraq,Salt,kg,0.5099612429455361,18
+2024-05-01,Iraq,Salt,kg,0.5156925234897944,18
+2024-06-01,Iraq,Salt,kg,0.512375578130444,18
+2024-07-01,Iraq,Salt,kg,0.5025731746542297,18
+2024-08-01,Iraq,Salt,kg,0.5007812187011739,18
+2024-09-01,Iraq,Salt,kg,0.519569761975414,18
+2024-10-01,Iraq,Salt,kg,0.4911382292174858,18
+2024-11-01,Iraq,Salt,kg,0.4991962939667136,18
+2024-12-01,Iraq,Salt,kg,0.49806584430461714,18
+2025-01-01,Iraq,Salt,kg,0.4969026402093617,18
+2025-02-01,Iraq,Salt,kg,0.5002501250625313,18
+2025-03-01,Iraq,Salt,kg,0.5074922776591749,18
+2025-04-01,Iraq,Salt,kg,0.510986203372509,18
+2025-05-01,Iraq,Salt,kg,0.5271518337855124,18
+2025-06-01,Iraq,Salt,kg,0.5319148936170213,18
+2025-07-01,Iraq,Salt,kg,0.5385996409335727,18
+2025-08-01,Iraq,Salt,kg,0.5317451877060513,18
+2025-09-01,Iraq,Salt,kg,0.5309734513274337,18
+2025-10-01,Iraq,Salt,kg,0.5302226935312832,18
+2025-11-01,Iraq,Salt,kg,0.5287890378507193,18
+2026-01-01,Iraq,Salt,kg,0.5167745002790582,18
+2026-02-01,Iraq,Salt,kg,0.508946355010721,18
+2026-03-01,Iraq,Salt,kg,0.4876256855204429,18
+2026-04-01,Iraq,Salt,kg,0.4838709677419355,16
+2026-05-01,Iraq,Salt,kg,0.5709624796084829,18
+2026-06-01,Iraq,Salt,kg,0.48,18
+2026-07-01,Iraq,Salt,kg,0.49916805324459235,18
+2026-08-01,Iraq,Salt,kg,0.487012987012987,18
+2026-09-01,Iraq,Salt,kg,0.47944767627692897,18
+2026-10-01,Iraq,Salt,kg,0.47770700636942676,3
+2024-01-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-02-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-03-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-04-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-05-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-06-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-07-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-08-01,Jordan,Salt,kg,0.5666666666666667,12
+2024-09-01,Jordan,Salt,kg,0.5666666666666667,12
+2024-10-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-11-01,Jordan,Salt,kg,0.5733333333333334,12
+2024-12-01,Jordan,Salt,kg,0.5733333333333334,12
+2025-01-01,Jordan,Salt,kg,0.5733333333333334,12
+2025-02-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-03-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-04-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-05-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-06-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-07-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-08-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-09-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-10-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-11-01,Jordan,Salt,kg,0.5666666666666667,12
+2025-12-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-01-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-02-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-03-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-04-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-05-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-06-01,Jordan,Salt,kg,0.5666666666666667,12
+2026-07-01,Jordan,Salt,kg,0.5599999999999999,12
+2026-08-01,Jordan,Salt,kg,0.5599999999999999,12
+2024-01-01,Türkiye,Salt,kg,0.46,1
+2024-02-01,Türkiye,Salt,kg,0.47,1
+2024-03-01,Türkiye,Salt,kg,0.46,1
+2024-04-01,Türkiye,Salt,kg,0.47,1
+2024-05-01,Türkiye,Salt,kg,0.5,1
+2024-06-01,Türkiye,Salt,kg,0.49,1
+2024-07-01,Türkiye,Salt,kg,0.51,1
+2024-08-01,Türkiye,Salt,kg,0.51,1
+2024-09-01,Türkiye,Salt,kg,0.52,1
+2024-10-01,Türkiye,Salt,kg,0.52,1
+2024-11-01,Türkiye,Salt,kg,0.52,1
+2024-12-01,Türkiye,Salt,kg,0.52,1
+2025-01-01,Türkiye,Salt,kg,0.53,1
+2025-02-01,Türkiye,Salt,kg,0.52,1
+2025-03-01,Türkiye,Salt,kg,0.52,1
+2025-04-01,Türkiye,Salt,kg,0.51,1
+2025-05-01,Türkiye,Salt,kg,0.51,1
+2025-06-01,Türkiye,Salt,kg,0.51,1
+2025-07-01,Türkiye,Salt,kg,0.52,1
+2025-08-01,Türkiye,Salt,kg,0.52,1
+2025-09-01,Türkiye,Salt,kg,0.52,1
+2025-10-01,Türkiye,Salt,kg,0.54,1
+2025-11-01,Türkiye,Salt,kg,0.54,1
+2025-12-01,Türkiye,Salt,kg,0.54,1
+2026-01-01,Türkiye,Salt,kg,0.54,1
+2026-02-01,Türkiye,Salt,kg,0.54,1
+2026-03-01,Türkiye,Salt,kg,0.55,1
+2026-04-01,Türkiye,Salt,kg,0.55,1
+2026-05-01,Türkiye,Salt,kg,0.59,1
+2026-06-01,Türkiye,Salt,kg,0.6,1
+2026-07-01,Türkiye,Salt,kg,0.6,1
+2026-08-01,Türkiye,Salt,kg,0.59,1
+2026-09-01,Türkiye,Salt,kg,0.59,1
+2024-04-01,Egypt,Sugar (white),kg,0.94,1
+2024-05-01,Egypt,Sugar (white),kg,0.95,1
+2024-06-01,Egypt,Sugar (white),kg,0.9,1
+2024-07-01,Egypt,Sugar (white),kg,0.89,1
+2024-08-01,Egypt,Sugar (white),kg,0.86,1
+2024-09-01,Egypt,Sugar (white),kg,0.87,1
+2024-10-01,Egypt,Sugar (white),kg,0.88,1
+2024-11-01,Egypt,Sugar (white),kg,0.84,1
+2024-12-01,Egypt,Sugar (white),kg,0.82,1
+2025-01-01,Egypt,Sugar (white),kg,0.82,1
+2025-02-01,Egypt,Sugar (white),kg,0.82,1
+2025-03-01,Egypt,Sugar (white),kg,0.82,1
+2025-04-01,Egypt,Sugar (white),kg,0.83,1
+2025-05-01,Egypt,Sugar (white),kg,0.84,1
+2025-06-01,Egypt,Sugar (white),kg,0.84,1
+2025-07-01,Egypt,Sugar (white),kg,0.86,1
+2025-08-01,Egypt,Sugar (white),kg,0.88,1
+2025-09-01,Egypt,Sugar (white),kg,0.89,1
+2025-10-01,Egypt,Sugar (white),kg,0.89,1
+2025-11-01,Egypt,Sugar (white),kg,0.88,1
+2025-12-01,Egypt,Sugar (white),kg,0.84,1
+2026-01-01,Egypt,Sugar (white),kg,0.85,1
+2026-02-01,Egypt,Sugar (white),kg,0.84,1
+2026-03-01,Egypt,Sugar (white),kg,1.16,1
+2024-01-01,Iraq,Sugar (white),kg,0.9845943799352793,18
+2024-02-01,Iraq,Sugar (white),kg,0.9877388681829556,18
+2024-03-01,Iraq,Sugar (white),kg,1.0043723677074197,18
+2024-04-01,Iraq,Sugar (white),kg,1.0199224858910723,18
+2024-05-01,Iraq,Sugar (white),kg,1.0175232319481833,18
+2024-06-01,Iraq,Sugar (white),kg,1.024751156260888,18
+2024-07-01,Iraq,Sugar (white),kg,1.0051463493084594,18
+2024-08-01,Iraq,Sugar (white),kg,1.0015624374023477,18
+2024-09-01,Iraq,Sugar (white),kg,1.000243392558856,18
+2024-10-01,Iraq,Sugar (white),kg,0.956400022264933,18
+2024-11-01,Iraq,Sugar (white),kg,0.9983925879334272,18
+2024-12-01,Iraq,Sugar (white),kg,0.9907758205634786,18
+2025-01-01,Iraq,Sugar (white),kg,0.9884619206943387,18
+2025-02-01,Iraq,Sugar (white),kg,0.9993096548274137,18
+2025-03-01,Iraq,Sugar (white),kg,1.0149845553183499,18
+2025-04-01,Iraq,Sugar (white),kg,1.021972406745018,18
+2025-05-01,Iraq,Sugar (white),kg,1.054303667571025,18
+2025-06-01,Iraq,Sugar (white),kg,1.0638297872340425,18
+2025-07-01,Iraq,Sugar (white),kg,1.0771992818671454,18
+2025-08-01,Iraq,Sugar (white),kg,1.0634903754121026,18
+2025-09-01,Iraq,Sugar (white),kg,1.0619469026548674,18
+2025-10-01,Iraq,Sugar (white),kg,1.0604453870625663,18
+2025-11-01,Iraq,Sugar (white),kg,1.0575780757014386,18
+2026-01-01,Iraq,Sugar (white),kg,0.9474199171782736,18
+2026-02-01,Iraq,Sugar (white),kg,0.9942235611099511,18
+2026-03-01,Iraq,Sugar (white),kg,0.9752513710408858,18
+2026-04-01,Iraq,Sugar (white),kg,0.8064516129032258,16
+2026-05-01,Iraq,Sugar (white),kg,0.8156606851549756,18
+2026-06-01,Iraq,Sugar (white),kg,0.8,18
+2026-07-01,Iraq,Sugar (white),kg,0.831946755407654,18
+2026-08-01,Iraq,Sugar (white),kg,0.8116883116883117,18
+2026-09-01,Iraq,Sugar (white),kg,0.8150610496707793,18
+2026-10-01,Iraq,Sugar (white),kg,0.9554140127388535,3
+2024-01-01,Jordan,Sugar (white),kg,1.105,12
+2024-02-01,Jordan,Sugar (white),kg,1.105,12
+2024-03-01,Jordan,Sugar (white),kg,1.105,12
+2024-04-01,Jordan,Sugar (white),kg,1.1150000000000002,12
+2024-05-01,Jordan,Sugar (white),kg,1.1150000000000002,12
+2024-06-01,Jordan,Sugar (white),kg,1.1150000000000002,12
+2024-07-01,Jordan,Sugar (white),kg,1.12,12
+2024-08-01,Jordan,Sugar (white),kg,1.12,12
+2024-09-01,Jordan,Sugar (white),kg,1.12,12
+2024-10-01,Jordan,Sugar (white),kg,1.13,12
+2024-11-01,Jordan,Sugar (white),kg,1.125,12
+2024-12-01,Jordan,Sugar (white),kg,1.125,12
+2025-01-01,Jordan,Sugar (white),kg,1.125,12
+2025-02-01,Jordan,Sugar (white),kg,1.125,12
+2025-03-01,Jordan,Sugar (white),kg,1.125,12
+2025-04-01,Jordan,Sugar (white),kg,1.12,12
+2025-05-01,Jordan,Sugar (white),kg,1.1,12
+2025-06-01,Jordan,Sugar (white),kg,1.1,12
+2025-07-01,Jordan,Sugar (white),kg,1.1,12
+2025-08-01,Jordan,Sugar (white),kg,1.1,12
+2025-09-01,Jordan,Sugar (white),kg,1.1,12
+2025-10-01,Jordan,Sugar (white),kg,1.1,12
+2025-11-01,Jordan,Sugar (white),kg,1.1,12
+2025-12-01,Jordan,Sugar (white),kg,1.1,12
+2026-01-01,Jordan,Sugar (white),kg,1.105,12
+2026-02-01,Jordan,Sugar (white),kg,1.1,12
+2026-03-01,Jordan,Sugar (white),kg,1.1,12
+2026-04-01,Jordan,Sugar (white),kg,1.085,12
+2026-05-01,Jordan,Sugar (white),kg,1.08,12
+2026-06-01,Jordan,Sugar (white),kg,1.07,12
+2026-07-01,Jordan,Sugar (white),kg,1.07,12
+2026-08-01,Jordan,Sugar (white),kg,1.07,12
+2024-01-01,Türkiye,Sugar (white),kg,0.62,1
+2024-02-01,Türkiye,Sugar (white),kg,0.61,1
+2024-03-01,Türkiye,Sugar (white),kg,0.58,1
+2024-04-01,Türkiye,Sugar (white),kg,0.59,1
+2024-05-01,Türkiye,Sugar (white),kg,0.62,1
+2024-06-01,Türkiye,Sugar (white),kg,0.63,1
+2024-07-01,Türkiye,Sugar (white),kg,0.65,1
+2024-08-01,Türkiye,Sugar (white),kg,0.65,1
+2024-09-01,Türkiye,Sugar (white),kg,0.65,1
+2024-10-01,Türkiye,Sugar (white),kg,0.65,1
+2024-11-01,Türkiye,Sugar (white),kg,0.65,1
+2024-12-01,Türkiye,Sugar (white),kg,0.66,1
+2025-01-01,Türkiye,Sugar (white),kg,0.66,1
+2025-02-01,Türkiye,Sugar (white),kg,0.65,1
+2025-03-01,Türkiye,Sugar (white),kg,0.66,1
+2025-04-01,Türkiye,Sugar (white),kg,0.65,1
+2025-05-01,Türkiye,Sugar (white),kg,0.65,1
+2025-06-01,Türkiye,Sugar (white),kg,0.64,1
+2025-07-01,Türkiye,Sugar (white),kg,0.64,1
+2025-08-01,Türkiye,Sugar (white),kg,0.63,1
+2025-09-01,Türkiye,Sugar (white),kg,0.65,1
+2025-10-01,Türkiye,Sugar (white),kg,0.64,1
+2025-11-01,Türkiye,Sugar (white),kg,0.64,1
+2025-12-01,Türkiye,Sugar (white),kg,0.63,1
+2026-01-01,Türkiye,Sugar (white),kg,0.62,1
+2026-02-01,Türkiye,Sugar (white),kg,0.62,1
+2026-03-01,Türkiye,Sugar (white),kg,0.61,1
+2026-04-01,Türkiye,Sugar (white),kg,0.6,1
+2026-05-01,Türkiye,Sugar (white),kg,0.6,1
+2026-06-01,Türkiye,Sugar (white),kg,0.61,1
+2026-07-01,Türkiye,Sugar (white),kg,0.62,1
+2026-08-01,Türkiye,Sugar (white),kg,0.62,1
+2026-09-01,Türkiye,Sugar (white),kg,0.62,1
+2024-01-01,Iraq,Tea,kg,4.430674709708757,18
+2024-02-01,Iraq,Tea,kg,4.4448249068233,18
+2024-03-01,Iraq,Tea,kg,4.519675654683388,18
+2024-04-01,Iraq,Tea,kg,4.623648602706194,18
+2024-05-01,Iraq,Tea,kg,4.813130219238081,18
+2024-06-01,Iraq,Tea,kg,4.782172062550811,18
+2024-07-01,Iraq,Tea,kg,4.690682963439477,18
+2024-08-01,Iraq,Tea,kg,4.673958041210956,18
+2024-09-01,Iraq,Tea,kg,4.667802498607995,18
+2024-10-01,Iraq,Tea,kg,4.583956806029867,18
+2024-11-01,Iraq,Tea,kg,4.659165410355993,18
+2024-12-01,Iraq,Tea,kg,4.648614546843093,18
+2025-01-01,Iraq,Tea,kg,4.637757975287376,18
+2025-02-01,Iraq,Tea,kg,4.669001167250292,18
+2025-03-01,Iraq,Tea,kg,4.736594591485633,18
+2025-04-01,Iraq,Tea,kg,4.769204564810083,18
+2025-05-01,Iraq,Tea,kg,4.920083781998116,18
+2025-06-01,Iraq,Tea,kg,4.964539007092198,18
+2025-07-01,Iraq,Tea,kg,5.026929982046679,18
+2025-08-01,Iraq,Tea,kg,5.08702896238789,18
+2025-09-01,Iraq,Tea,kg,4.95575221238938,18
+2025-10-01,Iraq,Tea,kg,5.12548603746907,18
+2025-11-01,Iraq,Tea,kg,5.013702686600839,18
+2026-01-01,Iraq,Tea,kg,4.82322866927121,18
+2026-02-01,Iraq,Tea,kg,4.971117805549755,18
+2026-03-01,Iraq,Tea,kg,4.876256855204429,18
+2026-04-01,Iraq,Tea,kg,4.516129032258065,16
+2026-05-01,Iraq,Tea,kg,4.97553017944535,18
+2026-06-01,Iraq,Tea,kg,4.640000000000001,18
+2026-07-01,Iraq,Tea,kg,4.908485856905158,18
+2026-08-01,Iraq,Tea,kg,4.788961038961039,18
+2026-09-01,Iraq,Tea,kg,4.79447676276929,18
+2026-10-01,Iraq,Tea,kg,5.732484076433121,3
+2024-01-01,Türkiye,Tea,kg,4.33,1
+2024-02-01,Türkiye,Tea,kg,4.32,1
+2024-03-01,Türkiye,Tea,kg,4.13,1
+2024-04-01,Türkiye,Tea,kg,4.13,1
+2024-05-01,Türkiye,Tea,kg,4.31,1
+2024-06-01,Türkiye,Tea,kg,4.25,1
+2024-07-01,Türkiye,Tea,kg,4.4,1
+2024-08-01,Türkiye,Tea,kg,4.81,1
+2024-09-01,Türkiye,Tea,kg,4.85,1
+2024-10-01,Türkiye,Tea,kg,5.26,1
+2024-11-01,Türkiye,Tea,kg,5.23,1
+2024-12-01,Türkiye,Tea,kg,5.21,1
+2025-01-01,Türkiye,Tea,kg,5.43,1
+2025-02-01,Türkiye,Tea,kg,5.24,1
+2025-03-01,Türkiye,Tea,kg,5.27,1
+2025-04-01,Türkiye,Tea,kg,4.99,1
+2025-05-01,Türkiye,Tea,kg,5.02,1
+2025-06-01,Türkiye,Tea,kg,4.91,1
+2025-07-01,Türkiye,Tea,kg,5.02,1
+2025-08-01,Türkiye,Tea,kg,5.17,1
+2025-09-01,Türkiye,Tea,kg,5.43,1
+2025-10-01,Türkiye,Tea,kg,5.55,1
+2025-11-01,Türkiye,Tea,kg,5.53,1
+2025-12-01,Türkiye,Tea,kg,5.52,1
+2026-01-01,Türkiye,Tea,kg,5.59,1
+2026-02-01,Türkiye,Tea,kg,5.58,1
+2026-03-01,Türkiye,Tea,kg,5.53,1
+2026-04-01,Türkiye,Tea,kg,5.6,1
+2026-05-01,Türkiye,Tea,kg,5.58,1
+2026-06-01,Türkiye,Tea,kg,5.81,1
+2026-07-01,Türkiye,Tea,kg,6.28,1
+2026-08-01,Türkiye,Tea,kg,6.54,1
+2026-09-01,Türkiye,Tea,kg,6.62,1
+2024-01-01,Türkiye,Tomatoes (paste),kg,1.28,1
+2024-02-01,Türkiye,Tomatoes (paste),kg,1.32,1
+2024-03-01,Türkiye,Tomatoes (paste),kg,1.28,1
+2024-04-01,Türkiye,Tomatoes (paste),kg,1.3,1
+2024-05-01,Türkiye,Tomatoes (paste),kg,1.41,1
+2024-06-01,Türkiye,Tomatoes (paste),kg,1.37,1
+2024-07-01,Türkiye,Tomatoes (paste),kg,1.43,1
+2024-08-01,Türkiye,Tomatoes (paste),kg,1.42,1
+2024-09-01,Türkiye,Tomatoes (paste),kg,1.44,1
+2024-10-01,Türkiye,Tomatoes (paste),kg,1.46,1
+2024-11-01,Türkiye,Tomatoes (paste),kg,1.46,1
+2024-12-01,Türkiye,Tomatoes (paste),kg,1.46,1
+2025-01-01,Türkiye,Tomatoes (paste),kg,1.24,1
+2025-02-01,Türkiye,Tomatoes (paste),kg,1.27,1
+2025-03-01,Türkiye,Tomatoes (paste),kg,1.23,1
+2025-04-01,Türkiye,Tomatoes (paste),kg,1.22,1
+2025-05-01,Türkiye,Tomatoes (paste),kg,1.22,1
+2025-06-01,Türkiye,Tomatoes (paste),kg,1.22,1
+2025-07-01,Türkiye,Tomatoes (paste),kg,1.24,1
+2025-08-01,Türkiye,Tomatoes (paste),kg,1.24,1
+2025-09-01,Türkiye,Tomatoes (paste),kg,1.29,1
+2025-10-01,Türkiye,Tomatoes (paste),kg,1.3,1
+2025-11-01,Türkiye,Tomatoes (paste),kg,1.31,1
+2025-12-01,Türkiye,Tomatoes (paste),kg,1.32,1
+2026-01-01,Türkiye,Tomatoes (paste),kg,1.33,1
+2026-02-01,Türkiye,Tomatoes (paste),kg,1.37,1
+2026-03-01,Türkiye,Tomatoes (paste),kg,1.39,1
+2026-04-01,Türkiye,Tomatoes (paste),kg,1.36,1
+2026-05-01,Türkiye,Tomatoes (paste),kg,1.37,1
+2026-06-01,Türkiye,Tomatoes (paste),kg,1.39,1
+2026-07-01,Türkiye,Tomatoes (paste),kg,1.37,1
+2026-08-01,Türkiye,Tomatoes (paste),kg,1.37,1
+2026-09-01,Türkiye,Tomatoes (paste),kg,1.37,1
+2024-04-01,Egypt,Wheat flour,kg,0.49,1
+2024-05-01,Egypt,Wheat flour,kg,0.49,1
+2024-06-01,Egypt,Wheat flour,kg,0.46,1
+2024-07-01,Egypt,Wheat flour,kg,0.45,1
+2024-08-01,Egypt,Wheat flour,kg,0.45,1
+2024-09-01,Egypt,Wheat flour,kg,0.45,1
+2024-10-01,Egypt,Wheat flour,kg,0.45,1
+2024-11-01,Egypt,Wheat flour,kg,0.44,1
+2024-12-01,Egypt,Wheat flour,kg,0.43,1
+2025-01-01,Egypt,Wheat flour,kg,0.44,1
+2025-02-01,Egypt,Wheat flour,kg,0.44,1
+2025-03-01,Egypt,Wheat flour,kg,0.44,1
+2025-04-01,Egypt,Wheat flour,kg,0.44,1
+2025-05-01,Egypt,Wheat flour,kg,0.44,1
+2025-06-01,Egypt,Wheat flour,kg,0.44,1
+2025-07-01,Egypt,Wheat flour,kg,0.45,1
+2025-08-01,Egypt,Wheat flour,kg,0.46,1
+2025-09-01,Egypt,Wheat flour,kg,0.47,1
+2025-10-01,Egypt,Wheat flour,kg,0.47,1
+2025-11-01,Egypt,Wheat flour,kg,0.48,1
+2025-12-01,Egypt,Wheat flour,kg,0.47,1
+2026-01-01,Egypt,Wheat flour,kg,0.47,1
+2026-02-01,Egypt,Wheat flour,kg,0.48,1
+2026-03-01,Egypt,Wheat flour,kg,0.43,1
+2026-05-01,Egypt,Wheat flour,kg,0.44,1
+2026-06-01,Egypt,Wheat flour,kg,0.47,1
+2026-07-01,Egypt,Wheat flour,kg,0.47,1
+2026-08-01,Egypt,Wheat flour,kg,0.47,1
+2024-01-01,Iraq,Wheat flour,kg,0.7397159117015759,18
+2024-02-01,Iraq,Wheat flour,kg,0.7309267624553872,18
+2024-03-01,Iraq,Wheat flour,kg,0.7365397363187743,18
+2024-04-01,Iraq,Wheat flour,kg,0.7547426395593935,18
+2024-05-01,Iraq,Wheat flour,kg,0.7632249347648958,18
+2024-06-01,Iraq,Wheat flour,kg,0.7144804170054039,18
+2024-07-01,Iraq,Wheat flour,kg,0.7036024445159215,18
+2024-08-01,Iraq,Wheat flour,kg,0.6838634937168651,18
+2024-09-01,Iraq,Wheat flour,kg,0.7012806449569395,18
+2024-10-01,Iraq,Wheat flour,kg,0.6907629996103636,18
+2024-11-01,Iraq,Wheat flour,kg,0.6800151755673366,18
+2024-12-01,Iraq,Wheat flour,kg,0.6849766739162919,18
+2025-01-01,Iraq,Wheat flour,kg,0.7129757842780005,18
+2025-02-01,Iraq,Wheat flour,kg,0.7094013673503419,18
+2025-03-01,Iraq,Wheat flour,kg,0.6984853047152799,18
+2025-04-01,Iraq,Wheat flour,kg,0.7221938340998126,18
+2025-05-01,Iraq,Wheat flour,kg,0.7450412584168575,18
+2025-06-01,Iraq,Wheat flour,kg,0.7145390070921986,18
+2025-07-01,Iraq,Wheat flour,kg,0.718132854578097,18
+2025-08-01,Iraq,Wheat flour,kg,0.7089935836080683,18
+2025-09-01,Iraq,Wheat flour,kg,0.7433628318584071,18
+2025-10-01,Iraq,Wheat flour,kg,0.7069635913750442,18
+2025-11-01,Iraq,Wheat flour,kg,0.7050520504676258,18
+2026-01-01,Iraq,Wheat flour,kg,0.6890326670387443,18
+2026-02-01,Iraq,Wheat flour,kg,0.6604494553311924,18
+2026-03-01,Iraq,Wheat flour,kg,0.6501675806939239,18
+2026-04-01,Iraq,Wheat flour,kg,0.6451612903225806,15
+2026-05-01,Iraq,Wheat flour,kg,0.6525285481239804,18
+2026-06-01,Iraq,Wheat flour,kg,0.64,18
+2026-07-01,Iraq,Wheat flour,kg,0.6655574043261231,18
+2026-08-01,Iraq,Wheat flour,kg,0.6493506493506493,18
+2026-09-01,Iraq,Wheat flour,kg,0.6392635683692387,18
+2026-10-01,Iraq,Wheat flour,kg,0.5095541401273885,3
+2024-01-01,Jordan,Wheat flour,kg,0.9266666666666666,12
+2024-02-01,Jordan,Wheat flour,kg,0.9266666666666666,12
+2024-03-01,Jordan,Wheat flour,kg,0.92,12
+2024-04-01,Jordan,Wheat flour,kg,0.92,12
+2024-05-01,Jordan,Wheat flour,kg,0.9166666666666667,12
+2024-06-01,Jordan,Wheat flour,kg,0.9166666666666667,12
+2024-07-01,Jordan,Wheat flour,kg,0.9166666666666667,12
+2024-08-01,Jordan,Wheat flour,kg,0.9299999999999999,12
+2024-09-01,Jordan,Wheat flour,kg,0.9866666666666666,12
+2024-10-01,Jordan,Wheat flour,kg,0.9933333333333333,12
+2024-11-01,Jordan,Wheat flour,kg,1.0033333333333334,12
+2024-12-01,Jordan,Wheat flour,kg,1.0033333333333334,12
+2025-01-01,Jordan,Wheat flour,kg,1.0033333333333334,12
+2025-02-01,Jordan,Wheat flour,kg,1.0033333333333334,12
+2025-03-01,Jordan,Wheat flour,kg,1.0333333333333332,12
+2025-04-01,Jordan,Wheat flour,kg,1.0166666666666666,12
+2025-05-01,Jordan,Wheat flour,kg,1.0266666666666668,12
+2025-06-01,Jordan,Wheat flour,kg,1.0266666666666668,12
+2025-07-01,Jordan,Wheat flour,kg,1.03,12
+2025-08-01,Jordan,Wheat flour,kg,1.03,12
+2025-09-01,Jordan,Wheat flour,kg,1.0266666666666668,12
+2025-10-01,Jordan,Wheat flour,kg,1.03,12
+2025-11-01,Jordan,Wheat flour,kg,1.03,12
+2025-12-01,Jordan,Wheat flour,kg,1.04,12
+2026-01-01,Jordan,Wheat flour,kg,1.0333333333333332,12
+2026-02-01,Jordan,Wheat flour,kg,1.0366666666666666,12
+2026-03-01,Jordan,Wheat flour,kg,1.0333333333333332,12
+2026-04-01,Jordan,Wheat flour,kg,1.0366666666666666,12
+2026-05-01,Jordan,Wheat flour,kg,1.0366666666666666,12
+2026-06-01,Jordan,Wheat flour,kg,1.0366666666666666,12
+2026-07-01,Jordan,Wheat flour,kg,1.0333333333333334,12
+2026-08-01,Jordan,Wheat flour,kg,1.0366666666666666,12
+2024-01-01,Türkiye,Wheat flour,kg,0.61,1
+2024-02-01,Türkiye,Wheat flour,kg,0.65,1
+2024-03-01,Türkiye,Wheat flour,kg,0.62,1
+2024-04-01,Türkiye,Wheat flour,kg,0.63,1
+2024-05-01,Türkiye,Wheat flour,kg,0.64,1
+2024-06-01,Türkiye,Wheat flour,kg,0.63,1
+2024-07-01,Türkiye,Wheat flour,kg,0.64,1
+2024-08-01,Türkiye,Wheat flour,kg,0.62,1
+2024-09-01,Türkiye,Wheat flour,kg,0.62,1
+2024-10-01,Türkiye,Wheat flour,kg,0.66,1
+2024-11-01,Türkiye,Wheat flour,kg,0.68,1
+2024-12-01,Türkiye,Wheat flour,kg,0.68,1
+2025-01-01,Türkiye,Wheat flour,kg,0.68,1
+2025-02-01,Türkiye,Wheat flour,kg,0.67,1
+2025-03-01,Türkiye,Wheat flour,kg,0.66,1
+2025-04-01,Türkiye,Wheat flour,kg,0.66,1
+2025-05-01,Türkiye,Wheat flour,kg,0.66,1
+2025-06-01,Türkiye,Wheat flour,kg,0.66,1
+2025-07-01,Türkiye,Wheat flour,kg,0.66,1
+2025-08-01,Türkiye,Wheat flour,kg,0.7,1
+2025-09-01,Türkiye,Wheat flour,kg,0.7,1
+2025-10-01,Türkiye,Wheat flour,kg,0.71,1
+2025-11-01,Türkiye,Wheat flour,kg,0.71,1
+2025-12-01,Türkiye,Wheat flour,kg,0.71,1
+2026-01-01,Türkiye,Wheat flour,kg,0.71,1
+2026-02-01,Türkiye,Wheat flour,kg,0.73,1
+2026-03-01,Türkiye,Wheat flour,kg,0.7,1
+2026-04-01,Türkiye,Wheat flour,kg,0.71,1
+2026-05-01,Türkiye,Wheat flour,kg,0.71,1
+2026-06-01,Türkiye,Wheat flour,kg,0.72,1
+2026-07-01,Türkiye,Wheat flour,kg,0.73,1
+2026-08-01,Türkiye,Wheat flour,kg,0.73,1
+2026-09-01,Türkiye,Wheat flour,kg,0.71,1

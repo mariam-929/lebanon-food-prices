@@ -1,0 +1,229 @@
+import pandas as pd
+import streamlit as st
+
+from lib import charts, data, headlines, metrics
+
+st.title("Fair pricing", anchor=False)
+st.markdown(
+    "**Which shelf prices aren't following costs, and where?** Four checks point inspectors to where to look first. "
+    "A flag is a reason to look closer, not proof of overcharging: transport, taxes, packaging or a poor harvest "
+    "can all explain a gap."
+)
+st.caption("For the consumer-protection authority. Each check has its own setting, so you can test whether a "
+           "flag depends on one choice.")
+
+summary = st.container()  # filled after the checks run, so it always reflects the current settings
+fmt = lambda m: f"{pd.Timestamp(m):%b %Y}"
+
+# ------------------------------------------------------------------ 1. world vs shelf
+with st.container(border=True):
+    st.subheader(":material/public: Check 1 · Does the shelf follow the world price?", anchor=False)
+    st.caption("For imported staples with a world benchmark: % change in the US-dollar shelf price vs the world price.")
+    wvs = data.world_vs_shelf()
+    common = wvs.dropna(subset=["world_usd_per_kg", "shelf_usd_per_kg"])
+    months = sorted(common["month"].unique())
+    c1, c2, c3 = st.columns(3)
+    start = c1.selectbox("From", months, index=months.index(metrics.WORLD_START), format_func=fmt, key="w_from")
+    end = c2.selectbox("To", months, index=len(months) - 1, format_func=fmt, key="w_to")
+    thr = c3.number_input("Flag if shelf beats world by (points)", 5, 100, metrics.WORLD_THRESHOLD_PP, step=5,
+                          key="w_thr")
+    flags = metrics.world_flags(wvs, pd.Timestamp(start), pd.Timestamp(end), thr)
+
+    if flags.empty:
+        world_hits = []
+        st.info("No item has both a world and a shelf price in both months. Try a different range.")
+    else:
+        flags = flags.sort_values("gap_pp", ascending=False)
+        flags["status"] = flags["flagged"].map({True: "Investigate", False: "Tracks world price"})
+        world_hits = flags.loc[flags["flagged"], "item"].tolist()
+        st.dataframe(
+            flags[["item", "status", "gap_pp", "world_change", "shelf_change", "benchmark"]],
+            hide_index=True,
+            column_config={
+                "status": st.column_config.TextColumn("Status"),
+                "item": "Item",
+                "world_change": st.column_config.NumberColumn("World price", format="%+.0f%%"),
+                "shelf_change": st.column_config.NumberColumn("Lebanese shelf", format="%+.0f%%"),
+                "gap_pp": st.column_config.NumberColumn("Gap (points)", format="%+.0f",
+                                                        help="Shelf change minus world change"),
+                "benchmark": "World benchmark",
+            },
+        )
+        if world_hits:
+            st.warning(f"{len(world_hits)} item(s) flagged: shelf prices moved at least {thr} points more than "
+                       "world prices.", icon=":material/flag:")
+        item = st.selectbox("Show item", flags["item"].tolist(), key="w_item")
+        g = wvs[(wvs["commodity"] == item) & (wvs["month"] >= start) & (wvs["month"] <= end)].copy()
+        g0 = g[g["month"] == start].iloc[0]
+        g["Lebanese shelf"] = g["shelf_usd_per_kg"] / g0["shelf_usd_per_kg"] * 100
+        g["World price"] = g["world_usd_per_kg"] / g0["world_usd_per_kg"] * 100
+        long = g.melt(id_vars="month", value_vars=["Lebanese shelf", "World price"], var_name="series",
+                      value_name="index").dropna()
+        st.altair_chart(charts.lines(long, "month", "index", "series",
+                                     {"Lebanese shelf": charts.SLOTS[0], "World price": charts.SLOTS[1]},
+                                     f"Index ({fmt(start)} = 100)"))
+        note = flags.set_index("item").loc[item, "note"]
+        st.caption(f"Both series in US dollars per kg. {note}")
+        st.page_link("app_pages/item_profile.py", label=f"Everything about {data.short_name(item)}",
+                     icon=":material/arrow_forward:", query_params={"item": item})
+
+# ------------------------------------------------------------------ 2. regional gaps
+with st.container(border=True):
+    st.subheader(":material/map: Check 2 · Where in Lebanon is the same item dearest?", anchor=False)
+    gov = data.governorate()
+    months = sorted(gov["month"].unique())
+    windows = {"Latest month": 1, f"Last {metrics.REGION_MONTHS} months": metrics.REGION_MONTHS, "Last 12 months": 12}
+    default_window = f"Last {metrics.REGION_MONTHS} months"
+    c1, c2 = st.columns(2)
+    with c1:
+        period = st.segmented_control("Period", list(windows), default=default_window, key="r_period")
+    ratio_thr = c2.number_input("Flag if dearest ÷ cheapest is at least", 1.1, 3.0, metrics.REGION_RATIO_FLAG,
+                                step=0.1, format="%.1f", key="r_thr")
+    sel = months[-windows[period or default_window]:]
+    gaps = metrics.regional_gaps(gov, sel)
+    top_gap = gaps.iloc[0]
+    region_hits = gaps.loc[gaps["ratio"] >= ratio_thr, "item"].tolist()
+    st.caption(f"Average price per governorate, {fmt(sel[0])} – {fmt(sel[-1])}. Bread excluded (regulated price).")
+    gaps["unit"] = gaps["std_unit"].map(data.unit_label)
+    gaps["status"] = (gaps["ratio"] >= ratio_thr).map({True: "Investigate", False: "Within range"})
+    st.dataframe(
+        gaps[["item", "status", "ratio", "most_expensive", "max_price", "cheapest", "min_price", "unit"]],
+        hide_index=True,
+        column_config={
+            "item": "Item",
+            "status": "Status",
+            "ratio": st.column_config.ProgressColumn("Most ÷ cheapest", format="×%.2f", min_value=1,
+                                                     max_value=float(max(2.0, gaps["ratio"].max()))),
+            "most_expensive": "Most expensive",
+            "max_price": st.column_config.NumberColumn("US$", format="%.2f"),
+            "cheapest": "Cheapest",
+            "min_price": st.column_config.NumberColumn("US$ ", format="%.2f"),
+            "unit": "Unit",
+        },
+    )
+    if region_hits:
+        st.warning(f"{len(region_hits)} item(s) flagged: the dearest governorate charges at least ×{ratio_thr:.1f} "
+                   "the cheapest.", icon=":material/flag:")
+    item = st.selectbox("Show item", gaps["item"].tolist(), key="r_item")
+    g = gov[gov["month"].isin(sel) & (gov["commodity"] == item)]
+    by_gov = g.groupby("admin1")["price_usd_std"].mean().reset_index()
+    unit = data.unit_label(g["std_unit"].iloc[0])
+    st.altair_chart(charts.hbars(by_gov, "price_usd_std", "admin1", f"US$ {unit}", value_format=".2f"))
+    st.page_link("app_pages/item_profile.py", label=f"Everything about {data.short_name(item)}",
+                 icon=":material/arrow_forward:", query_params={"item": item})
+
+# ------------------------------------------------------------------ 3. rising with a stable lira
+with st.container(border=True):
+    st.subheader(":material/trending_up: Check 3 · What keeps rising while the lira is stable?", anchor=False)
+    nat = data.national()
+    latest = nat["month"].max()
+    fx = data.fx().set_index("month")["lbp_per_usd"]
+    steady = headlines.stable_since(fx)
+    st.markdown(f"The lira has held at about **{fx.iloc[-1]:,.0f} per dollar since {steady:%b %Y}**, so prices in "
+                "dollars should be roughly flat. Items still climbing in dollars are worth a closer look.")
+    window_start = latest - pd.DateOffset(months=23)
+    if steady > window_start:  # the comparison window includes months when the lira was still moving
+        st.warning(f"The lira moved by more than 5% after {window_start:%b %Y}, inside the 24 months this check "
+                   "compares, so some of these rises may reflect the currency rather than the shelf.",
+                   icon=":material/warning:")
+    trend_thr = st.slider("Flag if the 12-month average rose by more than", 0, 50, metrics.TREND_THRESHOLD_PCT,
+                          format="%d%%", key="t_thr")
+    rc = metrics.rolling_change(nat, latest)
+    rc["flag"] = rc["change_pct"] > trend_thr
+    st.caption(f"Average US-dollar price over the 12 months to {latest:%b %Y} vs the 12 months before. "
+               "Comparing yearly averages removes seasonal swings.")
+    st.altair_chart(charts.hbars(rc, "change_pct", "item", "% change in average US$ price",
+                                 color_field="origin_class", color_scale=charts.ORIGIN_SCALE, value_format="+.0f"))
+    flagged = rc[rc["flag"]]
+    if len(flagged):
+        st.warning("Flagged: " + ", ".join(f"{r.item} ({r.change_pct:+.0f}%)" for r in flagged.itertuples()),
+                   icon=":material/flag:")
+    else:
+        st.success("No item rose above the threshold.", icon=":material/check_circle:")
+
+# ------------------------------------------------------------------ 4. neighbouring countries
+with st.container(border=True):
+    st.subheader(":material/travel_explore: Check 4 · Is the same staple dearer than next door?", anchor=False)
+    nb = data.neighbours()
+    countries = sorted(nb["country"].unique())
+    c1, c2 = st.columns(2)
+    nb_months = c1.segmented_control("Compare over", ["Last 12 months", "Last 6 months", "Last 3 months"],
+                                     default="Last 12 months", key="n_period")
+    nb_thr = c2.number_input("Flag if Lebanon pays at least × the neighbour median", 1.05, 3.0,
+                             metrics.NEIGHBOUR_RATIO_FLAG, step=0.05, format="%.2f", key="n_thr")
+    n_m = {"Last 12 months": 12, "Last 6 months": 6, "Last 3 months": 3}[nb_months or "Last 12 months"]
+    nb_win = metrics.last_months(nat, n_m)
+    cmp = metrics.neighbour_comparison(nat, nb, nb_win)
+    nb_hits = cmp.loc[(cmp["ratio"] >= nb_thr) & (cmp["caveat"] == ""), "item"].tolist()
+    st.caption(f"Median US-dollar shelf price, {fmt(nb_win[0])} – {fmt(nb_win[-1])}, in Lebanon and in "
+               f"{headlines.join_words(countries)} (WFP). Items priced in at least {metrics.NEIGHBOUR_MIN_COUNTRIES} "
+               "of these countries. Prices are converted at market exchange rates.")
+    if cmp.empty:
+        st.info("No staple has prices in enough neighbouring countries for this period.")
+    else:
+        st.markdown(f"**{headlines.neighbour_headline(cmp)}.**")
+        cmp_show = cmp.assign(item=cmp["item"].map(data.short_name))
+        st.altair_chart(charts.neighbour_dots(cmp_show, [c for c in countries if c in cmp.columns]))
+        st.dataframe(
+            cmp.assign(status=[("Not flagged: " + c) if c else ("Investigate" if r >= nb_thr else "In line")
+                               for r, c in zip(cmp["ratio"], cmp["caveat"])],
+                       unit=cmp["std_unit"].map(data.unit_label))[
+                ["item", "status", "ratio", "Lebanon", "neighbour_median", "rank", "n_countries", "unit"]],
+            hide_index=True,
+            column_config={
+                "item": "Item", "status": "Status",
+                "ratio": st.column_config.NumberColumn("Lebanon ÷ neighbours", format="×%.2f"),
+                "Lebanon": st.column_config.NumberColumn("Lebanon US$", format="%.2f"),
+                "neighbour_median": st.column_config.NumberColumn("Neighbour median US$", format="%.2f"),
+                "rank": st.column_config.NumberColumn("Lebanon's rank", help="1 = dearest of the countries compared"),
+                "n_countries": st.column_config.NumberColumn("Neighbours priced"),
+                "unit": "Unit",
+            },
+        )
+        if nb_hits:
+            st.warning(f"{len(nb_hits)} item(s) flagged: Lebanon pays at least ×{nb_thr:.2f} the neighbour median.",
+                       icon=":material/flag:")
+        st.caption("Why prices can differ between countries without anyone overcharging: taxes, subsidies, pack sizes "
+                   "(Lebanese prices are mostly for 500–900 g packets) and product varieties. Jordan, Egypt, Iraq and "
+                   "Türkiye are compared; Syria and Palestine are left out because their recent prices are distorted by "
+                   "currency changes and conflict conditions.")
+
+# ------------------------------------------------------------------ inspection shortlist
+check_flags = {
+    metrics.CHECKS["world"]: set(world_hits),
+    metrics.CHECKS["region"]: set(region_hits),
+    metrics.CHECKS["rising"]: set(rc.loc[rc["flag"], "item"]),
+    metrics.CHECKS["neighbours"]: set(nb_hits),
+}
+short = metrics.shortlist(check_flags)
+with st.container(border=True):
+    st.subheader(":material/checklist: Inspection shortlist", anchor=False)
+    if short.empty:
+        st.success("No item is flagged by any check with the current settings.", icon=":material/check_circle:")
+    else:
+        multi = short[short["n_checks"] > 1]
+        st.caption(f"{len(short)} item(s) flagged by at least one check with the settings above"
+                   + (f"; {headlines.join_words([data.short_name(i) for i in multi['item']])} by more than one."
+                      if len(multi) else ".") + " Open an item to see all its evidence on one page.")
+        tick = lambda b: "Flagged" if b else ""
+        st.dataframe(short.assign(**{c: short[c].map(tick) for c in check_flags}), hide_index=True,
+                     column_config={"item": "Item", "n_checks": st.column_config.NumberColumn("Checks flagged")})
+        with st.container(horizontal=True):
+            for i in short["item"]:
+                st.page_link("app_pages/item_profile.py", label=data.short_name(i), icon=":material/arrow_forward:",
+                             query_params={"item": i})
+
+# ------------------------------------------------------------------ summary row (top of page)
+with summary, st.container(horizontal=True):
+    st.metric("On the inspection shortlist", len(short),
+              data.short_list(short["item"].head(4).tolist()) + ("…" if len(short) > 4 else ""), delta_color="off",
+              delta_arrow="off", border=True, help="Items flagged by at least one check (list at the bottom)")
+    st.metric("Check 1 · Beat the world price", len(world_hits), data.short_list(world_hits), delta_color="off",
+              delta_arrow="off", border=True, help=f"{fmt(start)} – {fmt(end)}, threshold {thr} points")
+    st.metric("Check 2 · Big regional gaps", len(region_hits),
+              f"widest: {data.short_name(top_gap['item'])} ×{top_gap.ratio:.1f}", delta_color="off",
+              delta_arrow="off", border=True, help=f"Dearest ÷ cheapest governorate at least ×{ratio_thr:.1f}")
+    st.metric("Check 3 · Rising with a stable lira", len(flagged), data.short_list(flagged["item"].tolist()),
+              delta_color="off", delta_arrow="off", border=True, help=f"Threshold {trend_thr}%")
+    st.metric("Check 4 · Dearer than neighbours", len(nb_hits), data.short_list(nb_hits), delta_color="off",
+              delta_arrow="off", border=True, help=f"Lebanon at least ×{nb_thr:.2f} the neighbour median")

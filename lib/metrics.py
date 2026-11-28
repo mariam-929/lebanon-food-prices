@@ -2,6 +2,20 @@
 import numpy as np
 import pandas as pd
 
+# Default settings, shared by the Overview summary and the drill-down pages so both report the same result.
+WORLD_START = pd.Timestamp("2024-03-01")  # first month after the lira stabilised with world data for all items
+WORLD_THRESHOLD_PP = 20                   # flag if the shelf moved this many points more than the world price
+TREND_THRESHOLD_PCT = 15                  # flag if the 12-month average US$ price rose more than this
+REGION_MONTHS = 3                         # governorate comparison window
+REGION_RATIO_FLAG = 1.5                   # flag if the dearest governorate is at least this multiple of the cheapest
+NEIGHBOUR_MONTHS = 12                     # neighbour comparison window (latest months of Lebanese prices)
+NEIGHBOUR_RATIO_FLAG = 1.25              # flag if Lebanon pays at least this multiple of the neighbour median
+NEIGHBOUR_MIN_COUNTRIES = 2              # compare only items priced in at least this many neighbouring countries
+# Lebanese prices for these items are small branded packs while neighbours report loose per-kg prices, so the
+# comparison overstates Lebanon. Shown, but never flagged.
+PACK_SIZE_CAVEAT = {"Tea": "Lebanon's price is for 160 g branded packets; neighbours report loose tea per kg"}
+DEFAULT_WEIGHTS = {"import_dependence": 3, "import_bill": 2, "volatility": 1, "concentration": 2}
+
 
 def world_flags(wvs: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp, threshold_pp: float) -> pd.DataFrame:
     """% change of world vs shelf USD/kg between two months. Flag when the shelf moved
@@ -80,3 +94,67 @@ def priority_scores(screen: pd.DataFrame, weights: dict[str, float]) -> pd.DataF
     for k in FACTORS:
         s[f"scaled_{k}"] = scaled[k]
     return s.sort_values("score", ascending=False)
+
+
+def supplier_shares(partners: pd.DataFrame, hs6_codes: list[str], top_n: int = 6) -> pd.DataFrame:
+    """Share of import value by partner country for a set of HS6 codes; countries beyond `top_n` become 'Other'."""
+    p = partners[partners["cmdCode"].astype(str).str.zfill(6).isin(hs6_codes)]
+    share = (p.groupby("partnerDesc")["primaryValue"].sum() / p["primaryValue"].sum()).sort_values(ascending=False)
+    top = share.head(top_n)
+    if len(share) > top_n:
+        top["Other"] = share.iloc[top_n:].sum()
+    return top.rename("share").rename_axis("country").reset_index()
+
+
+def shortlist(flags: dict[str, set[str]]) -> pd.DataFrame:
+    """One row per item flagged by at least one check. `flags` maps a check label to the items it flagged.
+    Sorted by number of checks flagged, then by name."""
+    items = sorted(set().union(*flags.values())) if flags else []
+    out = pd.DataFrame([{"item": i, **{k: i in v for k, v in flags.items()}} for i in items],
+                       columns=["item", *flags])
+    out["n_checks"] = out[list(flags)].sum(axis=1).astype(int)
+    return out.sort_values(["n_checks", "item"], ascending=[False, True]).reset_index(drop=True)
+
+
+def neighbour_comparison(nat: pd.DataFrame, nb: pd.DataFrame, months: list[pd.Timestamp],
+                         min_countries: int = NEIGHBOUR_MIN_COUNTRIES) -> pd.DataFrame:
+    """Median US$ price per item over `months`: Lebanon vs each neighbouring country. One row per item with
+    the neighbour median, Lebanon's ratio to it and Lebanon's rank (1 = dearest of all countries priced)."""
+    leb = (nat[nat["month"].isin(months) & ~nat["regulated_price"]]
+           .groupby(["commodity", "std_unit"])["price_usd_std"].median().rename("Lebanon").reset_index()
+           .rename(columns={"commodity": "item"}))
+    by_c = nb[nb["month"].isin(months)].groupby(["item", "std_unit", "country"])["price_usd_std"].median().unstack()
+    countries = list(by_c.columns)
+    t = leb.merge(by_c.reset_index(), on=["item", "std_unit"])
+    t["n_countries"] = t[countries].notna().sum(axis=1)
+    t = t[t["n_countries"] >= min_countries].copy()
+    t["neighbour_median"] = t[countries].median(axis=1)
+    t["ratio"] = t["Lebanon"] / t["neighbour_median"]
+    t["rank"] = 1 + (t[countries].gt(t["Lebanon"], axis=0)).sum(axis=1)
+    t["caveat"] = t["item"].map(PACK_SIZE_CAVEAT).fillna("")
+    return t.sort_values("ratio", ascending=False).reset_index(drop=True)
+
+
+CHECKS = {"world": "Check 1 · world", "region": "Check 2 · regions", "rising": "Check 3 · rising",
+          "neighbours": "Check 4 · neighbours"}
+
+
+def last_months(nat: pd.DataFrame, n: int) -> list[pd.Timestamp]:
+    end = nat["month"].max()
+    return list(pd.date_range(end - pd.DateOffset(months=n - 1), end, freq="MS"))
+
+
+def default_checks(nat: pd.DataFrame, gov: pd.DataFrame, wvs: pd.DataFrame, nb: pd.DataFrame) -> dict:
+    """All four checks at their default settings: the same results the Fair pricing page shows on arrival."""
+    world_end = wvs.dropna(subset=["world_usd_per_kg", "shelf_usd_per_kg"])["month"].max()
+    world = world_flags(wvs, WORLD_START, world_end, WORLD_THRESHOLD_PP)
+    gaps = regional_gaps(gov, sorted(gov["month"].unique())[-REGION_MONTHS:])
+    rising = rolling_change(nat, nat["month"].max())
+    cmp = neighbour_comparison(nat, nb, last_months(nat, NEIGHBOUR_MONTHS))
+    flags = {
+        CHECKS["world"]: set(world.loc[world["flagged"], "item"]) if len(world) else set(),
+        CHECKS["region"]: set(gaps.loc[gaps["ratio"] >= REGION_RATIO_FLAG, "item"]),
+        CHECKS["rising"]: set(rising.loc[rising["change_pct"] > TREND_THRESHOLD_PCT, "item"]),
+        CHECKS["neighbours"]: set(cmp.loc[(cmp["ratio"] >= NEIGHBOUR_RATIO_FLAG) & (cmp["caveat"] == ""), "item"]),
+    }
+    return dict(world=world, world_end=world_end, gaps=gaps, rising=rising, neighbours=cmp, flags=flags)
