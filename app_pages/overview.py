@@ -151,9 +151,9 @@ with st.container(border=True):
         # Click a food name or bar to open its Item profile (Back there returns here).
         nav.clickable_chart(charts.hbars(chg, "multiple", "commodity", "× price in US dollars",
                                          color_field="origin_class", color_scale=charts.ORIGIN_SCALE,
-                                         value_format=".1f", clickable="pick_item"),
+                                         value_format=".1f", clickable="pick_item", ref=1),
                             key="ov_usd_chart", param="pick_item", field="commodity", origin="overview")
-        st.caption("Click a food name or its bar to open that item's profile.")
+        st.caption("Dashed line = no change (×1). Click a food name or its bar to open that item's profile.")
 
 with st.container(border=True):
     st.subheader(headlines.affordability_headline(aff), anchor=False)
