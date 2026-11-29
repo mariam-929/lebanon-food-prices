@@ -167,9 +167,12 @@ with st.container(border=True):
                          anchor=False)
         else:
             st.subheader(f"{group}: Lebanon grows {row.self_sufficiency:.0%} of what it uses", anchor=False)
-        others = [data.short_name(i) for i in data.group_items(group) if i != item]
-        if others:
-            st.caption(f"Trade and production figures cover the whole group ({name}, {headlines.join_words(others)}).")
+        members = [item] + [i for i in data.group_items(group) if i != item]
+        shorts = [data.short_name(i) for i in members]
+        if len(members) > 1:
+            # Short names drop the variety ("Lentils (red)" -> "Lentils"), so keep full names when they'd repeat.
+            listed = shorts if len(set(shorts)) == len(shorts) else members
+            st.caption(f"Trade and production figures cover the whole group ({headlines.join_words(listed)}).")
         with st.container(horizontal=True):
             st.metric(f"Import bill, {y1}", f"US$ {b1 / 1e6:,.0f}M",
                       f"{(b1 / b0 - 1) * 100:+.0f}% vs {y0}" if b0 and pd.notna(b0) else f"no {y0} figure",
