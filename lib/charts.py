@@ -155,7 +155,7 @@ def neighbour_dots(cmp: pd.DataFrame, countries: list[str], label: str = "item",
     dots = alt.Chart(long).mark_circle(opacity=1, cursor="pointer" if clickable else "default").encode(
         x=alt.X("multiple:Q", title="× the neighbour median (dashed line = 1)", scale=alt.Scale(zero=False)),
         y=y,
-        color=alt.Color("who:N", scale=alt.Scale(domain=["Lebanon", "Neighbouring country"], range=[SLOTS[0], "#b4b2a9"]),
+        color=alt.Color("who:N", scale=alt.Scale(domain=["Lebanon", "Neighbouring country"], range=[SLOTS[0], MUTED]),
                         legend=alt.Legend(orient="top", title=None)),
         size=alt.Size("who:N", scale=alt.Scale(domain=["Lebanon", "Neighbouring country"], range=[160, 60]), legend=None),
         order=alt.Order("who:N", sort="descending"),
