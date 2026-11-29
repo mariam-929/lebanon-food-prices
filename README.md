@@ -7,7 +7,7 @@ priorities** for the people who can act on food prices in Lebanon. Built for the
 *Data Visualization and Communication* course at the American University of Beirut (Fall 2026-27).
 
 > **Status:** working prototype, being shown to stakeholders for feedback.
-> **Live app:** *link added after deployment on share.streamlit.io*
+> **Live app:** <https://lebanon-staple-prices-aub.streamlit.app/>
 
 ---
 
@@ -21,6 +21,8 @@ categories, behind restaurants and hotels:
 - Even in US dollars, **9 of 12 staples cost over 5% more in Lebanon than in neighbouring countries**
   (median of Jordan, Egypt, Iraq and Türkiye, Sep 2025 – Aug 2026).
 - **46% of people can't afford a healthy diet** (2025), up from 0.1% in 2019 (FAO).
+- That diet costs about **US$4.54 per person per day** (2025, FAO's cheapest healthy diet, converted at the
+  market rate), 5.2 times its 2019 cost in dollars.
 - Lebanon grows only a small share of its cheapest staples: about **14% of its lentils, 22% of its
   wheat and 23% of its chickpeas** (FAOSTAT + UN Comtrade, 2022-24).
 
@@ -118,8 +120,11 @@ All figures are reproducible from `raw data/` with `pipeline/build_data.py`.
 - **Lead finding — Lebanon vs its neighbours:** each staple's US$ price in Lebanon and four neighbouring
   countries, as a multiple of the neighbour median.
 - **One tile per audience** with its headline numbers and a link to its page.
-- **Background:** CPI categories rebased to Dec 2019 (log scale), US-dollar price change by item, and
-  FAO affordability 2017-2025.
+- **Background:** CPI categories rebased to Dec 2019 (log scale), US-dollar price change by item, FAO
+  affordability 2017-2025, and the cost of a healthy diet in US dollars per person per day (FAO's cost in
+  Lebanese pounds ÷ that year's average market rate).
+- **Clickable charts:** a click on a staple's name, bar or dot opens its Item profile, which offers a Back link
+  to the page you came from.
 
 ### Fair pricing (consumer protection)
 | Check | How it is calculated | Flag rule (adjustable) |

@@ -74,6 +74,18 @@ check("headline: real data still says food rose 4x as much",
       "4 times as much" in h.cpi_headline(food, cpi.loc["2026-08-01", "Consumer price index"]
                                           / cpi.loc["2019-12-01", "Consumer price index"], dec19))
 
+cst = pd.DataFrame({"usd_per_day": [0.87, 4.54]}, index=[2019, 2025])
+check("headline: diet cost 4.54 vs 0.87 -> '5.2 times its 2019 cost'",
+      h.diet_cost_headline(cst) == "A healthy diet cost about US$4.54 per person per day in 2025, 5.2 times its 2019 cost in dollars",
+      h.diet_cost_headline(cst))
+check("headline: diet cost falling -> 'less in dollars'",
+      "less in dollars" in h.diet_cost_headline(pd.DataFrame({"usd_per_day": [4.0, 3.0]}, index=[2019, 2025])))
+aff_real = pd.read_csv(DATA / "affordability_yearly.csv").set_index("year")
+fx_real = pd.read_csv(DATA / "fx_monthly.csv", parse_dates=["month"])
+rate25 = fx_real[fx_real["month"].dt.year == 2025]["lbp_per_usd"].mean()
+diet25 = aff_real.loc[2025, "healthy_diet_lbp_per_day"] / rate25
+check("healthy diet 2025 ~ US$4.54 per person per day (README figure)", abs(diet25 - 4.54) < 0.01, f"{diet25:.2f}")
+
 # 4. every page runs without an exception, opened through the app's navigation (pages link to each other,
 #    and links only resolve inside the full app)
 from streamlit.testing.v1 import AppTest  # noqa: E402
