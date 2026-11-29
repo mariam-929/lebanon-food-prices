@@ -36,12 +36,13 @@ with st.container(border=True):
     ss["basis"] = ss["self_sufficiency_basis"].str.startswith("Assumed").map({True: "Assumed", False: "Measured"})
     ss_order = ss.sort_values("self_sufficiency")["group"].tolist()
     chart = alt.Chart(ss).mark_bar(cornerRadiusEnd=4, height={"band": 0.7}).encode(
-        x=alt.X("self_sufficiency:Q", title="Share produced in Lebanon", axis=alt.Axis(format=".0%"),
+        # no gridlines: every bar carries its own value label
+        x=alt.X("self_sufficiency:Q", title="Share produced in Lebanon", axis=alt.Axis(format=".0%", grid=False),
                 scale=alt.Scale(domain=[0, 1])),
         y=alt.Y("group:N", sort=ss_order, title=None, axis=charts.link_axis()),
         color=alt.Color("basis:N", scale=alt.Scale(domain=["Measured", "Assumed"], range=[charts.SLOTS[0], charts.MUTED]),
                         legend=alt.Legend(orient="top", title=None)),
-        tooltip=[alt.Tooltip("group:N", title="Staple"), alt.Tooltip("self_sufficiency:Q", format=".0%"),
+        tooltip=[alt.Tooltip("group:N", title="Staple"), alt.Tooltip("self_sufficiency:Q", title="Share grown in Lebanon", format=".0%"),
                  alt.Tooltip("self_sufficiency_basis:N", title="Basis")],
     )
     ss["label"] = ss.apply(lambda r: f"{r.self_sufficiency:.0%}" + (" (assumed)" if r.basis == "Assumed" else ""), axis=1)
@@ -70,7 +71,8 @@ with st.container(border=True):
         x=alt.X("usd_m:Q", title="US$ million"),
         color=alt.Color("year:N", scale=alt.Scale(domain=[y0, y1], range=[charts.SLOTS[1], charts.SLOTS[0]]),
                         legend=alt.Legend(orient="top", title=None)),
-        tooltip=["group:N", "year:N", alt.Tooltip("usd_m:Q", format=",.1f", title="US$ million")],
+        tooltip=[alt.Tooltip("group:N", title="Staple"), alt.Tooltip("year:N", title="Year"),
+                 alt.Tooltip("usd_m:Q", format=",.1f", title="US$ million")],
     )
     links, params = charts.link_labels(bills, "group", order, "pick_bill")
     nav.clickable_chart(charts._base(alt.layer(rule, pts.mark_circle(size=110, opacity=1, cursor="pointer"),

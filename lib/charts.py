@@ -14,6 +14,14 @@ ORIGIN_SCALE = alt.Scale(domain=ORIGIN_ORDER, range=SLOTS[:3])
 
 STATUS_CRITICAL = "#d03b3b"
 
+# Readable tooltip names for the label fields charts are drawn from (never show raw column names on hover).
+FIELD_TITLES = {"admin1": "Governorate", "commodity": "Item", "item": "Item", "label": "Item", "country": "Country",
+                "group": "Staple", "year": "Year", "division": "Category"}
+
+
+def field_title(field: str) -> str:
+    return FIELD_TITLES.get(field, field.replace("_", " ").capitalize())
+
 
 def _base(chart: alt.Chart, height: int = 320) -> alt.Chart:
     # tickCount on numeric axes: Vega-Lite's default scales ticks with width, which put 35-60 labels on wide screens.
@@ -41,7 +49,9 @@ def lines(df: pd.DataFrame, x: str, y: str, series: str, colors: dict[str, str],
         x=alt.X(f"{x}:T", title=x_title, axis=_time_axis(df[x])),
         y=alt.Y(f"{y}:Q", title=y_title, scale=alt.Scale(type="log") if log else alt.Scale(zero=False),
                 axis=alt.Axis(format=y_format)),
-        color=alt.Color(f"{series}:N", scale=scale, legend=alt.Legend(orient="top", title=None, columns=2 if len(domain) > 2 else 0)),
+        color=alt.Color(f"{series}:N", scale=scale,
+                        legend=None if len(domain) == 1 else alt.Legend(orient="top", title=None,
+                                                                         columns=2 if len(domain) > 2 else 0)),
     )
     line = base.mark_line(strokeWidth=2)
     points = base.mark_point(size=60, filled=True).encode(opacity=alt.condition(nearest, alt.value(1), alt.value(0)))
@@ -79,7 +89,7 @@ def link_labels(df: pd.DataFrame, label: str, order: list, param: str, field: st
         x=alt.value(0),
         text=f"{label}:N",
         color=alt.condition(hover, alt.value(SLOTS[0]), alt.value("#6b6f78")),
-        tooltip=[alt.Tooltip(f"{label}:N", title="Item"), alt.Tooltip("_hint:N", title=" ")],
+        tooltip=[alt.Tooltip(f"{label}:N", title=field_title(field)), alt.Tooltip("_hint:N", title=" ")],
     )
     return text, [pick, hover]
 
@@ -87,13 +97,15 @@ def link_labels(df: pd.DataFrame, label: str, order: list, param: str, field: st
 def hbars(df: pd.DataFrame, value: str, label: str, value_title: str, color: str | None = None,
           color_field: str | None = None, color_scale: alt.Scale | None = None, value_format: str = ",.0f",
           sort: str | list = "-x", tooltip: list | None = None, height: int | None = None,
-          clickable: str | None = None, link_field: str | None = None) -> alt.Chart:
+          clickable: str | None = None, link_field: str | None = None, ref: float | None = None) -> alt.Chart:
     """Horizontal bar chart (labels read well on phones). One colour unless `color_field` is set.
+    `ref` draws a dashed reference line at that value (e.g. 1 for "no change" on a chart of multiples).
 
     `clickable="<param name>"` makes each row a link: a click on a label or a bar sets a point selection named
     `clickable` on `link_field` (default: the label). Pair it with st.altair_chart(on_select=...,
     selection_mode=<param name>), e.g. via lib.nav."""
-    tip = tooltip or [alt.Tooltip(f"{label}:N"), alt.Tooltip(f"{value}:Q", title=value_title, format=value_format)]
+    tip = tooltip or [alt.Tooltip(f"{label}:N", title=field_title(label)),
+                      alt.Tooltip(f"{value}:Q", title=value_title, format=value_format)]
     if clickable:
         tip = tip + [alt.Tooltip("_hint:N", title=" ")]
         df = df.assign(_hint=LINK_HINT)
@@ -111,10 +123,13 @@ def hbars(df: pd.DataFrame, value: str, label: str, value_title: str, color: str
     bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4, height={"band": 0.7}, color=color or SLOTS[0],
                                   cursor="pointer" if clickable else "default").encode(**enc)
     h = height or max(140, 30 * df[label].nunique())
+    layers = [bars]
+    if ref is not None:
+        layers.append(alt.Chart(pd.DataFrame({"x": [ref]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="x:Q"))
     if not clickable:
-        return _base(bars, h)
+        return _base(alt.layer(*layers) if len(layers) > 1 else bars, h)
     text, params = link_labels(df, label, sort, clickable, link_field)
-    return _base(alt.layer(bars, text).add_params(*params), h)
+    return _base(alt.layer(*layers, text).add_params(*params), h)
 
 
 def neighbour_dots(cmp: pd.DataFrame, countries: list[str], label: str = "item", clickable: str | None = None,
@@ -158,6 +173,6 @@ def vbars(df: pd.DataFrame, x: str, y: str, y_title: str, y_format: str = ",.0f"
     chart = alt.Chart(df).mark_bar(cornerRadiusEnd=4, color=SLOTS[0]).encode(
         x=alt.X(f"{x}:{x_type}", title=None, axis=alt.Axis(labelAngle=0)),
         y=alt.Y(f"{y}:Q", title=y_title, axis=alt.Axis(format=y_format)),
-        tooltip=[alt.Tooltip(f"{x}:{x_type}"), alt.Tooltip(f"{y}:Q", format=y_format)],
+        tooltip=[alt.Tooltip(f"{x}:{x_type}", title=field_title(x)), alt.Tooltip(f"{y}:Q", title=y_title, format=y_format)],
     )
     return _base(chart, height)
