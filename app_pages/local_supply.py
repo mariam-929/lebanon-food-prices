@@ -28,6 +28,55 @@ st.caption("For UNIDO and production planners. It screens priorities; it does no
 
 summary = st.container()  # filled after the priority screen runs, so it follows the chosen weights
 
+# ------------------------------------------------------------------ the answer: priority screen
+partners = data.partners()  # also used by the supplier tile below
+with st.container(border=True):
+    st.subheader(":material/checklist: Priority screen: which staples to study first", anchor=False)
+    st.caption("The evidence for each factor is in the charts below. Adjust how much each factor matters. Each factor is scaled 0–1 across staples; the score is the "
+               "weighted average. Staples missing a factor are scored on the factors they have.")
+    dw = metrics.DEFAULT_WEIGHTS
+    with st.container(horizontal=True):
+        w = {
+            "import_dependence": st.slider("Import dependence", 0, 5, dw["import_dependence"], key="w_dep",
+                                           help="1 − share produced locally"),
+            "import_bill": st.slider("Import bill", 0, 5, dw["import_bill"], key="w_bill",
+                                     help=f"{bill_y1} import value (log scale)"),
+            "volatility": st.slider("Price volatility", 0, 5, dw["volatility"], key="w_vol",
+                                    help="Month-to-month swings in the US$ shelf price since Jan 2023"),
+            "concentration": st.slider("Supplier concentration", 0, 5, dw["concentration"], key="w_hhi",
+                                       help=f"Herfindahl index of import origins, {headlines.years_label(partners['refYear']) if partners is not None else ''}: high = few suppliers"),
+        }
+    scored = None
+    if sum(w.values()) == 0:
+        st.info("Set at least one weight above zero.")
+    else:
+        scored = metrics.priority_scores(screen, w)
+        scored["grown_pct"] = scored["self_sufficiency"] * 100
+        scored["imports_m"] = scored[headlines.bill_column(bill_y1)] / 1e6
+        scored["top_share_pct"] = scored["top_supplier_share"] * 100
+        st.dataframe(
+            scored[["group", "score", "grown_pct", "imports_m", "top_supplier", "top_share_pct", "missing_factors"]],
+            hide_index=True,
+            column_config={
+                "group": "Staple",
+                "score": st.column_config.ProgressColumn("Priority score", format="%.0f", min_value=0, max_value=100),
+                "grown_pct": st.column_config.NumberColumn("Grown locally", format="%.0f%%"),
+                "imports_m": st.column_config.NumberColumn(f"Imports {bill_y1}", format="$%.0fM"),
+                "top_supplier": "Main supplier",
+                "top_share_pct": st.column_config.NumberColumn("Main supplier share", format="%.0f%%"),
+                "missing_factors": "Not scored on",
+            },
+        )
+        top = scored.head(3)["group"].tolist()
+        st.markdown(f"With these weights, the top candidates for a feasibility study are "
+                    f"**{headlines.join_words(top)}**. Open a staple to see its prices and suppliers together:")
+        with st.container(horizontal=True):
+            for grp in top:
+                for i in data.group_items(grp):
+                    nav.item_link(i, "local_supply", label=data.short_name(i))
+
+st.subheader("The evidence", anchor=False)
+
 with st.container(border=True):
     st.subheader(":material/agriculture: How much of each staple Lebanon grows itself", anchor=False)
     st.caption(f"Production ÷ (production + imports − exports); basis: {screen['self_sufficiency_basis'].mode().iloc[0]}. "
@@ -80,7 +129,6 @@ with st.container(border=True):
                         key="ls_bill_chart", param="pick_bill", field="group", origin="local_supply", groups=True)
     st.caption("Click a staple's name or its dots to open its profile.")
 
-partners = data.partners()
 if partners is not None:
     with st.container(border=True):
         st.subheader(":material/public: Where imports come from", anchor=False)
@@ -125,51 +173,6 @@ if len(sp) and pd.Timestamp("2022-01-01") in sp.index:
                                      {"Lebanese shelf": charts.SLOTS[0], "World price": charts.SLOTS[1]},
                                      "Index (Jan 2022 = 100)"))
         nav.item_link(SPIKE_ITEM, "local_supply", label="Sunflower oil profile")
-
-with st.container(border=True):
-    st.subheader(":material/checklist: Priority screen: which staples to study first", anchor=False)
-    st.caption("Adjust how much each factor matters. Each factor is scaled 0–1 across staples; the score is the "
-               "weighted average. Staples missing a factor are scored on the factors they have.")
-    dw = metrics.DEFAULT_WEIGHTS
-    with st.container(horizontal=True):
-        w = {
-            "import_dependence": st.slider("Import dependence", 0, 5, dw["import_dependence"], key="w_dep",
-                                           help="1 − share produced locally"),
-            "import_bill": st.slider("Import bill", 0, 5, dw["import_bill"], key="w_bill",
-                                     help=f"{bill_y1} import value (log scale)"),
-            "volatility": st.slider("Price volatility", 0, 5, dw["volatility"], key="w_vol",
-                                    help="Month-to-month swings in the US$ shelf price since Jan 2023"),
-            "concentration": st.slider("Supplier concentration", 0, 5, dw["concentration"], key="w_hhi",
-                                       help=f"Herfindahl index of import origins, {headlines.years_label(partners['refYear']) if partners is not None else ''}: high = few suppliers"),
-        }
-    scored = None
-    if sum(w.values()) == 0:
-        st.info("Set at least one weight above zero.")
-    else:
-        scored = metrics.priority_scores(screen, w)
-        scored["grown_pct"] = scored["self_sufficiency"] * 100
-        scored["imports_m"] = scored[headlines.bill_column(bill_y1)] / 1e6
-        scored["top_share_pct"] = scored["top_supplier_share"] * 100
-        st.dataframe(
-            scored[["group", "score", "grown_pct", "imports_m", "top_supplier", "top_share_pct", "missing_factors"]],
-            hide_index=True,
-            column_config={
-                "group": "Staple",
-                "score": st.column_config.ProgressColumn("Priority score", format="%.0f", min_value=0, max_value=100),
-                "grown_pct": st.column_config.NumberColumn("Grown locally", format="%.0f%%"),
-                "imports_m": st.column_config.NumberColumn(f"Imports {bill_y1}", format="$%.0fM"),
-                "top_supplier": "Main supplier",
-                "top_share_pct": st.column_config.NumberColumn("Main supplier share", format="%.0f%%"),
-                "missing_factors": "Not scored on",
-            },
-        )
-        top = scored.head(3)["group"].tolist()
-        st.markdown(f"With these weights, the top candidates for a feasibility study are "
-                    f"**{headlines.join_words(top)}**. Open a staple to see its prices and suppliers together:")
-        with st.container(horizontal=True):
-            for grp in top:
-                for i in data.group_items(grp):
-                    nav.item_link(i, "local_supply", label=data.short_name(i))
 
 # ------------------------------------------------------------------ summary row (top of page)
 with summary, st.container(horizontal=True):

@@ -154,7 +154,7 @@ if len(nbi):
         by_c["who"] = by_c["country"].map(lambda c: "Lebanon" if c == "Lebanon" else "Neighbouring country")
         st.altair_chart(charts.hbars(by_c, "usd", "country", f"US$ {unit}", color_field="who",
                                      color_scale=alt.Scale(domain=["Lebanon", "Neighbouring country"],
-                                                           range=[charts.SLOTS[0], "#b4b2a9"]), value_format=".2f"))
+                                                           range=[charts.SLOTS[0], charts.MUTED]), value_format=".2f"))
 
 # ------------------------------------------------------------------ supply
 with st.container(border=True):

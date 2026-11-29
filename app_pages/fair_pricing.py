@@ -13,6 +13,8 @@ st.caption("For the consumer-protection authority. Each check has its own settin
            "flag depends on one choice.")
 
 summary = st.container()  # filled after the checks run, so it always reflects the current settings
+shortlist_box = st.container()  # the page's answer, shown first; filled after the checks below have run
+st.subheader("The evidence: four checks", anchor=False)
 fmt = lambda m: f"{pd.Timestamp(m):%b %Y}"
 
 # ------------------------------------------------------------------ 1. world vs shelf
@@ -200,7 +202,7 @@ check_flags = {
     metrics.CHECKS["neighbours"]: set(nb_hits),
 }
 short = metrics.shortlist(check_flags)
-with st.container(border=True):
+with shortlist_box, st.container(border=True):
     st.subheader(":material/checklist: Inspection shortlist", anchor=False)
     if short.empty:
         st.success("No item is flagged by any check with the current settings.", icon=":material/check_circle:")
@@ -208,7 +210,8 @@ with st.container(border=True):
         multi = short[short["n_checks"] > 1]
         st.caption(f"{len(short)} item(s) flagged by at least one check with the settings above"
                    + (f"; {headlines.join_words([data.short_name(i) for i in multi['item']])} by more than one."
-                      if len(multi) else ".") + " Open an item to see all its evidence on one page.")
+                      if len(multi) else ".") + " Open an item to see all its evidence on one page; the four checks "
+                   "below show how each flag was reached, and their settings change this list.")
         tick = lambda b: "Flagged" if b else ""
         st.dataframe(short.assign(**{c: short[c].map(tick) for c in check_flags}), hide_index=True,
                      column_config={"item": "Item", "n_checks": st.column_config.NumberColumn("Checks flagged")})
