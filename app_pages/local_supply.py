@@ -95,7 +95,7 @@ with st.container(border=True):
                  alt.Tooltip("self_sufficiency_basis:N", title="Basis")],
     )
     ss["label"] = ss.apply(lambda r: f"{r.self_sufficiency:.0%}" + (" (assumed)" if r.basis == "Assumed" else ""), axis=1)
-    text = alt.Chart(ss).mark_text(align="left", dx=4, color=charts.MUTED).encode(
+    text = alt.Chart(ss).mark_text(align="left", dx=4, color=charts.INK).encode(
         x="self_sufficiency:Q", y=alt.Y("group:N", sort=ss_order), text="label:N")
     links, params = charts.link_labels(ss, "group", ss_order, "pick_ss")
     nav.clickable_chart(charts._base(alt.layer(chart.mark_bar(cornerRadiusEnd=4, height={"band": 0.7}, cursor="pointer"),

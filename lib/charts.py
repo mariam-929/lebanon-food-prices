@@ -8,6 +8,9 @@ import pandas as pd
 
 SLOTS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 MUTED = "#898781"
+# Text drawn inside charts (labels, values). One grey for both themes: 4.2:1 contrast on white, 4.5:1 on Streamlit's
+# dark background. Vega text marks default to black, which disappears in dark mode, so always set this.
+INK = "#777b84"
 
 ORIGIN_ORDER = ["Mostly imported", "Locally processed / mixed", "Mostly local"]
 ORIGIN_SCALE = alt.Scale(domain=ORIGIN_ORDER, range=SLOTS[:3])
@@ -88,7 +91,7 @@ def link_labels(df: pd.DataFrame, label: str, order: list, param: str, field: st
         y=alt.Y(f"{label}:N", sort=order),
         x=alt.value(0),
         text=f"{label}:N",
-        color=alt.condition(hover, alt.value(SLOTS[0]), alt.value("#6b6f78")),
+        color=alt.condition(hover, alt.value(SLOTS[0]), alt.value(INK)),
         tooltip=[alt.Tooltip(f"{label}:N", title=field_title(field)), alt.Tooltip("_hint:N", title=" ")],
     )
     return text, [pick, hover]
@@ -122,7 +125,9 @@ def hbars(df: pd.DataFrame, value: str, label: str, value_title: str, color: str
         enc["color"] = alt.Color(f"{color_field}:N", scale=color_scale, legend=alt.Legend(orient="top", title=None, columns=2))
     bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4, height={"band": 0.7}, color=color or SLOTS[0],
                                   cursor="pointer" if clickable else "default").encode(**enc)
-    h = height or max(140, 30 * df[label].nunique())
+    # Streamlit sizes charts to fit, so the legend and axis come out of this height; short charts with a colour
+    # legend (e.g. 5 countries) otherwise collapse into a thin strip.
+    h = height or max(140, 30 * df[label].nunique()) + (80 if color_field else 0)
     layers = [bars]
     if ref is not None:
         layers.append(alt.Chart(pd.DataFrame({"x": [ref]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="x:Q"))

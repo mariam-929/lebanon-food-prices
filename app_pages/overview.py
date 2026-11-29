@@ -181,6 +181,6 @@ with st.container(border=True):
                  alt.Tooltip("usd_per_day:Q", title="US$ per person per day", format="$.2f"),
                  alt.Tooltip("healthy_diet_lbp_per_day:Q", title="LBP per person per day", format=",.0f"),
                  alt.Tooltip("lbp_per_usd:Q", title="LBP per US$ (year average)", format=",.0f")])
-    labels = alt.Chart(cd[cd["year"].isin(shown)]).mark_text(dy=-8, fontSize=12).encode(
+    labels = alt.Chart(cd[cd["year"].isin(shown)]).mark_text(dy=-8, fontSize=12, color=charts.INK).encode(
         x="year:O", y="usd_per_day:Q", text=alt.Text("usd_per_day:Q", format="$.2f"))
     st.altair_chart(charts._base(alt.layer(bars, labels), 260))

@@ -36,6 +36,8 @@ with st.container(border=True):
         st.info("No item has both a world and a shelf price in both months. Try a different range.")
     else:
         flags = flags.sort_values("gap_pp", ascending=False)
+        # round before display so e.g. -0.4 shows as 0, not "-0"
+        flags[["gap_pp", "world_change", "shelf_change"]] = flags[["gap_pp", "world_change", "shelf_change"]].round(0) + 0.0
         flags["status"] = flags["flagged"].map({True: "Investigate", False: "Tracks world price"})
         world_hits = flags.loc[flags["flagged"], "item"].tolist()
         st.dataframe(
