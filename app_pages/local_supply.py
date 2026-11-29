@@ -2,7 +2,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from lib import charts, data, headlines, metrics
+from lib import charts, data, headlines, metrics, nav
 
 screen = data.unido_screen()
 bill_y0, bill_y1 = headlines.bill_years(screen.columns)
@@ -38,7 +38,7 @@ with st.container(border=True):
     chart = alt.Chart(ss).mark_bar(cornerRadiusEnd=4, height={"band": 0.7}).encode(
         x=alt.X("self_sufficiency:Q", title="Share produced in Lebanon", axis=alt.Axis(format=".0%"),
                 scale=alt.Scale(domain=[0, 1])),
-        y=alt.Y("group:N", sort=ss_order, title=None, axis=alt.Axis(labelOverlap=False)),
+        y=alt.Y("group:N", sort=ss_order, title=None, axis=charts.link_axis()),
         color=alt.Color("basis:N", scale=alt.Scale(domain=["Measured", "Assumed"], range=[charts.SLOTS[0], charts.MUTED]),
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=[alt.Tooltip("group:N", title="Staple"), alt.Tooltip("self_sufficiency:Q", format=".0%"),
@@ -47,7 +47,11 @@ with st.container(border=True):
     ss["label"] = ss.apply(lambda r: f"{r.self_sufficiency:.0%}" + (" (assumed)" if r.basis == "Assumed" else ""), axis=1)
     text = alt.Chart(ss).mark_text(align="left", dx=4, color=charts.MUTED).encode(
         x="self_sufficiency:Q", y=alt.Y("group:N", sort=ss_order), text="label:N")
-    st.altair_chart(charts._base(alt.layer(chart, text), 30 * len(ss)))
+    links, params = charts.link_labels(ss, "group", ss_order, "pick_ss")
+    nav.clickable_chart(charts._base(alt.layer(chart.mark_bar(cornerRadiusEnd=4, height={"band": 0.7}, cursor="pointer"),
+                                               text, links).add_params(*params), 30 * len(ss)),
+                        key="ls_ss_chart", param="pick_ss", field="group", origin="local_supply", groups=True)
+    st.caption("Click a staple's name or its bar to open its profile.")
 
 with st.container(border=True):
     st.subheader(":material/payments: What Lebanon spends importing them", anchor=False)
@@ -60,7 +64,7 @@ with st.container(border=True):
     order = screen.sort_values(headlines.bill_column(bill_y1), ascending=False)["group"].tolist()
     # Explicit point padding: without it the first and last rows sit on the plot edge and their labels get squeezed.
     dots = alt.Chart(bills).encode(y=alt.Y("group:N", sort=order, title=None, scale=alt.Scale(type="point", padding=0.6),
-                                           axis=alt.Axis(labelOverlap=False)))
+                                           axis=charts.link_axis()))
     rule = dots.mark_rule(color=charts.MUTED, strokeWidth=2).encode(x="min(usd_m):Q", x2="max(usd_m):Q")
     pts = dots.mark_circle(size=110, opacity=1).encode(
         x=alt.X("usd_m:Q", title="US$ million"),
@@ -68,7 +72,11 @@ with st.container(border=True):
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=["group:N", "year:N", alt.Tooltip("usd_m:Q", format=",.1f", title="US$ million")],
     )
-    st.altair_chart(charts._base(alt.layer(rule, pts), 30 * len(order)))
+    links, params = charts.link_labels(bills, "group", order, "pick_bill")
+    nav.clickable_chart(charts._base(alt.layer(rule, pts.mark_circle(size=110, opacity=1, cursor="pointer"),
+                                               links).add_params(*params), 30 * len(order)),
+                        key="ls_bill_chart", param="pick_bill", field="group", origin="local_supply", groups=True)
+    st.caption("Click a staple's name or its dots to open its profile.")
 
 partners = data.partners()
 if partners is not None:
@@ -83,8 +91,7 @@ if partners is not None:
                                      sort=df["country"].tolist()))  # largest first, "Other" last
         with st.container(horizontal=True):
             for i in data.group_items(g):
-                st.page_link("app_pages/item_profile.py", label=f"{data.short_name(i)} profile",
-                             icon=":material/arrow_forward:", query_params={"item": i})
+                nav.item_link(i, "local_supply", label=f"{data.short_name(i)} profile")
 
 # ------------------------------------------------------------------ the 2022 world price spike
 # Sunflower oil is the clean case: a long shelf series and a world benchmark. Wheat flour is left out: its shelf price
@@ -115,8 +122,7 @@ if len(sp) and pd.Timestamp("2022-01-01") in sp.index:
         st.altair_chart(charts.lines(long, "month", "index", "series",
                                      {"Lebanese shelf": charts.SLOTS[0], "World price": charts.SLOTS[1]},
                                      "Index (Jan 2022 = 100)"))
-        st.page_link("app_pages/item_profile.py", label="Sunflower oil profile", icon=":material/arrow_forward:",
-                     query_params={"item": SPIKE_ITEM})
+        nav.item_link(SPIKE_ITEM, "local_supply", label="Sunflower oil profile")
 
 with st.container(border=True):
     st.subheader(":material/checklist: Priority screen: which staples to study first", anchor=False)
@@ -161,8 +167,7 @@ with st.container(border=True):
         with st.container(horizontal=True):
             for grp in top:
                 for i in data.group_items(grp):
-                    st.page_link("app_pages/item_profile.py", label=data.short_name(i),
-                                 icon=":material/arrow_forward:", query_params={"item": i})
+                    nav.item_link(i, "local_supply", label=data.short_name(i))
 
 # ------------------------------------------------------------------ summary row (top of page)
 with summary, st.container(horizontal=True):

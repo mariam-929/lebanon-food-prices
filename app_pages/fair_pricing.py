@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from lib import charts, data, headlines, metrics
+from lib import charts, data, headlines, metrics, nav
 
 st.title("Fair pricing", anchor=False)
 st.markdown(
@@ -64,8 +64,7 @@ with st.container(border=True):
                                      f"Index ({fmt(start)} = 100)"))
         note = flags.set_index("item").loc[item, "note"]
         st.caption(f"Both series in US dollars per kg. {note}")
-        st.page_link("app_pages/item_profile.py", label=f"Everything about {data.short_name(item)}",
-                     icon=":material/arrow_forward:", query_params={"item": item})
+        nav.item_link(item, "fair_pricing", label=f"Everything about {data.short_name(item)}")
 
 # ------------------------------------------------------------------ 2. regional gaps
 with st.container(border=True):
@@ -109,8 +108,7 @@ with st.container(border=True):
     by_gov = g.groupby("admin1")["price_usd_std"].mean().reset_index()
     unit = data.unit_label(g["std_unit"].iloc[0])
     st.altair_chart(charts.hbars(by_gov, "price_usd_std", "admin1", f"US$ {unit}", value_format=".2f"))
-    st.page_link("app_pages/item_profile.py", label=f"Everything about {data.short_name(item)}",
-                 icon=":material/arrow_forward:", query_params={"item": item})
+    nav.item_link(item, "fair_pricing", label=f"Everything about {data.short_name(item)}")
 
 # ------------------------------------------------------------------ 3. rising with a stable lira
 with st.container(border=True):
@@ -132,8 +130,11 @@ with st.container(border=True):
     rc["flag"] = rc["change_pct"] > trend_thr
     st.caption(f"Average US-dollar price over the 12 months to {latest:%b %Y} vs the 12 months before. "
                "Comparing yearly averages removes seasonal swings.")
-    st.altair_chart(charts.hbars(rc, "change_pct", "item", "% change in average US$ price",
-                                 color_field="origin_class", color_scale=charts.ORIGIN_SCALE, value_format="+.0f"))
+    nav.clickable_chart(charts.hbars(rc, "change_pct", "item", "% change in average US$ price",
+                                     color_field="origin_class", color_scale=charts.ORIGIN_SCALE, value_format="+.0f",
+                                     clickable="pick_rising"),
+                        key="fp_rising_chart", param="pick_rising", field="item", origin="fair_pricing")
+    st.caption("Click a staple's name or its bar to open its profile.")
     flagged = rc[rc["flag"]]
     if len(flagged):
         st.warning("Flagged: " + ", ".join(f"{r.item} ({r.change_pct:+.0f}%)" for r in flagged.itertuples()),
@@ -162,8 +163,11 @@ with st.container(border=True):
         st.info("No staple has prices in enough neighbouring countries for this period.")
     else:
         st.markdown(f"**{headlines.neighbour_headline(cmp)}.**")
-        cmp_show = cmp.assign(item=cmp["item"].map(data.short_name))
-        st.altair_chart(charts.neighbour_dots(cmp_show, [c for c in countries if c in cmp.columns]))
+        nav.clickable_chart(charts.neighbour_dots(cmp.assign(label=cmp["item"].map(data.short_name)),
+                                                  [c for c in countries if c in cmp.columns], label="label",
+                                                  clickable="pick_nb", link_field="item"),
+                            key="fp_nb_chart", param="pick_nb", field="item", origin="fair_pricing")
+        st.caption("Click a staple's name or any of its dots to open its profile.")
         st.dataframe(
             cmp.assign(status=[("Not flagged: " + c) if c else ("Investigate" if r >= nb_thr else "In line")
                                for r, c in zip(cmp["ratio"], cmp["caveat"])],
@@ -210,8 +214,7 @@ with st.container(border=True):
                      column_config={"item": "Item", "n_checks": st.column_config.NumberColumn("Checks flagged")})
         with st.container(horizontal=True):
             for i in short["item"]:
-                st.page_link("app_pages/item_profile.py", label=data.short_name(i), icon=":material/arrow_forward:",
-                             query_params={"item": i})
+                nav.item_link(i, "fair_pricing", label=data.short_name(i))
 
 # ------------------------------------------------------------------ summary row (top of page)
 with summary, st.container(horizontal=True):

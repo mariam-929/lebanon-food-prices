@@ -51,7 +51,8 @@ raw data/  ──►  pipeline/build_data.py  ──►  data/*.csv  ──►  
 | `lib/data.py` | Cached CSV loaders and item-name helpers. |
 | `lib/metrics.py` | The checks, scores and their **default settings**. Pure pandas, no Streamlit. |
 | `lib/headlines.py` | Titles and sentences written from the data. Pure pandas. |
-| `lib/charts.py` | Altair chart builders and the colour palette. |
+| `lib/charts.py` | Altair chart builders and the colour palette; `clickable=` makes a chart's rows open item profiles. |
+| `lib/nav.py` | Links into the Item profile (they carry `from=<page>`) and the profile's Back link. |
 | `tests/smoke_test.py` | Row counts, key numbers, title wording, check logic, every page runs. |
 
 ---
@@ -130,7 +131,7 @@ With the committed raw data the rebuild is **byte-identical**: `git status data/
 python tests/smoke_test.py
 ```
 
-**Check:** the last line is `ALL CHECKS PASSED` and the exit code is 0 (41 `[PASS]` lines). Lines such as
+**Check:** the last line is `ALL CHECKS PASSED` and the exit code is 0 (44 `[PASS]` lines). Lines such as
 `missing ScriptRunContext! This warning can be ignored` and `No runtime found, using MemoryCacheStorageManager`
 are normal. The test runs every page headlessly with `streamlit.testing.v1.AppTest`; no server or browser is
 needed.
@@ -190,7 +191,9 @@ Follow these so the app, tests and README stay consistent.
   `TREND_THRESHOLD_PCT`, `NEIGHBOUR_RATIO_FLAG`, …). `metrics.default_checks()` runs all four checks at
   those defaults, so the Overview, Fair pricing and Item profile always agree. Don't duplicate thresholds
   in page files.
-- **Links to an item** use `st.page_link("app_pages/item_profile.py", query_params={"item": <name>})`.
+- **Links to an item** go through `lib/nav.py`: `nav.item_link(item, origin)` for a link, or build the chart
+  with `clickable="<param>"` and render it with `nav.clickable_chart(...)`. Both pass `from=<page>` so the
+  profile's Back link returns to the right page.
 - **Pages are plain scripts** (no wrapper functions). Shared logic goes in `lib/`; `metrics.py` and
   `headlines.py` must not import Streamlit.
 - **Chart rules:** one y-axis per chart, colours from `lib/charts.py` (`SLOTS`, `ORIGIN_SCALE`), no

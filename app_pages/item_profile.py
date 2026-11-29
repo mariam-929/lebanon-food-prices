@@ -2,8 +2,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from lib import charts, data, headlines, metrics
+from lib import charts, data, headlines, metrics, nav
 
+nav.back_link()  # back to the page the reader came from
 st.title("Item profile", anchor=False)
 st.markdown("Everything the dashboard knows about **one staple**: its price, how it compares with world prices and "
             "across Lebanon, and how much of it Lebanon grows.")

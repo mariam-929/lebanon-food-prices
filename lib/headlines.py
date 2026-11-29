@@ -95,6 +95,22 @@ def usd_change_headline(chg: pd.DataFrame, start: pd.Timestamp, end: pd.Timestam
     return title, caption
 
 
+def diet_cost_headline(cost: pd.DataFrame, base_year: int = 2019) -> str:
+    """cost indexed by year with usd_per_day. 'A healthy diet cost about US$4.54 per person per day in 2025,
+    5.2 times its 2019 cost in dollars' (wording follows the direction of the change)."""
+    y1 = cost.index.max()
+    v1 = cost.loc[y1, "usd_per_day"]
+    head = f"A healthy diet cost about US${v1:.2f} per person per day in {y1}"
+    if base_year not in cost.index or base_year == y1:
+        return head
+    r = v1 / cost.loc[base_year, "usd_per_day"]
+    if r >= 1.1:
+        return head + f", {r:.1f} times its {base_year} cost in dollars"
+    if r > 0.9:
+        return head + f", about the same in dollars as in {base_year}"
+    return head + f", less in dollars than in {base_year}"
+
+
 def price_vs_base(name: str, multiple: float, base: pd.Timestamp) -> str:
     """'Lentils: 1.8 times the Dec 2019 price, in dollars'. 'Name: ...' form avoids singular/plural verbs."""
     if multiple >= 1.1:

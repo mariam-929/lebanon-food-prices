@@ -1,7 +1,8 @@
+import altair as alt
 import pandas as pd
 import streamlit as st
 
-from lib import charts, data, headlines, metrics
+from lib import charts, data, headlines, metrics, nav
 
 # Every claim in a title or sentence below is computed (lib/headlines.py), so a data refresh can't leave it stale.
 cpi = data.cpi()
@@ -70,8 +71,11 @@ with st.container(border=True):
                f"{headlines.join_words(countries)} (WFP, market exchange rates). Taxes, subsidies, pack sizes and "
                "varieties differ between countries, so a gap is a reason to look closer, not proof of overcharging."
                + "".join(f" {data.short_name(i)}: {c}." for i, c in zip(cmp["item"], cmp["caveat"]) if c))
-    st.altair_chart(charts.neighbour_dots(cmp.assign(item=cmp["item"].map(data.short_name)),
-                                          [c for c in countries if c in cmp.columns]))
+    nav.clickable_chart(charts.neighbour_dots(cmp.assign(label=cmp["item"].map(data.short_name)),
+                                              [c for c in countries if c in cmp.columns], label="label",
+                                              clickable="pick_nb", link_field="item"),
+                        key="ov_nb_chart", param="pick_nb", field="item", origin="overview")
+    st.caption("Click a staple's name or any of its dots to open its profile.")
 
 left, right = st.columns(2)
 with left.container(border=True, height="stretch"):
@@ -144,11 +148,39 @@ with st.container(border=True):
         title, caption = headlines.usd_change_headline(chg, pd.Timestamp(start), pd.Timestamp(end))
         usd_head.subheader(title, anchor=False)
         usd_head.caption(caption)
-        st.altair_chart(charts.hbars(chg, "multiple", "commodity", "× price in US dollars", color_field="origin_class",
-                                     color_scale=charts.ORIGIN_SCALE, value_format=".1f"))
+        # Click a food name or bar to open its Item profile (Back there returns here).
+        nav.clickable_chart(charts.hbars(chg, "multiple", "commodity", "× price in US dollars",
+                                         color_field="origin_class", color_scale=charts.ORIGIN_SCALE,
+                                         value_format=".1f", clickable="pick_item"),
+                            key="ov_usd_chart", param="pick_item", field="commodity", origin="overview")
+        st.caption("Click a food name or its bar to open that item's profile.")
 
 with st.container(border=True):
     st.subheader(headlines.affordability_headline(aff), anchor=False)
     st.caption(f"Share of people unable to afford a healthy diet, {aff.index.min()}–{aff_year} (FAO).")
     st.altair_chart(charts.vbars(data.affordability(), "year", "pct_unable_to_afford", "% of population",
                                  y_format=".0f"))
+
+# ------------------------------------------------------------------ what a healthy diet costs, in dollars
+with st.container(border=True):
+    rate = fx.groupby(fx.index.year).mean()  # yearly average market rate, LBP per US$
+    cost = aff[["healthy_diet_lbp_per_day"]].join(rate.rename("lbp_per_usd"), how="inner")
+    cost["usd_per_day"] = cost["healthy_diet_lbp_per_day"] / cost["lbp_per_usd"]
+    st.subheader(headlines.diet_cost_headline(cost), anchor=False)
+    st.caption("FAO's cost of the cheapest healthy diet available in Lebanon, per person per day: the least "
+               "expensive foods that meet dietary guidelines. Food only (no cooking fuel or transport), and less "
+               "than most people actually spend. FAO estimates in Lebanese pounds, converted at each year's average "
+               "market rate.")
+    cd = cost.reset_index().rename(columns={"index": "year"})
+    cd["year"] = cd["year"].astype(str)
+    shown = {str(y) for y in (2019, cost.index.max()) if y in cost.index}  # label only the two years the title compares
+    bars = alt.Chart(cd).mark_bar(cornerRadiusEnd=4, color=charts.SLOTS[0]).encode(
+        x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("usd_per_day:Q", title="US$ per person per day", axis=alt.Axis(format="$.2f")),
+        tooltip=[alt.Tooltip("year:O", title="Year"),
+                 alt.Tooltip("usd_per_day:Q", title="US$ per person per day", format="$.2f"),
+                 alt.Tooltip("healthy_diet_lbp_per_day:Q", title="LBP per person per day", format=",.0f"),
+                 alt.Tooltip("lbp_per_usd:Q", title="LBP per US$ (year average)", format=",.0f")])
+    labels = alt.Chart(cd[cd["year"].isin(shown)]).mark_text(dy=-8, fontSize=12).encode(
+        x="year:O", y="usd_per_day:Q", text=alt.Text("usd_per_day:Q", format="$.2f"))
+    st.altair_chart(charts._base(alt.layer(bars, labels), 260))
