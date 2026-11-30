@@ -83,8 +83,8 @@ are not named.
 
 - **Lebanon pays more than its neighbours for most staples:** 9 of 12 staples compared cost over 5% more
   in Lebanon than the median of Jordan, Egypt, Iraq and Türkiye (Sep 2025 – Aug 2026, US$ at market
-  rates), and Lebanon is the dearest of the five countries for 5: pasta ×1.70, white beans ×1.39, milk
-  powder ×1.37, lentils ×1.29, apples ×1.42. Pasta holds whichever neighbour is left out (×1.40–2.18).
+  rates). For 5 of them Lebanon is the most expensive of all countries compared: pasta ×1.70 and lentils ×1.29
+  (of 5 countries), apples ×1.42, white beans ×1.39 and milk powder ×1.37 (of 3 — only 2 neighbours price them). Pasta holds whichever neighbour is left out (×1.40–2.18).
   Rice (×0.73) and salt (×0.71) are cheaper. Tea shows ×2.5, but Lebanon's tea is priced in 160 g
   branded packets against loose tea elsewhere, so it is shown and not flagged.
 - **Food rose faster than almost everything else:** ×304 since Dec 2019 vs ×76 for all prices; only
@@ -118,7 +118,7 @@ All figures are reproducible from `raw data/` with `pipeline/build_data.py`.
 - **Context figures:** food CPI multiple since Dec 2019, the share who can't afford a healthy diet,
   and the parallel exchange rate.
 - **Lead finding — Lebanon vs its neighbours:** one labelled bar per staple — how much more (or less) it costs in
-  Lebanon than the median of four neighbouring countries, coloured to match the title (dearest of all countries /
+  Lebanon than the median of four neighbouring countries, coloured to match the title (most expensive of all countries /
   over 5% dearer / within 5% or cheaper), with a shaded ±5% band; every country's price is in the tooltip.
 - **One tile per audience** with its headline numbers and a link to its page.
 - **Background:** CPI categories rebased to Dec 2019 (log scale), US-dollar price change by item, FAO

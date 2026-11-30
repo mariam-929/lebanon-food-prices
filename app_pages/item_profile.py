@@ -79,7 +79,7 @@ with st.container(horizontal=True):
         r = nbc.iloc[0]
         flagged = r.ratio >= metrics.NEIGHBOUR_RATIO_FLAG and not r.caveat
         st.metric("Check 4 · vs neighbours", f"×{r.ratio:.2f}" + (" · flagged" if flagged else ""),
-                  f"dearest of {r.n_countries + 1} countries" if r["rank"] == 1 else f"rank {r['rank']} of {r.n_countries + 1}",
+                  f"most expensive of {r.n_countries + 1} countries" if r["rank"] == 1 else f"rank {r['rank']} of {r.n_countries + 1}",
                   delta_color="off", delta_arrow="off", border=True,
                   help=f"Lebanon ÷ neighbour median, {fmt(nb_win[0])} – {fmt(nb_win[-1])}; flag at "
                        f"×{metrics.NEIGHBOUR_RATIO_FLAG}" + (f". Not flagged: {r.caveat}" if r.caveat else ""))

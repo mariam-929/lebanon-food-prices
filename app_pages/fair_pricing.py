@@ -190,7 +190,7 @@ with st.container(border=True):
                 "ratio": st.column_config.NumberColumn("Lebanon ÷ neighbours", format="×%.2f"),
                 "Lebanon": st.column_config.NumberColumn("Lebanon US$", format="%.2f"),
                 "neighbour_median": st.column_config.NumberColumn("Neighbour median US$", format="%.2f"),
-                "rank": st.column_config.NumberColumn("Lebanon's rank", help="1 = dearest of the countries compared"),
+                "rank": st.column_config.NumberColumn("Lebanon's rank", help="1 = most expensive of the countries compared"),
                 "n_countries": st.column_config.NumberColumn("Neighbours priced"),
                 "unit": "Unit",
             },
@@ -217,13 +217,28 @@ with shortlist_box, st.container(border=True):
         st.success("No item is flagged by any check with the current settings.", icon=":material/check_circle:")
     else:
         multi = short[short["n_checks"] > 1]
-        st.caption(f"{len(short)} item(s) flagged by at least one check with the settings above"
-                   + (f"; {headlines.join_words([data.short_name(i) for i in multi['item']])} by more than one."
-                      if len(multi) else ".") + " Open an item to see all its evidence on one page; the four checks "
-                   "below show how each flag was reached, and their settings change this list.")
-        tick = lambda b: "Flagged" if b else ""
-        st.dataframe(short.assign(**{c: short[c].map(tick) for c in check_flags}), hide_index=True,
-                     column_config={"item": "Item", "n_checks": st.column_config.NumberColumn("Checks flagged")})
+        st.markdown(f"**{len(short)} staples are worth a closer look"
+                    + (f"; {headlines.join_words([data.short_name(i) for i in multi['item']])} by more than one check"
+                       if len(multi) else "") + ".** Each check compares the Lebanese shelf price with something it "
+                    "should follow. A staple is listed when at least one check finds a gap bigger than its limit:")
+        st.markdown(
+            f"1. **Shelf vs world price** (imported staples): since {fmt(start)}, the shelf price rose at least "
+            f"{thr} points more than the world price of the same commodity.\n"
+            f"2. **Gap between governorates:** the dearest governorate charges at least ×{ratio_thr:.1f} the "
+            f"cheapest ({(period or default_window).lower()}).\n"
+            f"3. **Rising in US$:** with the lira stable, the average US-dollar price of the last 12 months is more "
+            f"than {trend_thr}% above the 12 months before.\n"
+            f"4. **vs neighbouring countries:** Lebanon pays at least {(nb_thr - 1) * 100:.0f}% more than the median "
+            f"of {headlines.join_words(countries)}.")
+        keys = {"world": metrics.CHECKS["world"], "region": metrics.CHECKS["region"],
+                "rising": metrics.CHECKS["rising"], "neighbours": metrics.CHECKS["neighbours"]}
+        ev = headlines.shortlist_evidence(short, keys, flags if len(flags) else pd.DataFrame(), gaps, rc, cmp)
+        st.dataframe(ev.assign(item=ev["item"].map(data.short_name)), hide_index=True, height=35 * (len(ev) + 1) + 3,
+                     column_config={"item": st.column_config.TextColumn("Staple", pinned=True),
+                                    "n_checks": st.column_config.NumberColumn("Checks", help="How many of the 4 checks flag it")})
+        st.caption("Each cell is the evidence behind a flag; empty = that check finds nothing unusual. "
+                   "A flag is a reason to look closer, not proof of overcharging. The four checks below show the "
+                   "full evidence and let you change each limit.")
         with st.container(horizontal=True):
             for i in short["item"]:
                 nav.item_link(i, "fair_pricing", label=data.short_name(i))

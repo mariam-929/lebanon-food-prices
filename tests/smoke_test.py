@@ -116,6 +116,20 @@ nc = metrics.neighbour_comparison(fake_nat, fake_nb, m).set_index("item")
 check("neighbours: Lentils = 2.0 / median(1.0, 1.5) = x1.6, dearest", abs(nc.loc["Lentils", "ratio"] - 1.6) < 1e-9
       and nc.loc["Lentils", "rank"] == 1, str(nc.loc["Lentils", ["ratio", "rank"]].to_dict()))
 check("neighbours: Salt cheaper than both -> rank 3", nc.loc["Salt", "rank"] == 3)
+_h = h.neighbour_headline(pd.DataFrame({"ratio": [1.6, 1.2, 1.02, 0.7], "rank": [1, 2, 1, 3],
+                                                "caveat": ["", "", "", ""]}))
+check("neighbours: headline says what the count is ('For 1 of them ... most expensive')",
+      _h == "2 of 4 staples cost over 5% more in Lebanon than the neighbour median. For 1 of them, Lebanon is the "
+            "most expensive of all countries compared", _h)
+_short = pd.DataFrame({"item": ["Rice"], "W": [True], "R": [False], "U": [True], "N": [True], "n_checks": [3]})
+_ev = h.shortlist_evidence(_short, {"world": "W", "region": "R", "rising": "U", "neighbours": "N"},
+                           pd.DataFrame({"item": ["Rice"], "shelf_change": [16.2], "world_change": [-23.4]}),
+                           pd.DataFrame({"item": ["Salt"], "ratio": [1.7], "most_expensive": ["Beirut"], "cheapest": ["Akkar"]}),
+                           pd.DataFrame({"item": ["Rice"], "change_pct": [18.0]}),
+                           pd.DataFrame({"item": ["Rice"], "ratio": [1.42], "rank": [1]})).iloc[0]
+check("shortlist: each flag shows its evidence, unflagged checks stay empty",
+      list(_ev.iloc[2:]) == ["shelf +16%, world −23%", "", "+18% in a year", "+42% vs median (most expensive)"],
+      str(list(_ev)))
 nb_real = pd.read_csv(DATA / "neighbours_monthly.csv", parse_dates=["month"])
 check("neighbours: no Syria or Palestine", not set(nb_real["country"]) & {"Syria", "Palestine", "State of Palestine"},
       str(sorted(nb_real["country"].unique())))

@@ -138,9 +138,9 @@ def hbars(df: pd.DataFrame, value: str, label: str, value_title: str, color: str
 
 
 # Tiers for the neighbour chart: they match the two claims in its title (headlines.neighbour_headline), so a reader
-# can count "9 dearer" and "dearest for 5" straight off the bars. Ordinal blues (palette sequential ramp, steps 550 and
+# can count "9 of 12 over 5%" and "most expensive for 5" straight off the bars. Ordinal blues (palette sequential ramp, steps 550 and
 # 300) + the neutral grey; validated light and dark, light blue < 3:1 on white, so every bar carries a value label.
-NB_TIERS = ["Dearest of all countries compared", "Over 5% dearer than the neighbour median", "Within 5% or cheaper"]
+NB_TIERS = ["Most expensive of all countries compared", "Over 5% above the neighbour median", "Within 5% or cheaper"]
 NB_TIER_SCALE = alt.Scale(domain=NB_TIERS, range=["#1b64be", "#6aabf1", MUTED])
 
 
@@ -151,7 +151,7 @@ def _ordinal(n: int) -> str:
 def neighbour_bars(cmp: pd.DataFrame, countries: list[str], label: str = "item", clickable: str | None = None,
                    link_field: str | None = None, units: pd.Series | None = None) -> alt.Chart:
     """One labelled bar per item: how much more (+) or less (-) Lebanon pays than the neighbour median, in %.
-    Colour = the title's tiers (dearest of all / over 5% dearer / within 5% or cheaper); a shaded band marks ±5%.
+    Colour = the title's tiers (most expensive of all / over 5% above / within 5% or cheaper); a shaded band marks ±5%.
     Every country's price is in the tooltip, so no dot needs decoding. Replaces the Nov 2026 dot plot
     (one dot per country, unlabelled), which a reviewer found hard to read. `clickable` / `link_field` as in `hbars`."""
     df = cmp.copy()
@@ -159,7 +159,8 @@ def neighbour_bars(cmp: pd.DataFrame, countries: list[str], label: str = "item",
     df["tier"] = [NB_TIERS[2] if r <= 1.05 else NB_TIERS[0] if k == 1 else NB_TIERS[1]
                   for r, k in zip(df["ratio"], df["rank"])]
     n_all = df["n_countries"] + 1
-    df["rank_text"] = [f"dearest of {n}" if k == 1 else f"cheapest of {n}" if k == n else f"{_ordinal(k)} dearest of {n}"
+    df["rank_text"] = [f"the most expensive of {n} countries" if k == 1 else f"the cheapest of {n} countries" if k == n
+                       else f"the {_ordinal(k)} most expensive of {n} countries"
                        for k, n in zip(df["rank"].astype(int), n_all.astype(int))]
     df["value_text"] = df["pct"].map(lambda v: f"+{v:.0f}%" if round(v) > 0 else f"−{abs(v):.0f}%" if round(v) < 0 else "0%")
     unit = units.reindex(df.index).fillna("").map(lambda u: f" {u}") if units is not None else ""

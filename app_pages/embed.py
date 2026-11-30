@@ -181,14 +181,30 @@ def priority():
 
 def shortlist():
     nat, gov, wvs, nb = data.national(), data.governorate(), data.world_vs_shelf(), data.neighbours()
-    short = metrics.shortlist(metrics.default_checks(nat, gov, wvs, nb)["flags"])
-    title("Inspection shortlist")
+    res = metrics.default_checks(nat, gov, wvs, nb)
+    short = metrics.shortlist(res["flags"])
     multi = short[short["n_checks"] > 1]
-    st.caption(f"{len(short)} staples flagged by at least one of four checks (default settings)"
-               + (f"; {headlines.join_words([data.short_name(i) for i in multi['item']])} by more than one." if len(multi) else "."))
-    checks = [c for c in short.columns if c not in ("item", "n_checks")]
-    st.dataframe(short.assign(**{c: short[c].map(lambda b: "Flagged" if b else "") for c in checks}), hide_index=True,
-                 column_config={"item": "Item", "n_checks": st.column_config.NumberColumn("Checks flagged")})
+    title(f"Inspection shortlist: {len(short)} staples worth a closer look")
+    countries = sorted(nb["country"].unique())
+    st.markdown(
+        "Each check compares the Lebanese shelf price with something it should follow. A staple is listed when at "
+        "least one check finds a gap bigger than its limit:\n"
+        f"1. **Shelf vs world price** (imported staples): since {metrics.WORLD_START:%b %Y}, the shelf price rose at "
+        f"least {metrics.WORLD_THRESHOLD_PP} points more than the world price.\n"
+        f"2. **Gap between governorates:** the dearest governorate charges at least ×{metrics.REGION_RATIO_FLAG:.1f} "
+        f"the cheapest (last {metrics.REGION_MONTHS} months).\n"
+        f"3. **Rising in US$:** with the lira stable, the average US-dollar price of the last 12 months is more than "
+        f"{metrics.TREND_THRESHOLD_PCT}% above the 12 months before.\n"
+        f"4. **vs neighbouring countries:** Lebanon pays at least {(metrics.NEIGHBOUR_RATIO_FLAG - 1) * 100:.0f}% "
+        f"more than the median of {headlines.join_words(countries)}.")
+    keys = {k: metrics.CHECKS[k] for k in ("world", "region", "rising", "neighbours")}
+    ev = headlines.shortlist_evidence(short, keys, res["world"], res["gaps"], res["rising"], res["neighbours"])
+    st.dataframe(ev.assign(item=ev["item"].map(data.short_name)), hide_index=True, height=35 * (len(ev) + 1) + 3,
+                 column_config={"item": st.column_config.TextColumn("Staple", pinned=True),
+                                "n_checks": st.column_config.NumberColumn("Checks", help="How many of the 4 checks flag it")})
+    st.caption("Each cell is the evidence behind a flag; empty = that check finds nothing unusual"
+               + (f". {headlines.join_words([data.short_name(i) for i in multi['item']])} are flagged by more than one "
+                  "check" if len(multi) else "") + ". A flag is a reason to look closer, not proof of overcharging.")
 
 
 def regional_gaps():
