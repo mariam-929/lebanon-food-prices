@@ -199,13 +199,13 @@ def shortlist():
         f"more than the median of {headlines.join_words(countries)}.")
     keys = {k: metrics.CHECKS[k] for k in ("world", "region", "rising", "neighbours")}
     ev = headlines.shortlist_evidence(short, keys, res["world"], res["gaps"], res["rising"], res["neighbours"])
+    st.markdown(charts.shortlist_key(), unsafe_allow_html=True)
     st.dataframe(charts.shortlist_styled(ev, short, keys, headlines.SHORTLIST_COLUMNS, data.short_name),
                  hide_index=True, height=35 * (len(ev) + 1) + 3,
                  column_config={"item": st.column_config.TextColumn("Staple", pinned=True),
                                 "n_checks": st.column_config.NumberColumn("Checks", help="How many of the 4 checks flag it")})
-    st.caption(f"Every check's result for every listed staple: {charts.SHORTLIST_LEGEND}"
-               + (f". {headlines.join_words([data.short_name(i) for i in multi['item']])} are flagged by more than one "
-                  "check" if len(multi) else "") + ". A flag is a reason to look closer, not proof of overcharging.")
+    st.caption((f"{headlines.join_words([data.short_name(i) for i in multi['item']])} are flagged by more than one "
+                "check. " if len(multi) else "") + "A flag is a reason to look closer, not proof of overcharging.")
 
 
 def regional_gaps():

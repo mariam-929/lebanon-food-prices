@@ -212,8 +212,12 @@ def vbars(df: pd.DataFrame, x: str, y: str, y_title: str, y_format: str = ",.0f"
     return _base(chart, height)
 
 
-SHORTLIST_LEGEND = ("**red ⚑** = a gap bigger than that check's limit, grey = within the limit (or the check can't be "
-                    "run for that staple)")
+def shortlist_key() -> str:
+    """A small colour key shown above the shortlist table, in the table's own colours (HTML: Streamlit's :red[] is a
+    different red). Render with st.markdown(..., unsafe_allow_html=True)."""
+    return (f"<small><b>Key:</b> <span style='color:{STATUS_CRITICAL}; font-weight:600'>⚑ red</span> = the check finds "
+            f"a gap bigger than its limit &nbsp;·&nbsp; <span style='color:{INK}'>grey</span> = within the limit, or "
+            "the check can't be run for that staple</small>")
 
 
 def shortlist_styled(ev: pd.DataFrame, short: pd.DataFrame, labels: dict[str, str], columns: dict[str, str],
