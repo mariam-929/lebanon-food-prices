@@ -2,6 +2,11 @@ import streamlit as st
 
 st.set_page_config(page_title="Lebanon food prices", page_icon=":material/shopping_basket:", layout="wide")
 
+# ?chart=<name>: one chart on its own for the blog post's embeds (app_pages/embed.py), with no navigation or footer.
+if st.query_params.get("chart"):
+    st.navigation([st.Page("app_pages/embed.py", title="Lebanon food prices", default=True)], position="hidden").run()
+    st.stop()
+
 # Overview -> one drill-down per audience -> item profile (detail for any single staple).
 page = st.navigation(
     [
