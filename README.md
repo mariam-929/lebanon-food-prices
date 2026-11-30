@@ -29,7 +29,7 @@ categories, behind restaurants and hotels:
 Everyone in Lebanon knows food got expensive; that alone is not news. This app goes one step further
 and asks two questions that someone can **act on**:
 
-1. **Short term — are shelf prices following costs?** Where do Lebanese shelf prices rise faster than
+1. **Short term — which shelf prices look out of line?** Where do Lebanese shelf prices rise faster than
    world prices, differ sharply between governorates, keep climbing even though the lira has been
    steady since mid-2023, or sit well above prices in neighbouring countries? Those are the places worth
    investigating first.
