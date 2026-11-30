@@ -236,11 +236,11 @@ with shortlist_box, st.container(border=True):
                 "rising": metrics.CHECKS["rising"], "neighbours": metrics.CHECKS["neighbours"]}
         ev = headlines.shortlist_evidence(short, keys, flags if len(flags) else pd.DataFrame(), gaps, rc, cmp)
         styled = charts.shortlist_styled(ev, short, keys, headlines.SHORTLIST_COLUMNS, data.short_name)
+        st.markdown(charts.shortlist_key(), unsafe_allow_html=True)
         st.dataframe(styled, hide_index=True, height=35 * (len(ev) + 1) + 3,
                      column_config={"item": st.column_config.TextColumn("Staple", pinned=True),
                                     "n_checks": st.column_config.NumberColumn("Checks", help="How many of the 4 checks flag it")})
-        st.caption(f"Every check's result for every listed staple: {charts.SHORTLIST_LEGEND}. "
-                   "A flag is a reason to look closer, not proof of overcharging. The four checks below show the "
+        st.caption("A flag is a reason to look closer, not proof of overcharging. The four checks below show the "
                    "full evidence and let you change each limit.")
         with st.container(horizontal=True):
             for i in short["item"]:
