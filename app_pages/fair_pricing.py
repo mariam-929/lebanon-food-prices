@@ -170,12 +170,14 @@ with st.container(border=True):
         # Items with a caveat (tea's pack size) stay in the table below but not on the chart, where an outlier
         # at ×2.5 squeezes every other staple.
         plot_cmp = cmp[cmp["caveat"] == ""]
-        nav.clickable_chart(charts.neighbour_dots(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
+        nav.clickable_chart(charts.neighbour_bars(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
                                                   [c for c in countries if c in plot_cmp.columns], label="label",
-                                                  clickable="pick_nb", link_field="item"),
+                                                  clickable="pick_nb", link_field="item",
+                                                  units=plot_cmp["std_unit"].map(data.unit_label)),
                             key="fp_nb_chart", param="pick_nb", field="item", origin="fair_pricing")
         left_out = [data.short_name(i) for i in cmp.loc[cmp["caveat"] != "", "item"]]
-        st.caption("Click a staple's name or any of its dots to open its profile."
+        st.caption("Each bar: Lebanon's price vs the neighbour median (shaded band = ±5%). Hover a bar for every "
+                   "country's price; click a staple's name or bar to open its profile."
                    + (f" Not plotted (see the table): {headlines.join_words(left_out)}." if left_out else ""))
         st.dataframe(
             cmp.assign(status=[("Not flagged: " + c) if c else ("Investigate" if r >= nb_thr else "In line")

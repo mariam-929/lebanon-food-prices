@@ -137,40 +137,68 @@ def hbars(df: pd.DataFrame, value: str, label: str, value_title: str, color: str
     return _base(alt.layer(*layers, text).add_params(*params), h)
 
 
-def neighbour_dots(cmp: pd.DataFrame, countries: list[str], label: str = "item", clickable: str | None = None,
-                   link_field: str | None = None) -> alt.Chart:
-    """One row per item: every country's price as a multiple of the neighbour median (1 = the median).
-    Lebanon is the large blue dot, neighbours small grey dots, so Lebanon's position in the spread reads at a glance.
-    `clickable` / `link_field` work as in `hbars`."""
-    ids = [label, "neighbour_median"] + ([link_field] if link_field and link_field != label else [])
-    long = cmp.melt(id_vars=ids, value_vars=["Lebanon", *countries], var_name="country",
-                    value_name="usd").dropna(subset=["usd"])
-    long["multiple"] = long["usd"] / long["neighbour_median"]
-    long["who"] = long["country"].map(lambda c: "Lebanon" if c == "Lebanon" else "Neighbouring country")
-    order = cmp[label].tolist()
-    axis = link_axis() if clickable else alt.Axis(labelOverlap=False, labelLimit=180)
-    y = alt.Y(f"{label}:N", sort=order, title=None, scale=alt.Scale(type="point", padding=0.6), axis=axis)
-    tip = [alt.Tooltip(f"{label}:N", title="Item"), alt.Tooltip("country:N", title="Country"),
-           alt.Tooltip("usd:Q", title="US$ per unit", format=".2f"),
-           alt.Tooltip("multiple:Q", title="× neighbour median", format=".2f")]
+# Tiers for the neighbour chart: they match the two claims in its title (headlines.neighbour_headline), so a reader
+# can count "9 dearer" and "dearest for 5" straight off the bars. Ordinal blues (palette sequential ramp, steps 550 and
+# 300) + the neutral grey; validated light and dark, light blue < 3:1 on white, so every bar carries a value label.
+NB_TIERS = ["Dearest of all countries compared", "Over 5% dearer than the neighbour median", "Within 5% or cheaper"]
+NB_TIER_SCALE = alt.Scale(domain=NB_TIERS, range=["#1b64be", "#6aabf1", MUTED])
+
+
+def _ordinal(n: int) -> str:
+    return {1: "1st", 2: "2nd", 3: "3rd"}.get(n, f"{n}th")
+
+
+def neighbour_bars(cmp: pd.DataFrame, countries: list[str], label: str = "item", clickable: str | None = None,
+                   link_field: str | None = None, units: pd.Series | None = None) -> alt.Chart:
+    """One labelled bar per item: how much more (+) or less (-) Lebanon pays than the neighbour median, in %.
+    Colour = the title's tiers (dearest of all / over 5% dearer / within 5% or cheaper); a shaded band marks ±5%.
+    Every country's price is in the tooltip, so no dot needs decoding. Replaces the Nov 2026 dot plot
+    (one dot per country, unlabelled), which a reviewer found hard to read. `clickable` / `link_field` as in `hbars`."""
+    df = cmp.copy()
+    df["pct"] = (df["ratio"] - 1) * 100
+    df["tier"] = [NB_TIERS[2] if r <= 1.05 else NB_TIERS[0] if k == 1 else NB_TIERS[1]
+                  for r, k in zip(df["ratio"], df["rank"])]
+    n_all = df["n_countries"] + 1
+    df["rank_text"] = [f"dearest of {n}" if k == 1 else f"cheapest of {n}" if k == n else f"{_ordinal(k)} dearest of {n}"
+                       for k, n in zip(df["rank"].astype(int), n_all.astype(int))]
+    df["value_text"] = df["pct"].map(lambda v: f"+{v:.0f}%" if round(v) > 0 else f"−{abs(v):.0f}%" if round(v) < 0 else "0%")
+    unit = units.reindex(df.index).fillna("").map(lambda u: f" {u}") if units is not None else ""
+    df["prices"] = [", ".join(f"{c} {r[c]:.2f}" for c in countries if pd.notna(r.get(c))) for _, r in df.iterrows()]
+    df["leb_text"] = df["Lebanon"].map("{:.2f}".format) + unit
+    df["med_text"] = df["neighbour_median"].map("{:.2f}".format) + unit
+    order = df.sort_values("pct", ascending=False)[label].tolist()
+    tip = [alt.Tooltip(f"{label}:N", title="Item"), alt.Tooltip("value_text:N", title="Lebanon vs neighbour median"),
+           alt.Tooltip("rank_text:N", title="Lebanon is"), alt.Tooltip("leb_text:N", title="Lebanon, US$"),
+           alt.Tooltip("med_text:N", title="Neighbour median, US$"), alt.Tooltip("prices:N", title="Neighbours, US$")]
     if clickable:
-        long["_hint"] = LINK_HINT
+        df["_hint"] = LINK_HINT
         tip = tip + [alt.Tooltip("_hint:N", title=" ")]
-    rule = alt.Chart(pd.DataFrame({"x": [1.0]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="x:Q")
-    dots = alt.Chart(long).mark_circle(opacity=1, cursor="pointer" if clickable else "default").encode(
-        x=alt.X("multiple:Q", title="× the neighbour median (dashed line = 1)", scale=alt.Scale(zero=False)),
-        y=y,
-        color=alt.Color("who:N", scale=alt.Scale(domain=["Lebanon", "Neighbouring country"], range=[SLOTS[0], MUTED]),
-                        legend=alt.Legend(orient="top", title=None)),
-        size=alt.Size("who:N", scale=alt.Scale(domain=["Lebanon", "Neighbouring country"], range=[160, 60]), legend=None),
-        order=alt.Order("who:N", sort="descending"),
-        tooltip=tip,
-    )
-    h = max(160, 30 * len(order))
+    lo, hi = min(-10.0, df["pct"].min()), max(10.0, df["pct"].max())
+    pad = (hi - lo) * 0.18  # room for the value labels at the bar ends
+    x_scale = alt.Scale(domain=[lo - (pad if df["pct"].min() < -5 else 0), hi + pad], nice=False)
+    axis = link_axis() if clickable else alt.Axis(labelOverlap=False, labelLimit=180)
+    y = alt.Y(f"{label}:N", sort=order, title=None, axis=axis)
+    x = alt.X("pct:Q", scale=x_scale, title="Lebanon's price vs the neighbour median",
+              axis=alt.Axis(labelExpr="datum.value > 0 ? '+' + datum.value + '%' : datum.value < 0 ? '−' + abs(datum.value) + '%' : '0%'"))
+    band = alt.Chart(pd.DataFrame({"a": [-5.0], "b": [5.0]})).mark_rect(color=MUTED, opacity=0.15).encode(
+        x=alt.X("a:Q", scale=x_scale), x2="b:Q")
+    zero = alt.Chart(pd.DataFrame({"x": [0.0]})).mark_rule(color=MUTED).encode(x=alt.X("x:Q", scale=x_scale))
+    bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4, height={"band": 0.7},
+                                  cursor="pointer" if clickable else "default").encode(
+        x=x, y=y, tooltip=tip,
+        color=alt.Color("tier:N", scale=NB_TIER_SCALE,
+                        legend=alt.Legend(orient="top", title=None, columns=1, labelLimit=320)))
+    labels = []
+    for keep, align, dx in [("datum.pct >= 0", "left", 4), ("datum.pct < 0", "right", -4)]:
+        labels.append(alt.Chart(df).transform_filter(keep).mark_text(align=align, baseline="middle", dx=dx,
+                                                                     fontSize=12, color=INK)
+                      .encode(x="pct:Q", y=alt.Y(f"{label}:N", sort=order), text="value_text:N", tooltip=tip))
+    h = max(160, 30 * len(order)) + 80  # + the 3-line legend, or Streamlit squeezes the rows
+    layers = [band, zero, bars, *labels]
     if not clickable:
-        return _base(alt.layer(rule, dots), h)
-    text, params = link_labels(long, label, order, clickable, link_field)
-    return _base(alt.layer(rule, dots, text).add_params(*params), h)
+        return _base(alt.layer(*layers), h)
+    text, params = link_labels(df, label, order, clickable, link_field)
+    return _base(alt.layer(*layers, text).add_params(*params), h)
 
 
 def vbars(df: pd.DataFrame, x: str, y: str, y_title: str, y_format: str = ",.0f", height: int = 260,

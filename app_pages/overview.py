@@ -67,17 +67,19 @@ bill_y0, bill_y1 = headlines.bill_years(screen.columns)
 # ------------------------------------------------------------------ lead finding: Lebanon vs its neighbours
 with st.container(border=True):
     st.subheader(headlines.neighbour_headline(cmp), anchor=False)
-    st.caption(f"Median US-dollar shelf price, {nb_win[0]:%b %Y} – {nb_win[-1]:%b %Y}, as a multiple of the median in "
-               f"{headlines.join_words(countries)} (WFP, market exchange rates). Taxes, subsidies, pack sizes and "
+    st.caption(f"Each bar is one staple: how much more (or less) it cost in Lebanon than the middle (median) price of "
+               f"{headlines.join_words(countries)}, {nb_win[0]:%b %Y} – {nb_win[-1]:%b %Y} (WFP, US dollars at market "
+               "exchange rates). The shaded band is ±5%, about the same price. Taxes, subsidies, pack sizes and "
                "varieties differ between countries, so a gap is a reason to look closer, not proof of overcharging."
                + "".join(f" {data.short_name(i)} is not plotted: {c}." for i, c in zip(cmp["item"], cmp["caveat"]) if c))
     # Items with a caveat (tea's pack size) are left off the chart: an outlier at ×2.5 squeezes every other staple.
     plot_cmp = cmp[cmp["caveat"] == ""]
-    nav.clickable_chart(charts.neighbour_dots(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
+    nav.clickable_chart(charts.neighbour_bars(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
                                               [c for c in countries if c in plot_cmp.columns], label="label",
-                                              clickable="pick_nb", link_field="item"),
+                                              clickable="pick_nb", link_field="item",
+                                              units=plot_cmp["std_unit"].map(data.unit_label)),
                         key="ov_nb_chart", param="pick_nb", field="item", origin="overview")
-    st.caption("Click a staple's name or any of its dots to open its profile.")
+    st.caption("Hover a bar for every country's price; click a staple's name or bar to open its profile.")
 
 left, right = st.columns(2)
 with left.container(border=True, height="stretch"):
