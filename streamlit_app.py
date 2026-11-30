@@ -15,4 +15,4 @@ page = st.navigation(
 )
 page.run()
 
-st.caption("Prototype · MSBA 325, American University of Beirut · Sources: WFP, CAS, FAO, World Bank, UN Comtrade")
+st.caption("MSBA 325, American University of Beirut · Sources: WFP, CAS, FAO, World Bank, UN Comtrade")

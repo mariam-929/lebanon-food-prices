@@ -70,9 +70,11 @@ with st.container(border=True):
     st.caption(f"Median US-dollar shelf price, {nb_win[0]:%b %Y} – {nb_win[-1]:%b %Y}, as a multiple of the median in "
                f"{headlines.join_words(countries)} (WFP, market exchange rates). Taxes, subsidies, pack sizes and "
                "varieties differ between countries, so a gap is a reason to look closer, not proof of overcharging."
-               + "".join(f" {data.short_name(i)}: {c}." for i, c in zip(cmp["item"], cmp["caveat"]) if c))
-    nav.clickable_chart(charts.neighbour_dots(cmp.assign(label=cmp["item"].map(data.short_name)),
-                                              [c for c in countries if c in cmp.columns], label="label",
+               + "".join(f" {data.short_name(i)} is not plotted: {c}." for i, c in zip(cmp["item"], cmp["caveat"]) if c))
+    # Items with a caveat (tea's pack size) are left off the chart: an outlier at ×2.5 squeezes every other staple.
+    plot_cmp = cmp[cmp["caveat"] == ""]
+    nav.clickable_chart(charts.neighbour_dots(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
+                                              [c for c in countries if c in plot_cmp.columns], label="label",
                                               clickable="pick_nb", link_field="item"),
                         key="ov_nb_chart", param="pick_nb", field="item", origin="overview")
     st.caption("Click a staple's name or any of its dots to open its profile.")
@@ -88,17 +90,20 @@ with left.container(border=True, height="stretch"):
         for key, label in [("neighbours", "Dearer than neighbours"), ("world", "Beat the world price")]:
             hits = sorted(flags[metrics.CHECKS[key]])
             st.metric(label, len(hits), data.short_list(hits), delta_color="off", delta_arrow="off")
-    st.page_link("app_pages/fair_pricing.py", label=f"Open the checks and the inspection shortlist ({len(short)} items)",
-                 icon=":material/arrow_forward:")
+    # Short label: a longer one was cut off on phones.
+    st.page_link("app_pages/fair_pricing.py", label="Open the inspection shortlist", icon=":material/arrow_forward:")
 
 with right.container(border=True, height="stretch"):
     st.subheader(":material/agriculture: Local supply", anchor=False)
     st.caption("For UNIDO and production planners · *Which imported staples could local production replace?*")
     with st.container(horizontal=True):
-        st.metric("Top candidate", top3.iloc[0]["group"], f"then {', '.join(top3['group'].iloc[1:])}",
-                  delta_color="off", delta_arrow="off", help="Priority screen with default weights")
+        st.metric("Most exposed to imports", top3.iloc[0]["group"], f"then {', '.join(top3['group'].iloc[1:])}",
+                  delta_color="off", delta_arrow="off",
+                  help="Priority screen with default weights: import dependence, import bill, price swings and "
+                       "supplier concentration. It does not test whether a staple can be grown or made in Lebanon; "
+                       "that is what a feasibility study would do.")
         st.metric(f"Their {bill_y1} import bill", f"US$ {top3[headlines.bill_column(bill_y1)].sum() / 1e6:,.0f}M",
-                  "top 3 candidates combined", delta_color="off", delta_arrow="off", help="UN Comtrade")
+                  "top 3 combined", delta_color="off", delta_arrow="off", help="UN Comtrade")
         st.metric("Lentils grown in Lebanon", f"{ss['Lentils']:.0%}",
                   f"chickpeas {ss['Chickpeas']:.0%} · wheat {ss['Wheat products']:.0%}", delta_color="off",
                   delta_arrow="off", help=f"Share of consumption produced locally ({ss_basis['Lentils']})")
@@ -170,7 +175,11 @@ with st.container(border=True):
     st.caption("FAO's cost of the cheapest healthy diet available in Lebanon, per person per day: the least "
                "expensive foods that meet dietary guidelines. Food only (no cooking fuel or transport), and less "
                "than most people actually spend. FAO estimates in Lebanese pounds, converted at each year's average "
-               "market rate.")
+               "market rate."
+               + (f" FAO's headline figures are in international (PPP) dollars, which adjust for price levels between "
+                  f"countries: \\${aff.loc[2019, 'healthy_diet_ppp_usd_per_day']:.2f} in 2019 and "  # \$: two $ = maths
+                  f"\\${aff.loc[aff_year, 'healthy_diet_ppp_usd_per_day']:.2f} in {aff_year}."
+                  if 2019 in aff.index and pd.notna(aff.loc[aff_year, "healthy_diet_ppp_usd_per_day"]) else ""))
     cd = cost.reset_index().rename(columns={"index": "year"})
     cd["year"] = cd["year"].astype(str)
     shown = {str(y) for y in (2019, cost.index.max()) if y in cost.index}  # label only the two years the title compares

@@ -212,6 +212,9 @@ def build_affordability() -> None:
     t = f[f["Item"].isin(keep)].pivot_table(index="Year", columns="Item", values="Value").rename(columns=keep)
     cohd = f[(f["Item"] == "Cost of a healthy diet (CoHD)") & (f["Unit"].str.startswith("LCU"))].set_index("Year")["Value"]
     t["healthy_diet_lbp_per_day"] = cohd
+    # FAO's headline series, in international (PPP) dollars: adjusts for price levels between countries.
+    ppp = f[(f["Item"] == "Cost of a healthy diet (CoHD)") & (f["Unit"].str.startswith("Int$"))].set_index("Year")["Value"]
+    t["healthy_diet_ppp_usd_per_day"] = ppp
     t.reset_index().rename(columns={"Year": "year"}).to_csv(OUT / "affordability_yearly.csv", index=False)
 
 
