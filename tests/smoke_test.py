@@ -131,6 +131,18 @@ check("shortlist: every check shows its result; one that can't run says why",
       list(_ev.iloc[2:]) == ["shelf +16%, world −23%", "too few governorates priced", "+18% in a year",
                              "+42% vs median (most expensive)"],
       str(list(_ev)))
+from lib import charts  # noqa: E402
+_keys = {"world": "W", "region": "R", "rising": "U", "neighbours": "N"}
+_ev_all = h.shortlist_evidence(_short, _keys, pd.DataFrame({"item": ["Rice"], "shelf_change": [16.2], "world_change": [-23.4]}),
+                               pd.DataFrame({"item": ["Salt"], "ratio": [1.7], "most_expensive": ["Beirut"], "cheapest": ["Akkar"]}),
+                               pd.DataFrame({"item": ["Rice"], "change_pct": [18.0]}),
+                               pd.DataFrame({"item": ["Rice"], "ratio": [1.42], "rank": [1]}))
+_sty = charts.shortlist_styled(_ev_all, _short, _keys, h.SHORTLIST_COLUMNS)
+_css = _sty._compute().ctx
+check("shortlist table: flagged cells start with ⚑ and are red, others grey",
+      _sty.data.iloc[0, 2].startswith("⚑ ") and not _sty.data.iloc[0, 3].startswith("⚑")
+      and ("color", charts.STATUS_CRITICAL) in _css[(0, 2)] and ("color", charts.INK) in _css[(0, 3)],
+      f"{list(_sty.data.iloc[0])} {dict(_css)}")
 nb_real = pd.read_csv(DATA / "neighbours_monthly.csv", parse_dates=["month"])
 check("neighbours: no Syria or Palestine", not set(nb_real["country"]) & {"Syria", "Palestine", "State of Palestine"},
       str(sorted(nb_real["country"].unique())))

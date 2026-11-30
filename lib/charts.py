@@ -210,3 +210,23 @@ def vbars(df: pd.DataFrame, x: str, y: str, y_title: str, y_format: str = ",.0f"
         tooltip=[alt.Tooltip(f"{x}:{x_type}", title=field_title(x)), alt.Tooltip(f"{y}:Q", title=y_title, format=y_format)],
     )
     return _base(chart, height)
+
+
+SHORTLIST_LEGEND = ("**red ⚑** = a gap bigger than that check's limit, grey = within the limit (or the check can't be "
+                    "run for that staple)")
+
+
+def shortlist_styled(ev: pd.DataFrame, short: pd.DataFrame, labels: dict[str, str], columns: dict[str, str],
+                     short_name=None):
+    """The inspection-shortlist table (from headlines.shortlist_evidence) styled for st.dataframe: a check's cell is
+    red, bold and starts with ⚑ when that check flags the staple, grey otherwise. The ⚑ repeats the colour so the
+    table also reads without colour vision or in print. `labels` maps check keys to `short`'s flag columns,
+    `columns` maps them to `ev`'s columns (headlines.SHORTLIST_COLUMNS); `short_name` shortens the item names."""
+    ev = ev.copy()
+    hit = pd.DataFrame({columns[k]: short[col].to_numpy() for k, col in labels.items()}, index=ev.index)
+    for col in hit:
+        ev[col] = [f"⚑ {t}" if h else t for t, h in zip(ev[col], hit[col])]
+    if short_name:
+        ev["item"] = ev["item"].map(short_name)
+    css = hit.replace({True: f"color: {STATUS_CRITICAL}; font-weight: 600", False: f"color: {INK}"})
+    return ev.style.apply(lambda _: css, axis=None, subset=list(hit))
