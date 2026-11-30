@@ -117,8 +117,9 @@ All figures are reproducible from `raw data/` with `pipeline/build_data.py`.
 ### Overview
 - **Context figures:** food CPI multiple since Dec 2019, the share who can't afford a healthy diet,
   and the parallel exchange rate.
-- **Lead finding — Lebanon vs its neighbours:** each staple's US$ price in Lebanon and four neighbouring
-  countries, as a multiple of the neighbour median.
+- **Lead finding — Lebanon vs its neighbours:** one labelled bar per staple — how much more (or less) it costs in
+  Lebanon than the median of four neighbouring countries, coloured to match the title (dearest of all countries /
+  over 5% dearer / within 5% or cheaper), with a shaded ±5% band; every country's price is in the tooltip.
 - **One tile per audience** with its headline numbers and a link to its page.
 - **Background:** CPI categories rebased to Dec 2019 (log scale), US-dollar price change by item, FAO
   affordability 2017-2025, and the cost of a healthy diet in US dollars per person per day (FAO's cost in
@@ -213,8 +214,8 @@ Full file-by-file documentation, links and licences: [`raw data/README.md`](raw%
 - **One axis per chart:** series on different scales are indexed to a common base instead of dual axes.
 - **Colour follows the entity:** "mostly imported" is always blue, "mostly local" always green, across
   every chart; colours come from a colour-blind-validated palette, and the combinations used were checked with a
-  colour-vision-deficiency simulation on light and dark backgrounds (worst pair ΔE 9.2; legends, labels, dot size
-  and tooltips repeat what colour shows).
+  colour-vision-deficiency simulation on light and dark backgrounds (worst pair ΔE 9.2; legends, labels, dot size,
+  value labels and tooltips repeat what colour shows).
 - **Gaps are shown, not hidden:** missing CPI months appear as breaks; assumed values are greyed and labelled.
 - **Adjustable thresholds and weights,** so users can test whether a finding depends on one setting.
 - **Titles are written from the data.** Every number and direction word in a title ("4 times as much",

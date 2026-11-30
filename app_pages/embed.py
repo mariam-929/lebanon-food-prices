@@ -216,11 +216,13 @@ def neighbours():
     countries = sorted(nb["country"].unique())
     title(headlines.neighbour_headline(cmp))
     plot_cmp = cmp[cmp["caveat"] == ""]  # tea (pack-size caveat) would squeeze every other staple
-    st.altair_chart(charts.neighbour_dots(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
-                                          [c for c in countries if c in plot_cmp.columns], label="label"))
-    st.caption(f"Median US-dollar shelf price as a multiple of the median in {headlines.join_words(countries)} "
-               "(WFP, market exchange rates). Blue = Lebanon. Taxes, pack sizes and varieties differ, so a gap is a "
-               "reason to look closer, not proof of overcharging.")
+    st.altair_chart(charts.neighbour_bars(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
+                                          [c for c in countries if c in plot_cmp.columns], label="label",
+                                          units=plot_cmp["std_unit"].map(data.unit_label)))
+    st.caption(f"Each bar is one staple: how much more (or less) it cost in Lebanon than the median price of "
+               f"{headlines.join_words(countries)} (WFP, US dollars at market exchange rates). Shaded band = ±5%, "
+               "about the same. Hover a bar for every country's price. Taxes, pack sizes and varieties differ, so a "
+               "gap is a reason to look closer, not proof of overcharging.")
 
 
 FORM_URL = ("https://docs.google.com/forms/d/e/1FAIpQLSdfjyVdqqmqOVgq_5LytKlQR0u1yK2FNbwRrhFReW3vkf5ivg/"
