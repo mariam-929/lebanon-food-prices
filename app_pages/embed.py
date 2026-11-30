@@ -253,7 +253,7 @@ def feedback():
                 "of Beirut (AUB)**. For our data visualization course, we built a free dashboard that uses public price "
                 "data to spot staple foods whose shelf prices in Lebanon look out of line: for example, a price that "
                 "kept rising while the world price fell, or one that is much higher in one governorate than in "
-                "another. The goal is to help price inspectors decide where to look first.")
+                "another. The goal is to help the consumer protection agency decide where to look first.")
     st.markdown("**We would like to know if a tool like this would help you in your job.**")
     st.markdown("**How this page works:**\n"
                 "1. Below are **four views** from the dashboard, numbered **View 1 to View 4**. They are live: you "
