@@ -54,22 +54,35 @@ with st.container(border=True):
         scored["grown_pct"] = scored["self_sufficiency"] * 100
         scored["imports_m"] = scored[headlines.bill_column(bill_y1)] / 1e6
         scored["top_share_pct"] = scored["top_supplier_share"] * 100
+        # Streamlit shows a missing number as "None"; columns with gaps (tomato paste's self-sufficiency, potatoes' and
+        # cabbage's suppliers) are written as text with "–" instead. The table is already sorted by score.
+        pct = lambda s: s.map(lambda v: "–" if pd.isna(v) else f"{v:.0f}%")
+        table = scored[["group", "score", "grown_pct", "imports_m", "top_supplier", "top_share_pct", "missing_factors"]]
+        table = table.assign(grown_pct=pct(table["grown_pct"]), top_share_pct=pct(table["top_share_pct"]),
+                             top_supplier=table["top_supplier"].fillna("–"),
+                             missing_factors=table["missing_factors"].fillna(""))
         st.dataframe(
-            scored[["group", "score", "grown_pct", "imports_m", "top_supplier", "top_share_pct", "missing_factors"]],
+            table,
             hide_index=True,
             column_config={
                 "group": "Staple",
                 "score": st.column_config.ProgressColumn("Priority score", format="%.0f", min_value=0, max_value=100),
-                "grown_pct": st.column_config.NumberColumn("Grown locally", format="%.0f%%"),
+                "grown_pct": st.column_config.TextColumn("Grown locally", alignment="right"),
                 "imports_m": st.column_config.NumberColumn(f"Imports {bill_y1}", format="$%.0fM"),
                 "top_supplier": "Main supplier",
-                "top_share_pct": st.column_config.NumberColumn("Main supplier share", format="%.0f%%"),
+                "top_share_pct": st.column_config.TextColumn("Main supplier share", alignment="right"),
                 "missing_factors": "Not scored on",
             },
         )
         top = scored.head(3)["group"].tolist()
-        st.markdown(f"With these weights, the top candidates for a feasibility study are "
-                    f"**{headlines.join_words(top)}**. Open a staple to see its prices and suppliers together:")
+        # The screen ranks import exposure only; say which leaders have no local production base at all.
+        no_base = [g for g in top if str(screen.set_index("group").loc[g, "self_sufficiency_basis"]).startswith("Assumed")]
+        caveat = (f" {headlines.join_words(no_base)} {'has' if len(no_base) == 1 else 'have'} no recorded production in "
+                  "Lebanon, so a feasibility study would first ask whether "
+                  f"{'it' if len(no_base) == 1 else 'they'} could be grown or made here." if no_base else "")
+        st.markdown(f"With these weights, the staples most exposed to imports are **{headlines.join_words(top)}**. "
+                    f"The screen measures exposure, not whether local production is possible.{caveat} "
+                    "Open a staple to see its prices and suppliers together:")
         with st.container(horizontal=True):
             for grp in top:
                 for i in data.group_items(grp):
@@ -178,10 +191,11 @@ if len(sp) and pd.Timestamp("2022-01-01") in sp.index:
 with summary, st.container(horizontal=True):
     if scored is not None:
         top3 = scored.head(3)
-        st.metric("Top candidate", top3.iloc[0]["group"], f"then {', '.join(top3['group'].iloc[1:])}",
-                  delta_color="off", delta_arrow="off", border=True, help="Priority screen at the bottom of the page")
+        st.metric("Most exposed to imports", top3.iloc[0]["group"], f"then {', '.join(top3['group'].iloc[1:])}",
+                  delta_color="off", delta_arrow="off", border=True,
+                  help="Priority screen below. It ranks exposure, not whether a staple can be grown or made in Lebanon.")
         st.metric(f"Their {bill_y1} import bill", f"US$ {top3[headlines.bill_column(bill_y1)].sum() / 1e6:,.0f}M",
-                  "top 3 candidates combined", delta_color="off", delta_arrow="off", border=True)
+                  "top 3 combined", delta_color="off", delta_arrow="off", border=True)
     conc = screen.dropna(subset=["top_supplier_share"]).sort_values("top_supplier_share", ascending=False).iloc[0]
     st.metric("Most concentrated supplier", f"{conc.top_supplier_share:.0%}", f"{conc.group} from {conc.top_supplier}",
               delta_color="off", delta_arrow="off", border=True,
