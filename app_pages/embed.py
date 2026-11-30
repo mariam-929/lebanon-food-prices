@@ -179,9 +179,80 @@ def priority():
     st.markdown(f"With these weights, the most exposed staples are **{headlines.join_words(scored.head(3)['group'].tolist())}**.")
 
 
+def shortlist():
+    nat, gov, wvs, nb = data.national(), data.governorate(), data.world_vs_shelf(), data.neighbours()
+    short = metrics.shortlist(metrics.default_checks(nat, gov, wvs, nb)["flags"])
+    title("Inspection shortlist")
+    multi = short[short["n_checks"] > 1]
+    st.caption(f"{len(short)} staples flagged by at least one of four checks (default settings)"
+               + (f"; {headlines.join_words([data.short_name(i) for i in multi['item']])} by more than one." if len(multi) else "."))
+    checks = [c for c in short.columns if c not in ("item", "n_checks")]
+    st.dataframe(short.assign(**{c: short[c].map(lambda b: "Flagged" if b else "") for c in checks}), hide_index=True,
+                 column_config={"item": "Item", "n_checks": st.column_config.NumberColumn("Checks flagged")})
+
+
+def regional_gaps():
+    gov = data.governorate()
+    months = sorted(gov["month"].unique())[-metrics.REGION_MONTHS:]
+    gaps = metrics.regional_gaps(gov, months)
+    title("Where in Lebanon is the same item dearest?")
+    items = gaps["item"].tolist()
+    want = st.query_params.get("item", "Carrots")
+    item = st.selectbox("Item", items, index=items.index(want) if want in items else 0, format_func=data.short_name)
+    row = gaps.set_index("item").loc[item]
+    st.markdown(f"**{data.short_name(item)}: the dearest governorate ({row.most_expensive}) charges ×{row.ratio:.1f} "
+                f"the cheapest ({row.cheapest}).**")
+    g = gov[gov["month"].isin(months) & (gov["commodity"] == item)]
+    by_gov = g.groupby("admin1")["price_usd_std"].mean().reset_index()
+    st.altair_chart(charts.hbars(by_gov, "price_usd_std", "admin1", f"US$ {data.unit_label(g['std_unit'].iloc[0])}",
+                                 value_format=".2f"))
+    st.caption(f"Average US-dollar price per governorate, {fmt(months[0])} – {fmt(months[-1])}. One market per "
+               "governorate, so short-period gaps can be noisy.")
+
+
+def neighbours():
+    nat, gov, wvs, nb = data.national(), data.governorate(), data.world_vs_shelf(), data.neighbours()
+    cmp = metrics.default_checks(nat, gov, wvs, nb)["neighbours"]
+    countries = sorted(nb["country"].unique())
+    title(headlines.neighbour_headline(cmp))
+    plot_cmp = cmp[cmp["caveat"] == ""]  # tea (pack-size caveat) would squeeze every other staple
+    st.altair_chart(charts.neighbour_dots(plot_cmp.assign(label=plot_cmp["item"].map(data.short_name)),
+                                          [c for c in countries if c in plot_cmp.columns], label="label"))
+    st.caption(f"Median US-dollar shelf price as a multiple of the median in {headlines.join_words(countries)} "
+               "(WFP, market exchange rates). Blue = Lebanon. Taxes, pack sizes and varieties differ, so a gap is a "
+               "reason to look closer, not proof of overcharging.")
+
+
+FORM_URL = ("https://docs.google.com/forms/d/e/1FAIpQLSdfjyVdqqmqOVgq_5LytKlQR0u1yK2FNbwRrhFReW3vkf5ivg/"
+            "viewform?embedded=true")
+
+
+def feedback():
+    """Feedback page for price-monitoring staff: the four views live, then the Google Form underneath."""
+    import streamlit.components.v1 as components
+    st.markdown("### Would this dashboard help price monitoring in Lebanon?")
+    st.markdown("We are students in the **Master of Business Analytics (MSBA)** program at the **American University "
+                "of Beirut (AUB)**. For our data visualization course, we built a free dashboard that uses public price "
+                "data to flag staple foods whose shelf prices in Lebanon are not following costs, so that price "
+                "inspectors know where to look first.")
+    st.markdown("**We would like to know if a tool like this would help you in your job.** Please explore the four "
+                "views below (they are live: hover, scroll and change the item), then answer the short form at the "
+                "bottom of this page. It takes about 5 minutes. Your answers are anonymous.")
+    for n, view in enumerate([shortlist, world_vs_shelf, regional_gaps, neighbours], start=1):
+        with st.container(border=True):
+            st.markdown(f"**View {n}**")
+            view()
+    st.markdown("### Your feedback")
+    if hasattr(st, "iframe"):  # st.iframe replaces components.v1.iframe in newer Streamlit
+        st.iframe(FORM_URL, height=3600)
+    else:
+        components.iframe(FORM_URL, height=3600, scrolling=True)
+
+
 CHARTS = {"affordability": affordability, "world_vs_shelf": world_vs_shelf, "spike": spike,
           "self_sufficiency": self_sufficiency, "import_bills": import_bills, "suppliers": suppliers,
-          "priority": priority}
+          "priority": priority, "shortlist": shortlist, "regional_gaps": regional_gaps, "neighbours": neighbours,
+          "feedback": feedback}
 
 name = st.query_params.get("chart", "")
 if name in CHARTS:
