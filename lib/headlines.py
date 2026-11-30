@@ -121,7 +121,8 @@ def price_vs_base(name: str, multiple: float, base: pd.Timestamp) -> str:
 
 
 def neighbour_headline(cmp: pd.DataFrame) -> str:
-    """'9 of 12 staples cost over 5% more in Lebanon than the neighbour median; Lebanon is the dearest for 5'.
+    """'9 of 12 staples cost over 5% more in Lebanon than the neighbour median. For 5 of them, Lebanon is the most
+    expensive of all countries compared'. Second sentence names what the 5 are (a reviewer asked "5 what?").
     Items with a pack-size caveat are left out of the count; within ±5% counts as level, not dearer."""
     c = cmp[cmp["caveat"] == ""] if "caveat" in cmp else cmp
     n, dearer, top = len(c), int((c["ratio"] > 1.05).sum()), int(((c["rank"] == 1) & (c["ratio"] > 1.05)).sum())
@@ -129,7 +130,7 @@ def neighbour_headline(cmp: pd.DataFrame) -> str:
         return f"None of {n} staples costs more than 5% above the neighbour median in Lebanon"
     head = (f"All {n} staples compared cost over 5% more in Lebanon than the neighbour median" if dearer == n else
             f"{dearer} of {n} staples cost over 5% more in Lebanon than the neighbour median")
-    return head + (f"; Lebanon is the dearest country for {top}" if top else "")
+    return head + (f". For {top} of them, Lebanon is the most expensive of all countries compared" if top else "")
 
 
 def years_label(years) -> str:
@@ -156,3 +157,31 @@ def join_words(items: list[str]) -> str:
     """['a', 'b', 'c'] -> 'a, b and c'."""
     items = list(items)
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
+
+
+SHORTLIST_COLUMNS = {"world": "1 · Shelf vs world price", "region": "2 · Gap between governorates",
+                     "rising": "3 · Rising in US$", "neighbours": "4 · vs neighbouring countries"}
+
+
+def _signed(v: float) -> str:
+    return f"+{v:.0f}%" if round(v) > 0 else f"−{abs(v):.0f}%" if round(v) < 0 else "0%"
+
+
+def shortlist_evidence(short: pd.DataFrame, labels: dict[str, str], world: pd.DataFrame, gaps: pd.DataFrame,
+                       rising: pd.DataFrame, cmp: pd.DataFrame) -> pd.DataFrame:
+    """The inspection shortlist with the evidence behind each flag instead of a bare tick, so a reader sees *why*
+    an item is listed ("shelf +16%, world −23%"), not only *that* it is. `labels` maps a check key (world, region,
+    rising, neighbours) to its column in `short`; returns columns item, n_checks and SHORTLIST_COLUMNS' names."""
+    w, g = world.set_index("item") if len(world) else world, gaps.set_index("item")
+    r, c = rising.set_index("item"), cmp.set_index("item")
+    text = {
+        "world": lambda i: f"shelf {_signed(w.loc[i, 'shelf_change'])}, world {_signed(w.loc[i, 'world_change'])}",
+        "region": lambda i: f"×{g.loc[i, 'ratio']:.1f} ({g.loc[i, 'most_expensive']} vs {g.loc[i, 'cheapest']})",
+        "rising": lambda i: f"{_signed(r.loc[i, 'change_pct'])} in a year",
+        "neighbours": lambda i: (f"{_signed((c.loc[i, 'ratio'] - 1) * 100)} vs median"
+                                 + (" (most expensive)" if c.loc[i, "rank"] == 1 else "")),
+    }
+    out = short[["item", "n_checks"]].copy()
+    for key, col in labels.items():
+        out[SHORTLIST_COLUMNS[key]] = [text[key](i) if hit else "" for i, hit in zip(short["item"], short[col])]
+    return out
