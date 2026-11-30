@@ -26,7 +26,7 @@ st.title("Lebanon's staples: where to act first", anchor=False)
 st.markdown(
     f"Since {base:%b %Y}, food has been {headlines.rank_phrase(food_rank)} of Lebanon's {len(growth)} spending "
     f"categories{' (behind ' + ahead + ')' if ahead else ''}, and {aff.loc[aff_year, 'pct_unable_to_afford']:.0f}% of people couldn't afford a healthy diet in "
-    f"{aff_year}. This dashboard looks at two levers: **fair pricing** (are shelf prices following costs?) and "
+    f"{aff_year}. This dashboard looks at two levers: **fair pricing** (which shelf prices look out of line with world prices, other regions or neighbouring countries?) and "
     "**local supply** (which imported staples could be produced at home?)."
 )
 st.caption("Scope: incomes are the other half of affordability, and this dashboard does not cover them. "
@@ -84,7 +84,7 @@ with st.container(border=True):
 left, right = st.columns(2)
 with left.container(border=True, height="stretch"):
     st.subheader(":material/policy: Fair pricing", anchor=False)
-    st.caption("For the consumer-protection authority · *Which shelf prices aren't following costs, and where?*")
+    st.caption("For the consumer-protection authority · *Which shelf prices look out of line, and where?*")
     with st.container(horizontal=True):
         st.metric("On the inspection shortlist", len(short), data.short_list(short["item"].head(3).tolist())
                   + ("…" if len(short) > 3 else ""), delta_color="off", delta_arrow="off",

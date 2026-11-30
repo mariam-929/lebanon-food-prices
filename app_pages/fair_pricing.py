@@ -5,7 +5,9 @@ from lib import charts, data, headlines, metrics, nav
 
 st.title("Fair pricing", anchor=False)
 st.markdown(
-    "**Which shelf prices aren't following costs, and where?** Four checks point inspectors to where to look first. "
+    "**Which shelf prices look out of line, and where?** Four checks compare each Lebanese shelf price with something "
+    "it should track: the world price, other governorates, its own price a year earlier, and neighbouring countries. "
+    "They point inspectors to where to look first. "
     "A flag is a reason to look closer, not proof of overcharging: transport, taxes, packaging or a poor harvest "
     "can all explain a gap."
 )

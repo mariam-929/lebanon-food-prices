@@ -251,14 +251,22 @@ def feedback():
     st.markdown("### Would this dashboard help price monitoring in Lebanon?")
     st.markdown("We are students in the **Master of Business Analytics (MSBA)** program at the **American University "
                 "of Beirut (AUB)**. For our data visualization course, we built a free dashboard that uses public price "
-                "data to flag staple foods whose shelf prices in Lebanon are not following costs, so that price "
-                "inspectors know where to look first.")
-    st.markdown("**We would like to know if a tool like this would help you in your job.** Please explore the four "
-                "views below (they are live: hover, scroll and change the item), then answer the short form at the "
-                "bottom of this page. It takes about 5 minutes. Your answers are anonymous.")
+                "data to spot staple foods whose shelf prices in Lebanon look out of line: for example, a price that "
+                "kept rising while the world price fell, or one that is much higher in one governorate than in "
+                "another. The goal is to help price inspectors decide where to look first.")
+    st.markdown("**We would like to know if a tool like this would help you in your job.**")
+    st.markdown("**How this page works:**\n"
+                "1. Below are **four views** from the dashboard, numbered **View 1 to View 4**. They are live: you "
+                "can hover over them, scroll and change the item.\n"
+                "2. Look through all four views first.\n"
+                "3. Then scroll down to the **form at the bottom of this page**. It has **one rating question for each "
+                "view** (“How useful would View 1 be in your work?”, and so on for Views 2, 3 and 4), "
+                "followed by a few general questions.\n\n"
+                "It takes about 5 minutes. Your answers are anonymous.")
     for n, view in enumerate([shortlist, world_vs_shelf, regional_gaps, neighbours], start=1):
         with st.container(border=True):
-            st.markdown(f"**View {n}**")
+            st.markdown(f"**View {n} of 4**")
+            st.caption(f"You will rate this view in the form below: “How useful would View {n} be in your work?”")
             view()
     st.markdown("### Your feedback")
     if hasattr(st, "iframe"):  # st.iframe replaces components.v1.iframe in newer Streamlit
