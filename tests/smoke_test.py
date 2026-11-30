@@ -127,8 +127,9 @@ _ev = h.shortlist_evidence(_short, {"world": "W", "region": "R", "rising": "U", 
                            pd.DataFrame({"item": ["Salt"], "ratio": [1.7], "most_expensive": ["Beirut"], "cheapest": ["Akkar"]}),
                            pd.DataFrame({"item": ["Rice"], "change_pct": [18.0]}),
                            pd.DataFrame({"item": ["Rice"], "ratio": [1.42], "rank": [1]})).iloc[0]
-check("shortlist: each flag shows its evidence, unflagged checks stay empty",
-      list(_ev.iloc[2:]) == ["shelf +16%, world −23%", "", "+18% in a year", "+42% vs median (most expensive)"],
+check("shortlist: every check shows its result; one that can't run says why",
+      list(_ev.iloc[2:]) == ["shelf +16%, world −23%", "too few governorates priced", "+18% in a year",
+                             "+42% vs median (most expensive)"],
       str(list(_ev)))
 nb_real = pd.read_csv(DATA / "neighbours_monthly.csv", parse_dates=["month"])
 check("neighbours: no Syria or Palestine", not set(nb_real["country"]) & {"Syria", "Palestine", "State of Palestine"},

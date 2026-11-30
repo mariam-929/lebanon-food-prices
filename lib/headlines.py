@@ -169,19 +169,25 @@ def _signed(v: float) -> str:
 
 def shortlist_evidence(short: pd.DataFrame, labels: dict[str, str], world: pd.DataFrame, gaps: pd.DataFrame,
                        rising: pd.DataFrame, cmp: pd.DataFrame) -> pd.DataFrame:
-    """The inspection shortlist with the evidence behind each flag instead of a bare tick, so a reader sees *why*
-    an item is listed ("shelf +16%, world −23%"), not only *that* it is. `labels` maps a check key (world, region,
-    rising, neighbours) to its column in `short`; returns columns item, n_checks and SHORTLIST_COLUMNS' names."""
-    w, g = world.set_index("item") if len(world) else world, gaps.set_index("item")
-    r, c = rising.set_index("item"), cmp.set_index("item")
+    """The inspection shortlist with every check's result for every listed item, flagged or not, so a reader sees
+    *why* an item is listed ("shelf +16%, world −23%") and how close the other checks came ("+3% in a year").
+    `labels` maps a check key (world, region, rising, neighbours) to its column in `short`; returns columns item,
+    n_checks and SHORTLIST_COLUMNS' names. A check that can't be run for an item says why (e.g. "no world price");
+    which cells are flags is in `short`'s check columns."""
+    w = world.set_index("item") if len(world) else pd.DataFrame()
+    g, r, c = gaps.set_index("item"), rising.set_index("item"), cmp.set_index("item")
     text = {
-        "world": lambda i: f"shelf {_signed(w.loc[i, 'shelf_change'])}, world {_signed(w.loc[i, 'world_change'])}",
-        "region": lambda i: f"×{g.loc[i, 'ratio']:.1f} ({g.loc[i, 'most_expensive']} vs {g.loc[i, 'cheapest']})",
-        "rising": lambda i: f"{_signed(r.loc[i, 'change_pct'])} in a year",
-        "neighbours": lambda i: (f"{_signed((c.loc[i, 'ratio'] - 1) * 100)} vs median"
-                                 + (" (most expensive)" if c.loc[i, "rank"] == 1 else "")),
+        "world": lambda i: (f"shelf {_signed(w.loc[i, 'shelf_change'])}, world {_signed(w.loc[i, 'world_change'])}"
+                            if i in w.index else "no world price"),
+        "region": lambda i: (f"×{g.loc[i, 'ratio']:.1f} ({g.loc[i, 'most_expensive']} vs {g.loc[i, 'cheapest']})"
+                             if i in g.index else "too few governorates priced"),
+        "rising": lambda i: f"{_signed(r.loc[i, 'change_pct'])} in a year" if i in r.index else "no recent prices",
+        "neighbours": lambda i: ("not compared: pack sizes differ" if i in c.index and c.get("caveat", pd.Series(dtype=str)).get(i) else
+                                 f"{_signed((c.loc[i, 'ratio'] - 1) * 100)} vs median"
+                                 + (" (most expensive)" if c.loc[i, "rank"] == 1 else "")
+                                 if i in c.index else "not priced next door"),
     }
     out = short[["item", "n_checks"]].copy()
-    for key, col in labels.items():
-        out[SHORTLIST_COLUMNS[key]] = [text[key](i) if hit else "" for i, hit in zip(short["item"], short[col])]
+    for key in labels:
+        out[SHORTLIST_COLUMNS[key]] = [text[key](i) for i in short["item"]]
     return out

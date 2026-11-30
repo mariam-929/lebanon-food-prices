@@ -235,10 +235,20 @@ with shortlist_box, st.container(border=True):
         keys = {"world": metrics.CHECKS["world"], "region": metrics.CHECKS["region"],
                 "rising": metrics.CHECKS["rising"], "neighbours": metrics.CHECKS["neighbours"]}
         ev = headlines.shortlist_evidence(short, keys, flags if len(flags) else pd.DataFrame(), gaps, rc, cmp)
-        st.dataframe(ev.assign(item=ev["item"].map(data.short_name)), hide_index=True, height=35 * (len(ev) + 1) + 3,
+        # every check's result for every listed staple: red ⚑ = a gap past the check's limit, grey = within it
+        # (the ⚑ repeats the colour, so the table also reads without colour vision or in print)
+        hit = pd.DataFrame({headlines.SHORTLIST_COLUMNS[k]: short[col].to_numpy() for k, col in keys.items()},
+                           index=ev.index)
+        for col in hit:
+            ev[col] = [f"⚑ {t}" if h else t for t, h in zip(ev[col], hit[col])]
+        styled = (ev.assign(item=ev["item"].map(data.short_name)).style
+                  .apply(lambda _: hit.replace({True: f"color: {charts.STATUS_CRITICAL}; font-weight: 600",
+                                                False: f"color: {charts.INK}"}), axis=None, subset=list(hit)))
+        st.dataframe(styled, hide_index=True, height=35 * (len(ev) + 1) + 3,
                      column_config={"item": st.column_config.TextColumn("Staple", pinned=True),
                                     "n_checks": st.column_config.NumberColumn("Checks", help="How many of the 4 checks flag it")})
-        st.caption("Each cell is the evidence behind a flag; empty = that check finds nothing unusual. "
+        st.caption("Every check's result for every listed staple: **red ⚑** = a gap bigger than that check's limit, "
+                   "grey = within the limit (or the check can't be run for that staple). "
                    "A flag is a reason to look closer, not proof of overcharging. The four checks below show the "
                    "full evidence and let you change each limit.")
         with st.container(horizontal=True):
